@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include_('_style') ?>
+</head>
+<body>
+  <?!= include_('_nav', { page: page, pageTitle: pageTitle, webAppUrl: webAppUrl }) ?>
+  <main>
+    <p>Khách tra cứu bằng mã Case + Gmail, hủy Case chưa phân công, đánh giá sau khi hoàn tất.</p>
+    <p class='muted'>Mã Case trên link: <b><?= caseId || 'chưa có' ?></b></p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SCR-02</span><span class="tag">FR-11</span>
+        <h3>Tra cứu Case</h3>
+        <p class="muted">Backend: B09 · trackCase()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-03</span><span class="tag">FR-11</span>
+        <h3>Theo dõi Case</h3>
+        <p class="muted">Backend: B09 · trackCase()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-04</span><span class="tag">FR-17</span>
+        <h3>Hủy Case</h3>
+        <p class="muted">Backend: B17 · cancelCase()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-05</span><span class="tag">FR-11</span>
+        <h3>Đánh giá sau xử lý</h3>
+        <p class="muted">Backend: B09 · submitFeedback()</p>
+      </div>
+    </div>
+  </main>
+  <?!= include_('_footer') ?>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include_('_style') ?>
+</head>
+<body>
+  <?!= include_('_nav', { page: page, pageTitle: pageTitle, webAppUrl: webAppUrl }) ?>
+  <main>
+    <p>Lễ tân, Nhân viên bộ phận và Quản lý đăng nhập; hệ thống đưa về đúng trang theo vai trò.</p>
+    
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SCR-06</span><span class="tag">NFR-03, BRULE-04</span>
+        <h3>Đăng nhập</h3>
+        <p class="muted">Backend: B13 · login()</p>
+      </div>
+    </div>
+  </main>
+  <?!= include_('_footer') ?>
+</body>
+</html>

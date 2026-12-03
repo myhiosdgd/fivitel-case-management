@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include_('_style') ?>
+</head>
+<body>
+  <?!= include_('_nav', { page: page, pageTitle: pageTitle, webAppUrl: webAppUrl }) ?>
+  <main>
+    <p>Quản lý theo dõi dashboard, giám sát SLA và nhân viên, phân công, cấu hình SLA và trọng số, quản lý tài khoản.</p>
+    
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SCR-13</span><span class="tag">FR-12</span>
+        <h3>Tổng quan Quản lý (dashboard)</h3>
+        <p class="muted">Backend: B12 · getManagerDashboard()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-14</span><span class="tag">FR-08, FR-09</span>
+        <h3>Giám sát SLA</h3>
+        <p class="muted">Backend: B06 · checkSlaJob()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-15</span><span class="tag">FR-12</span>
+        <h3>Giám sát nhân viên</h3>
+        <p class="muted">Backend: B12 · getManagerDashboard()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-16</span><span class="tag">FR-04, FR-05</span>
+        <h3>Phân công</h3>
+        <p class="muted">Backend: B03 · suggestAssignment(), confirmAssignment()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-17</span><span class="tag">FR-15, FR-19</span>
+        <h3>Cấu hình SLA & Phân công</h3>
+        <p class="muted">Backend: B14 · updateSlaRule(), updateAssignWeights()</p>
+      </div>
+      <div class="card">
+        <span class="tag">SCR-18</span><span class="tag">UC-01, NFR-03</span>
+        <h3>Quản lý tài khoản</h3>
+        <p class="muted">Backend: B13 · setAccountStatus()</p>
+      </div>
+    </div>
+  </main>
+  <?!= include_('_footer') ?>
+</body>
+</html>

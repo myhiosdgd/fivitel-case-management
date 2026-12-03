@@ -41,13 +41,16 @@ fivitel-case-management/
 │   ├── schema.sql                17 bảng theo báo cáo 3.4.2 (MySQL 8)
 │   ├── sheets-mapping.md         Bảng ERD ↔ sheet
 │   └── seed/                     Dữ liệu mẫu, mỗi sheet một file CSV (đã làm sạch)
-├── src/                          Mã Apps Script (.gs, .html) + appsscript.json
+├── skeleton/                     Source skeleton Sprint 3: kiến trúc 4 lớp, migration, healthCheck
+├── src/                          Mã Apps Script bản MVP (.gs, .html) + appsscript.json
 └── tests/
     ├── test-cases.md             TC-01 … TC-41 theo RTM (báo cáo 2.7, 5.5)
     └── evidence/                 Ảnh chụp, log chạy thử
 ```
 
 ## Cài đặt và chạy thử
+
+> Kiểm tra môi trường nhanh bằng skeleton: xem `skeleton/README.md` (setupDatabase → healthCheck → mở /dev).
 
 1. Tạo Google Sheet mới, tạo 7 sheet đúng tên trong `database/sheets-mapping.md`, rồi nhập từng file `database/seed/*.csv` (Tệp › Nhập › Thay thế trang tính hiện tại).
 2. Trong Sheet: Tiện ích mở rộng › Apps Script. Tạo các file cùng tên với `src/` và dán mã vào (hoặc dùng clasp, xem dưới).

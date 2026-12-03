@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include_('_style') ?>
+</head>
+<body>
+  <?!= include_('_nav', { page: page, pageTitle: pageTitle, webAppUrl: webAppUrl }) ?>
+  <main>
+    <p>Khách hàng gửi yêu cầu qua mã QR tại phòng hoặc link Web; không cần đăng nhập.</p>
+    <p class='muted'>Phòng (từ QR): <b><?= room || 'chưa có' ?></b></p>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SCR-01</span><span class="tag">FR-01, NFR-01</span>
+        <h3>Gửi yêu cầu và khiếu nại</h3>
+        <p class="muted">Backend: B01 · submitGuestCase()</p>
+      </div>
+    </div>
+  </main>
+  <?!= include_('_footer') ?>
+</body>
+</html>

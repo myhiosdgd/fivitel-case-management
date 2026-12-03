@@ -1,0 +1,25 @@
+<footer>
+  <div class="card">
+    <h3>Kiểm tra kết nối Client/UI → Backend → Database</h3>
+    <p class="muted">Gọi ping() và getStatusSummary() trên máy chủ; kết quả dùng làm bằng chứng môi trường chạy được.</p>
+    <button onclick="runCheck()">Kiểm tra</button>
+    <pre id="checkResult">Chưa chạy.</pre>
+  </div>
+</footer>
+<script>
+  function runCheck() {
+    var out = document.getElementById('checkResult');
+    out.textContent = 'Đang gọi máy chủ...';
+    google.script.run
+      .withSuccessHandler(function (ping) {
+        google.script.run
+          .withSuccessHandler(function (summary) {
+            out.textContent = JSON.stringify({ ping: ping, caseByStatus: summary }, null, 2);
+          })
+          .withFailureHandler(function (e) { out.textContent = 'Lỗi: ' + e.message; })
+          .getStatusSummary();
+      })
+      .withFailureHandler(function (e) { out.textContent = 'Lỗi: ' + e.message; })
+      .ping();
+  }
+</script>

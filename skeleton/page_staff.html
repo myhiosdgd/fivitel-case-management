@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <?!= include_('_style') ?>
+</head>
+<body>
+  <?!= include_('_nav', { page: page, pageTitle: pageTitle, webAppUrl: webAppUrl }) ?>
+  <main>
+    <p>Nhân viên bộ phận chỉ thấy Case được giao; tiếp nhận để bắt đầu SLA và gửi kết quả.</p>
+    
+    <div class="grid">
+      <div class="card">
+        <span class="tag">SCR-19</span><span class="tag">FR-06, FR-07</span>
+        <h3>Case của tôi (tiếp nhận, cập nhật, gửi kết quả)</h3>
+        <p class="muted">Backend: B04 · staffUpdateCase()</p>
+      </div>
+    </div>
+  </main>
+  <?!= include_('_footer') ?>
+</body>
+</html>
