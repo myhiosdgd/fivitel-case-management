@@ -84,7 +84,7 @@ Apps Script không có thư mục con, nên tiền tố số trong tên file dù
 3. Trong Cài đặt dự án › Thuộc tính tập lệnh, thêm `FIVITEL_PASSWORD_SALT` là một chuỗi ngẫu nhiên dài từ 32 ký tự trở lên.
 4. Chạy `setupDatabase` để tạo 7 sheet và nạp 5 trọng số. Nếu muốn có dữ liệu mẫu, nhập thêm các file `database/seed/*.csv`.
 5. Vào Triển khai › Kiểm tra các tùy chọn triển khai › Ứng dụng web và mở URL `/dev`. Bấm qua 6 trang trên thanh điều hướng, rồi bấm **Kiểm tra**: kết quả phải hiện `ping` và số Case theo trạng thái.
-6. Chạy `healthCheck`. Nhật ký thực thi phải hiện `Kết quả: 11/11 mục đạt`.
+6. Chạy `healthCheck`. Nhật ký thực thi phải hiện `Kết quả: 10/10 mục bắt buộc đạt`; dòng `Web App URL` là [INFO], chỉ có URL khi dự án đã có bản triển khai web app.
 7. Chụp màn hình Nhật ký thực thi của `healthCheck` và trang có kết quả **Kiểm tra**, lưu vào `tests/evidence/`. Đây là bằng chứng cho Environment Readiness Review.
 
 Dùng clasp:

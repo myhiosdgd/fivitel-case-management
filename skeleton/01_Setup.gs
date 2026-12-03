@@ -61,8 +61,8 @@ function setupDatabase() {
 function healthCheck() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   const checks = [];
-  const add = function (name, ok, detail) {
-    checks.push({ name: name, ok: ok, detail: detail || '' });
+  const add = function (name, ok, detail, infoOnly) {
+    checks.push({ name: name, ok: ok, detail: detail || '', infoOnly: !!infoOnly });
   };
 
   // 1. Database
@@ -98,15 +98,17 @@ function healthCheck() {
     add('Gmail (MailApp)', false, 'chưa cấp quyền: ' + e.message);
   }
 
-  // 5. Web App
+  // 5. Web App – chỉ để tham khảo: getUrl() trả rỗng khi dự án chưa có bản triển khai,
+  //    điều này không chặn môi trường Development.
   const url = ScriptApp.getService().getUrl();
-  add('Web App URL', !!url, url || 'chưa triển khai – Triển khai › Kiểm tra các tùy chọn triển khai');
+  add('Web App URL', !!url, url || 'chưa có bản triển khai web app (không bắt buộc ở môi trường Development)', true);
 
-  const passed = checks.filter(function (c) { return c.ok; }).length;
+  const required = checks.filter(function (c) { return !c.infoOnly; });
+  const passed = required.filter(function (c) { return c.ok; }).length;
   const report = [
     APP_CONFIG.APP_NAME + ' – ' + APP_CONFIG.VERSION,
     'Thời điểm: ' + Utilities.formatDate(new Date(), APP_CONFIG.TIMEZONE, 'dd/MM/yyyy HH:mm:ss'),
-    'Kết quả: ' + passed + '/' + checks.length + ' mục đạt',
+    'Kết quả: ' + passed + '/' + required.length + ' mục bắt buộc đạt',
     ''
   ].concat(checks.map(function (c) {
     return (c.ok ? '[OK]   ' : '[FAIL] ') + c.name + ' – ' + c.detail;
