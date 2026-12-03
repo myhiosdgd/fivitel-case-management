@@ -93,7 +93,6 @@ clasp push
 
 ## Việc còn mở
 
-- `doGet` trong `src/Main.gs` cho phép `page=staffcase` nhưng dự án chưa có file `staffcase.html`; mở trang này sẽ lỗi.
 - `src/appsscript.json` dựng lại theo cấu hình chuẩn (múi giờ Asia/Ho_Chi_Minh, V8, Web App); nhóm đối chiếu với manifest thật trong Cài đặt dự án › "Hiển thị tệp kê khai appsscript.json".
 - Hình ERD (.drawio) và BPMN chưa đưa vào `docs/04-data-model/` và `docs/02-logic-usecases/`.
 
