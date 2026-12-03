@@ -20,7 +20,6 @@ function doGet(e) {
     'login',
     'reception',
     'staff',
-    'staffcase',
     'manager',
     'track'
   ];
@@ -50,10 +49,7 @@ function doGet(e) {
     : '';
 
   // 8. Tiêu đề trang
-  const pageTitle = selectedPage === 'staffcase'
-    ? 'Chi tiết Case | FIVITEL'
-    : (APP_CONFIG.APP_NAME || 'FIVITEL SERVICE DESK');
-
+  const pageTitle = APP_CONFIG.APP_NAME || 'FIVITEL SERVICE DESK';
   // 9. Hiển thị giao diện
   return template.evaluate()
     .setTitle(pageTitle)
