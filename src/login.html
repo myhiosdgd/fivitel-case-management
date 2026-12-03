@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173447">
+  <title>Đăng nhập hệ thống | FIVITEL</title>
+  <style>
+    :root {
+      --navy: #173447; --navy-dark: #102734; --gold: #c6a66b; --gold-dark: #a3834b;
+      --text: #263746; --muted: #6b7880; --border: #e6e2d9;
+      --ok: #2f6b45; --ok-soft: #e7f3ec; --bad: #a33a32; --bad-soft: #fbe9e7; --info: #2f5aa8; --info-soft: #e6eefb;
+      --glass: rgba(255,255,255,.94);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font: 15px/1.55 Arial, Helvetica, sans-serif; color: var(--text); background: var(--navy-dark); overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+
+    .bg { position: fixed; inset: 0; z-index: 0;
+      background: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2200&q=80") center / cover no-repeat; transform: scale(1.02); }
+    .bg::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(10,26,36,.86) 0%, rgba(16,39,52,.62) 45%, rgba(16,39,52,.35) 100%); }
+
+    .app { position: relative; z-index: 1; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+    .topbar { flex: none; width: min(1200px, calc(100% - 40px)); margin: 0 auto; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #fff; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font-size: 20px; }
+    .brand-name { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 19px; letter-spacing: 2.5px; line-height: 1.1; }
+    .brand-sub { font-size: 9px; letter-spacing: 2.5px; color: rgba(255,255,255,.7); margin-top: 3px; }
+    .top-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; font-size: 13.5px; font-weight: 700; color: #fff; backdrop-filter: blur(6px); transition: .2s; }
+    .top-link:hover { background: var(--gold); border-color: var(--gold); }
+
+    .stage { flex: 1; min-height: 0; width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: 8px 0 24px; display: flex; overflow-y: auto; }
+    .foot { flex: none; text-align: center; color: rgba(255,255,255,.55); font-size: 11.5px; padding: 0 0 12px; letter-spacing: .5px; }
+
+    .view { flex: 1; display: grid; grid-template-columns: 1.1fr 420px; gap: 56px; align-items: center; }
+    .hero { color: #fff; max-width: 560px; }
+    .eyebrow { color: #f0d7a5; font-size: 11px; font-weight: 700; letter-spacing: 3.5px; }
+    .hero h1 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-weight: 500; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.12; margin: 14px 0 14px; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+    .hero h1 em { color: var(--gold); }
+    .hero p { font-size: 16px; color: rgba(255,255,255,.88); max-width: 480px; }
+    .feats { list-style: none; display: grid; gap: 10px; margin-top: 26px; }
+    .feats li { display: flex; gap: 10px; align-items: center; font-size: 14.5px; color: rgba(255,255,255,.92); }
+    .feats i { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(198,166,107,.22); color: #f0d7a5; font-style: normal; font-size: 13px; }
+
+    .glass { background: var(--glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.6); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+    .card { padding: 30px; }
+    .card .tag { display: inline-block; padding: 4px 10px; border-radius: 99px; background: #fbf7ef; border: 1px solid #ecdcbd; color: var(--gold-dark); font-size: 10.5px; font-weight: 700; letter-spacing: 2px; }
+    .card h2 { color: var(--navy); font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-weight: 500; font-size: 26px; margin-top: 10px; line-height: 1.2; }
+    .card .lead { color: var(--muted); font-size: 13.5px; margin: 4px 0 20px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .field input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #d9dcd8; border-radius: 10px; background: #fff; font-size: 15px; color: var(--text); transition: border-color .15s, box-shadow .15s; }
+    .field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198,166,107,.2); }
+    .field input[aria-invalid="true"] { border-color: var(--bad); }
+    .pw { position: relative; }
+    .pw input { padding-right: 70px; }
+    .toggle { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-height: 36px; padding: 0 12px; border: 0; border-radius: 8px; background: #f3f1ec; color: var(--navy); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .toggle:hover { background: #ebe6db; }
+    .caps { display: none; margin-top: 6px; font-size: 12px; font-weight: 700; color: #8a5a12; }
+    .caps.show { display: block; }
+    .btn-main { width: 100%; min-height: 50px; margin-top: 6px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; letter-spacing: .5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: background .2s; }
+    .btn-main:hover { background: var(--navy-dark); }
+    .btn-main[disabled] { opacity: .75; cursor: wait; }
+    .btn-main:focus-visible, .toggle:focus-visible, .top-link:focus-visible { outline: 3px solid rgba(198,166,107,.6); outline-offset: 2px; }
+    .spin { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #message { margin-top: 12px; padding: 10px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 600; }
+    #message:empty { display: none; }
+    #message.error { background: var(--bad-soft); color: var(--bad); }
+    #message.info { background: var(--info-soft); color: var(--info); }
+    #message.success { background: var(--ok-soft); color: var(--ok); }
+    .note { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .note a { color: var(--navy); font-weight: 700; }
+    .note a:hover { color: var(--gold-dark); }
+
+    @media (max-width: 900px) {
+      .view { grid-template-columns: 1fr; gap: 22px; align-content: start; }
+      .hero { max-width: none; }
+      .hero h1 { font-size: 30px; margin: 8px 0; }
+      .hero p, .feats { display: none; }
+      .card { padding: 24px 20px; }
+    }
+    @media (max-width: 560px) {
+      .topbar { height: 64px; }
+      .top-link { padding: 8px 12px; font-size: 12.5px; }
+      .top-link .long { display: none; }
+      .hero h1 { font-size: 26px; }
+      .card h2 { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✧</div>
+        <div>
+          <div class="brand-name">FIVITEL</div>
+          <div class="brand-sub">BOUTIQUE DANANG</div>
+        </div>
+      </div>
+      <a class="top-link" href="<?= webAppUrl ?>?page=home">← <span class="long">Trang dành cho </span>khách</a>  
+    </header>
+
+    <div class="stage">
+      <main class="view">
+        <section class="hero">
+          <div class="eyebrow">FIVITEL SERVICE DESK</div>
+          <h1>Thoughtful service.<br><em>Exceptional experience.</em></h1>
+          <p>Hệ thống quản lý yêu cầu dịch vụ nội bộ, giúp đội ngũ FIVITEL phối hợp nhịp nhàng và nâng cao trải nghiệm của khách lưu trú.</p>
+          <ul class="feats">
+            <li><i>✓</i>Tiếp nhận và phân công yêu cầu của khách</li>
+            <li><i>◷</i>Theo dõi tiến độ và thời hạn SLA</li>
+            <li><i>★</i>Ghi nhận phản hồi và đánh giá của khách</li>
+          </ul>
+        </section>
+
+        <section class="card glass" aria-labelledby="loginTitle">
+          <span class="tag">STAFF PORTAL</span>
+          <h2 id="loginTitle">Đăng nhập hệ thống</h2>
+          <p class="lead">Dành cho Lễ tân, Nhân viên và Quản lý FIVITEL.</p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="username">Tên đăng nhập</label>
+              <input id="username" name="username" type="text" placeholder="Nhập tên đăng nhập" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+            </div>
+
+            <div class="field">
+              <label for="password">Mật khẩu</label>
+              <div class="pw">
+                <input id="password" name="password" type="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+                <button type="button" class="toggle" id="togglePassword" aria-controls="password" aria-pressed="false">Hiện</button>
+              </div>
+              <div class="caps" id="capsHint">⇪ Caps Lock đang bật</div>
+            </div>
+
+            <button id="loginButton" class="btn-main" type="submit">Đăng nhập</button>
+            <div id="message" role="status" aria-live="polite"></div>
+          </form>
+
+          <div class="note">
+            <span>Quên mật khẩu? Liên hệ Quản lý để được hỗ trợ.</span>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="foot">© <span id="year"></span> FIVITEL BOUTIQUE DANANG · Internal system</div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const button = document.getElementById('loginButton');
+    const message = document.getElementById('message');
+    const userInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const togglePassword = document.getElementById('togglePassword');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function say(text, type) {
+      message.className = text ? (type || 'info') : '';
+      message.textContent = text || '';
+    }
+    function setBusy(on) {
+      button.disabled = on;
+      button.innerHTML = on ? '<span class="spin"></span>Đang xác thực…' : 'Đăng nhập';
+    }
+    function markInvalid(el) {
+      [userInput, passwordInput].forEach(function (x) { x.setAttribute('aria-invalid', x === el ? 'true' : 'false'); });
+      if (el) el.focus();
+    }
+
+    // Hiện / ẩn mật khẩu
+    togglePassword.addEventListener('click', function () {
+      const isPwd = passwordInput.type === 'password';
+      passwordInput.type = isPwd ? 'text' : 'password';
+      togglePassword.textContent = isPwd ? 'Ẩn' : 'Hiện';
+      togglePassword.setAttribute('aria-pressed', String(isPwd));
+      passwordInput.focus();
+    });
+
+    // Cảnh báo Caps Lock
+    ['keydown', 'keyup'].forEach(function (ev) {
+      passwordInput.addEventListener(ev, function (e) {
+        if (e.getModifierState) document.getElementById('capsHint').classList.toggle('show', e.getModifierState('CapsLock'));
+      });
+    });
+    [userInput, passwordInput].forEach(function (el) {
+      el.addEventListener('input', function () { el.setAttribute('aria-invalid', 'false'); if (message.className === 'error') say(''); });
+    });
+
+    // Xử lý đăng nhập
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+
+      const username = userInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username) { say('Vui lòng nhập tên đăng nhập.', 'error'); markInvalid(userInput); return; }
+      if (!password) { say('Vui lòng nhập mật khẩu.', 'error'); markInvalid(passwordInput); return; }
+      markInvalid(null);
+
+      setBusy(true);
+      say('Đang kiểm tra thông tin đăng nhập…', 'info');
+
+      // Gọi hàm login() trên Apps Script Server
+      google.script.run
+        .withSuccessHandler(function (result) {
+          if (!result || !result.success) {
+            setBusy(false);
+            say(result && result.message ? result.message : 'Tên đăng nhập hoặc mật khẩu không chính xác.', 'error');
+            passwordInput.select();
+            return;
+          }
+
+          // Đảm bảo có token cho tất cả các trang nội bộ
+          if (['staff', 'reception', 'manager'].includes(result.page) && !result.sessionToken) {
+            setBusy(false);
+            say('Không tạo được phiên đăng nhập.', 'error');
+            return;
+          }
+
+          // Xây dựng URL chuyển hướng kèm token
+          const baseUrl = '<?= webAppUrl ?>';
+          let targetUrl = baseUrl + '?page=' + encodeURIComponent(result.page);
+          if (result.sessionToken) targetUrl += '&token=' + encodeURIComponent(result.sessionToken);
+
+          button.innerHTML = '<span class="spin"></span>Đang chuyển trang…';
+          say('Đăng nhập thành công. Đang chuyển trang…', 'success');
+          window.top.location.href = targetUrl;
+        })
+        .withFailureHandler(function (error) {
+          setBusy(false);
+          console.error('Login error:', error);
+          say(error && error.message ? 'Lỗi đăng nhập: ' + error.message : 'Không thể xác thực. Vui lòng thử lại.', 'error');
+        })
+        .login(username, password);
+    });
+
+    userInput.focus();
+  </script>
+</body>
+</html>

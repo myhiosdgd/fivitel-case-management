@@ -1,0 +1,2675 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nhân viên | FIVITEL Service Desk</title>
+
+  <style>
+    :root {
+      --navy: #173447;
+      --navy-dark: #102734;
+      --gold: #c6a66b;
+      --cream: #f8f6f1;
+      --text: #263746;
+      --muted: #78858d;
+      --border: #e9e7e1;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input, select {
+      font: inherit;
+    }
+
+    .top-line {
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy), var(--gold), #eadcc0);
+    }
+
+    .navbar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      width: min(1200px, calc(100% - 36px));
+      min-height: 76px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-name {
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 22px;
+      letter-spacing: 2px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: .15s ease;
+    }
+
+    .btn:hover {
+      opacity: .88;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .main {
+      width: min(1200px, calc(100% - 36px));
+      margin: 30px auto 60px;
+    }
+
+    .heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 15px;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      color: #9a7b45;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      margin: 7px 0;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat-value {
+      color: var(--navy);
+      font-size: 28px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 21px;
+    }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+      margin-bottom: 17px;
+    }
+
+    label {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 11px;
+      border: 1px solid #dcdedc;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: var(--cream);
+      text-align: left;
+      padding: 12px;
+      font-size: 11px;
+      color: var(--navy);
+    }
+
+    td {
+      padding: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      vertical-align: middle;
+    }
+
+    tr:hover td {
+      background: #fdfcf9;
+    }
+
+    .case-code {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 5px 9px;
+      border-radius: 30px;
+      background: #f0f2f3;
+      color: #56636b;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-warning {
+      background: #fff4df;
+      color: #8a6428;
+    }
+
+    .badge-danger {
+      background: #fff0ef;
+      color: #a83d3d;
+    }
+
+    .badge-success {
+      background: #eaf5ed;
+      color: #26734d;
+    }
+
+    .badge-blue {
+      background: #eaf2f7;
+      color: #315f7b;
+    }
+
+    .message {
+      padding: 12px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+    }
+
+    .error {
+      background: #fff0ef;
+      color: #9c3030;
+      border: 1px solid #f0ceca;
+    }
+
+    .empty, .loading {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer {
+      color: #9aa3a8;
+      font-size: 11px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    @media(max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media(max-width: 560px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 27px;
+      }
+    }
+
+
+    /* ==============================================
+       FIVITEL THEME ALIGNMENT - tham chiếu home.html
+       Chỉ định dạng giao diện, không thay đổi chức năng.
+    ============================================== */
+    :root {
+      --navy: #173447;
+      --navy-dark: #102734;
+      --gold: #c6a66b;
+      --cream: #f8f6f1;
+      --text: #263746;
+      --muted: #78858d;
+      --white: #ffffff;
+      --border: #e9e7e1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 25px;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    button, input, select, textarea {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-inner {
+      width: min(1160px, calc(100% - 40px));
+      min-height: 86px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .brand-name {
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 9px;
+      letter-spacing: 2.3px;
+      margin-top: 3px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border-radius: 5px;
+      padding: 12px 20px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+    }
+
+    .btn-gold {
+      color: #fff;
+      background: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-gold:hover {
+      background: #ae8c52;
+      border-color: #ae8c52;
+    }
+
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .main {
+      width: min(1160px, calc(100% - 40px));
+      margin: 30px auto 60px;
+    }
+
+    .heading {
+      align-items: flex-end;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      color: #a3834b;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: var(--navy);
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-size: clamp(29px, 3vw, 39px);
+      font-weight: 500;
+      margin: 12px 0;
+      line-height: 1.4;
+      letter-spacing: normal;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .stats {
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(16, 39, 52, 0.035);
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .stat-value {
+      color: var(--navy);
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 12px 35px rgba(16, 39, 52, 0.06);
+    }
+
+    .filters {
+      gap: 14px;
+    }
+
+    label {
+      color: var(--navy);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    input, select {
+      min-height: 46px;
+      padding: 11px 13px;
+      border: 1px solid #dcdedc;
+      border-radius: 5px;
+      background: #fff;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 166, 107, 0.13);
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    th {
+      background: var(--cream);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    td {
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .case-code {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .badge {
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 600;
+      border-radius: 30px;
+    }
+
+    .message {
+      line-height: 1.6;
+      border-radius: 5px;
+    }
+
+    .footer {
+      letter-spacing: 0.3px;
+    }
+
+    @media (max-width: 900px) {
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .nav-inner {
+        width: calc(100% - 28px);
+        min-height: auto;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+        gap: 12px;
+      }
+
+      .nav-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .main {
+        width: calc(100% - 28px);
+        margin-top: 24px;
+      }
+
+      .heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ===== HỘP XÁC NHẬN ĐĂNG XUẤT ===== */
+    .confirm-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(16, 39, 52, .62);
+    }
+
+    .confirm-bg.open {
+      display: flex;
+    }
+
+    .confirm-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 26px 22px;
+      background: #fff;
+      border-top: 4px solid #c6a66b;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+      text-align: center;
+      font-family: inherit;
+      animation: confirmIn .18s ease;
+    }
+
+    @keyframes confirmIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .confirm-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #c6a66b;
+      border-radius: 50%;
+      color: #c6a66b;
+      font-size: 22px;
+    }
+
+    .confirm-title {
+      margin: 0 0 8px;
+      color: #173447;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .confirm-text {
+      margin: 0 0 22px;
+      color: #78858d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-actions button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    #logoutCancel {
+      background: #fff;
+      border: 1px solid #e9e7e1;
+      color: #173447;
+    }
+
+    #logoutCancel:hover {
+      border-color: #c6a66b;
+      color: #9b7940;
+    }
+
+    #logoutOk {
+      background: #c6a66b;
+      border: 1px solid #c6a66b;
+      color: #fff;
+    }
+
+    #logoutOk:hover {
+      background: #ae8c52;
+      border-color: #ae8c52;
+    }
+
+    /* ===== STAFF SHELL - ĐỒNG BỘ GIAO DIỆN LỄ TÂN ===== */
+    :root {
+      --navy: #173447;
+      --navy-dark: #102734;
+      --gold: #c6a66b;
+      --cream: #f8f6f1;
+      --text: #263746;
+      --muted: #78858d;
+      --white: #ffffff;
+      --border: #e9e7e1;
+    }
+
+    body { min-height: 100vh; }
+    .layout { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 265px; min-width: 265px; min-height: 100vh;
+      background: var(--navy); color: #fff;
+      display: flex; flex-direction: column;
+      position: sticky; top: 0; height: 100vh; z-index: 50;
+    }
+    .sidebar-top { padding: 28px 23px; border-bottom: 1px solid rgba(255,255,255,.13); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 46px; height: 46px; border: 1px solid var(--gold);
+      border-radius: 50%; display: grid; place-items: center;
+      color: var(--gold); font: 25px "Palatino Linotype", serif; flex-shrink: 0;
+    }
+    .brand-name {
+      color: #fff; font: 23px/1.2 "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      letter-spacing: 2px;
+    }
+    .brand-sub { color: #d8c49d; font-size: 9px; letter-spacing: 2.3px; margin-top: 4px; }
+    .profile-area { padding: 20px 17px; border-bottom: 1px solid rgba(255,255,255,.13); }
+    .profile-card {
+      display: flex; align-items: center; gap: 12px; padding: 14px 12px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08);
+      border-radius: 7px; min-width: 0;
+    }
+    .profile-avatar {
+      width: 42px; height: 42px; flex-shrink: 0; border-radius: 50%;
+      background: var(--gold); color: var(--navy-dark); display: grid;
+      place-items: center; font-size: 16px; font-weight: 700;
+    }
+    .profile-info { min-width: 0; }
+    .profile-info strong { display: block; color: #fff; font-size: 12px; overflow-wrap: anywhere; }
+    .profile-info span { display: block; color: #c5d0d5; font-size: 10px; margin-top: 3px; }
+    .nav-section { padding: 25px 17px; flex: 1; }
+    .nav-label { color: #b5c2c8; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; margin: 0 12px 14px; }
+    .nav-list { display: flex; flex-direction: column; gap: 7px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 13px; padding: 12px 13px;
+      border-radius: 5px; border-left: 3px solid var(--gold);
+      background: rgba(255,255,255,.10); color: #fff;
+      font-size: 13px; font-weight: 600;
+    }
+    .nav-icon { width: 20px; text-align: center; font-size: 17px; color: var(--gold); }
+    .sidebar-bottom { padding: 20px 17px 25px; border-top: 1px solid rgba(255,255,255,.13); }
+    .logout-btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 15px; border: 1px solid var(--gold); border-radius: 5px;
+      background: var(--gold); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .logout-btn:hover { background: #ae8c52; border-color: #ae8c52; }
+    .main {
+      flex: 1; width: auto; min-width: 0; margin: 0;
+      padding: 32px 35px;
+    }
+    .heading { align-items: center; }
+    .eyebrow { color: #a3834b; }
+    h1 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-weight: 500; }
+    .card, .stat { border-radius: 7px; box-shadow: 0 8px 25px rgba(16,39,52,.06); }
+    .card { padding: 23px; }
+    .stat { border-radius: 7px; }
+    .table-wrap { border-radius: 5px; }
+    th { background: #f5f2eb; }
+    .btn-gold { background: var(--gold); border-color: var(--gold); }
+    .btn-gold:hover { background: #ae8c52; border-color: #ae8c52; }
+    @media (max-width: 760px) {
+      .layout { display: block; }
+      .sidebar { width: 100%; min-width: 0; min-height: auto; height: auto; position: relative; }
+      .sidebar-top { padding: 16px 18px; }
+      .brand-mark { width: 40px; height: 40px; font-size: 22px; }
+      .brand-name { font-size: 21px; }
+      .profile-area { padding: 12px 15px; }
+      .profile-card { padding: 10px; }
+      .nav-section { padding: 12px; }
+      .nav-label { display: none; }
+      .nav-list { flex-direction: row; }
+      .nav-item { flex-shrink: 0; }
+      .sidebar-bottom { padding: 10px 15px 14px; }
+      .main { padding: 23px 17px; }
+    }
+\n
+    /* ===== STAFF CASE DETAIL: GỌN, RÕ PHÂN CẤP ===== */
+    [hidden] { display: none !important; }
+    .detail-page-heading { display:flex; justify-content:space-between; align-items:center; gap:18px; margin-bottom:22px; }
+    .detail-heading-actions { display:flex; gap:9px; flex-wrap:wrap; }
+    .detail-page-heading h1 { margin:7px 0 4px; }
+    .detail-loading { background:#fff; border:1px solid var(--border); border-radius:7px; padding:30px; text-align:center; color:var(--muted); }
+    .case-hero { display:flex; justify-content:space-between; align-items:center; gap:18px; padding:22px 26px; margin-bottom:18px; border-radius:8px; color:#fff; background:linear-gradient(115deg,#173447 0%,#244b61 75%,#31566a 100%); box-shadow:0 8px 25px rgba(16,39,52,.08); }
+    .hero-kicker { color:#d8c49d; font-size:10px; font-weight:700; letter-spacing:1.8px; }
+    .hero-id { margin-top:4px; color:#fff; font-size:27px; font-weight:700; overflow-wrap:anywhere; }
+    .hero-meta { margin-top:4px; color:rgba(255,255,255,.78); font-size:12px; }
+    .detail-badge { display:inline-flex; padding:7px 12px; border:1px solid rgba(255,255,255,.28); border-radius:30px; background:rgba(255,255,255,.14); color:#fff; font-size:11px; font-weight:700; white-space:nowrap; }
+    .detail-grid-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr); gap:18px; align-items:start; }
+    .detail-primary-column,.detail-secondary-column { display:grid; gap:18px; min-width:0; }
+    .detail-card { padding:21px; }
+    .detail-card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:17px; }
+    .detail-card-heading h2 { margin:0; color:var(--navy); font-family:"Palatino Linotype","Book Antiqua",Palatino,serif; font-size:21px; font-weight:500; }
+    .section-kicker { color:#a3834b; font-size:9px; font-weight:700; letter-spacing:1.7px; margin-bottom:4px; }
+    .detail-card-description { margin:4px 0 0; color:var(--muted); font-size:11px; line-height:1.55; }
+    .detail-section-icon { width:34px; height:34px; flex:0 0 34px; display:grid; place-items:center; border-radius:7px; background:#f5eddf; color:#967644; font-size:16px; }
+    .info-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 22px; }
+    .info-item { min-width:0; }
+    .info-item-wide { grid-column:1/-1; }
+    .info-label { display:block; margin-bottom:4px; color:var(--muted); font-size:10px; font-weight:700; letter-spacing:.45px; }
+    .info-value { color:var(--text); font-size:12px; font-weight:600; line-height:1.55; overflow-wrap:anywhere; white-space:pre-wrap; }
+    .detail-divider { height:1px; background:var(--border); margin:18px 0; }
+    .detail-block { margin-top:15px; }
+    .request-box,.result-box { padding:13px 14px; border:1px solid #eeeae1; border-radius:6px; color:#354651; font-size:12px; line-height:1.7; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .request-box { background:#fbfaf7; border-left:3px solid var(--gold); }
+    .result-box { background:#f5f8f9; border-color:#e5ecef; }
+    .sla-summary-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .sla-summary-item { min-width:0; padding:12px; border:1px solid var(--border); border-radius:6px; background:#faf9f6; }
+    .sla-summary-item strong { display:block; color:var(--navy); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+    .sla-summary-wide { grid-column:1/-1; }
+    .detail-badge.badge-done { background:rgba(234,245,237,.18); }
+    .badge-done { background:#eaf5ed; color:#26734d; }
+    .badge-processing { background:#eaf2f7; color:#315f7b; }
+    .badge-waiting { background:#fff4df; color:#8a6428; }
+    .badge-cancelled { background:#fff0ef; color:#a83d3d; }
+    .history-list { display:grid; gap:0; }
+    .history-item { position:relative; padding:0 0 16px 20px; margin-left:5px; border-left:1px solid #e7dfd0; }
+    .history-item:last-child { border-left-color:transparent; padding-bottom:0; }
+    .history-item:before { content:""; position:absolute; left:-5px; top:3px; width:9px; height:9px; border-radius:50%; background:var(--gold); border:2px solid #fff; box-shadow:0 0 0 1px #e2d4b8; }
+    .history-title { color:var(--navy); font-size:12px; font-weight:700; }
+    .history-meta { margin-top:3px; color:var(--muted); font-size:10px; }
+    .history-detail { margin-top:7px; padding:10px 12px; border-radius:5px; background:#faf9f6; color:#455660; font-size:11px; line-height:1.6; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .detail-empty { padding:18px; text-align:center; color:var(--muted); font-size:12px; background:#faf9f6; border-radius:6px; }
+    .form-group { margin-bottom:14px; }
+    .form-group label { color:var(--navy); font-size:11px; font-weight:700; margin-bottom:6px; }
+    .required-mark { color:#b84040; }
+    .detail-card input,.detail-card select,.detail-card textarea { width:100%; min-height:42px; padding:10px 11px; border:1px solid #dcdedc; border-radius:5px; background:#fff; color:var(--text); font:12px Arial,sans-serif; }
+    .detail-card textarea { min-height:95px; resize:vertical; line-height:1.6; }
+    .detail-card input:focus,.detail-card select:focus,.detail-card textarea:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(198,166,107,.13); }
+    .help { margin-top:5px; color:var(--muted); font-size:10px; line-height:1.5; }
+    .form-note { padding:12px; border:1px solid #e6ebee; border-radius:6px; background:#f4f6f7; color:#52636c; font-size:11px; line-height:1.6; }
+    .save-button { width:100%; min-height:44px; margin-top:3px; }
+    .workflow-note { padding:13px 15px; border-left:3px solid var(--gold); border-radius:5px; background:#fbfaf7; color:#56636b; font-size:11px; line-height:1.6; }
+    .workflow-note strong { display:block; margin-bottom:3px; color:var(--navy); }
+    .workflow-note p { margin:0; }
+    .alert { padding:11px 13px; border-radius:5px; margin-bottom:14px; font-size:12px; line-height:1.6; }
+    .alert.error { background:#fff1f0; color:#963b3b; border:1px solid #f0ceca; }
+    .alert.success { background:#edf7f0; color:#23623f; border:1px solid #c8e5d0; }
+    @media(max-width:1050px) { .detail-grid-layout { grid-template-columns:minmax(0,1fr) minmax(280px,.85fr); } }
+    @media(max-width:850px) { .detail-grid-layout { grid-template-columns:1fr; } .detail-secondary-column { grid-template-columns:1fr 1fr; align-items:start; } .workflow-note { grid-column:1/-1; } }
+    @media(max-width:760px) { .detail-page-heading { align-items:flex-start; flex-direction:column; } .detail-heading-actions { width:100%; } .detail-heading-actions .btn { flex:1; } .detail-secondary-column { grid-template-columns:1fr; } .case-hero { align-items:flex-start; flex-direction:column; padding:19px; } .info-grid { gap:13px; } }
+    @media(max-width:480px) { .info-grid,.sla-summary-grid { grid-template-columns:1fr; } .info-item-wide,.sla-summary-wide { grid-column:auto; } .detail-card { padding:16px; } }
+  
+
+    /* ===== STAFF UI REFINEMENT - ĐỒNG BỘ QUẢN LÝ / LỄ TÂN =====
+       Chỉ tinh chỉnh phần nội dung làm việc; giữ nguyên sidebar,
+       cấu trúc HTML và toàn bộ JavaScript/App Script.
+    ========================================================== */
+    .main,
+    .main * {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .main {
+      background: var(--cream);
+      color: var(--text);
+      padding: 32px 35px;
+    }
+
+    .main h1 {
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: clamp(27px, 2.5vw, 34px);
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.3;
+      margin: 7px 0 8px;
+    }
+
+    .main h2,
+    .main h3,
+    .detail-card-heading h2 {
+      color: var(--navy);
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .main .eyebrow,
+    .main .section-kicker {
+      color: #967644;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 700;
+    }
+
+    .main .muted,
+    .main .detail-card-description {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* KPI */
+    .main .stats {
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .main .stat {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 5px 18px rgba(16, 39, 52, .045);
+      padding: 17px 18px;
+    }
+
+    .main .stat::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: var(--navy);
+    }
+
+    .main .stat:nth-child(2)::before { background: #6d91a5; }
+    .main .stat:nth-child(3)::before { background: #c6a66b; }
+    .main .stat:nth-child(4)::before { background: #54866b; }
+    .main .stat:nth-child(5)::before { background: #b84d48; }
+
+    .main .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+
+    .main .stat-value {
+      color: var(--navy);
+      font-size: 29px;
+      font-weight: 700;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Cards, filters and controls */
+    .main .card {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #fff;
+      box-shadow: 0 7px 22px rgba(16, 39, 52, .045);
+      padding: 22px;
+    }
+
+    .main .filters {
+      gap: 12px;
+    }
+
+    .main label,
+    .main .form-group label {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .main input,
+    .main select,
+    .main textarea {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: var(--text);
+      border: 1px solid #d9dedf;
+      border-radius: 6px;
+      background: #fff;
+      transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+    .main input,
+    .main select {
+      min-height: 43px;
+      padding: 10px 12px;
+    }
+
+    .main textarea {
+      padding: 11px 12px;
+    }
+
+    .main input:focus,
+    .main select:focus,
+    .main textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 166, 107, .14);
+    }
+
+    .main .btn {
+      min-height: 40px;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+    .main .btn-primary {
+      color: #fff;
+      background: var(--navy);
+      border: 1px solid var(--navy);
+    }
+
+    .main .btn-primary:hover {
+      background: var(--navy-dark);
+      border-color: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    .main .btn-gold {
+      color: #fff;
+      background: #a98750;
+      border: 1px solid #a98750;
+    }
+
+    .main .btn-gold:hover {
+      color: #fff;
+      background: #92713f;
+      border-color: #92713f;
+      transform: translateY(-1px);
+    }
+
+    .main .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Bảng danh sách Case */
+    .main .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+    }
+
+    .main table {
+      border-collapse: separate;
+      border-spacing: 0;
+    }
+
+    .main th {
+      padding: 13px 12px;
+      background: #f5f2eb;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .35px;
+      white-space: nowrap;
+    }
+
+    .main td {
+      padding: 13px 12px;
+      color: var(--text);
+      font-size: 12px;
+      line-height: 1.55;
+      border-top: 1px solid #eeece7;
+    }
+
+    .main tbody tr:hover td {
+      background: #fbfaf7;
+    }
+
+    .main .case-code {
+      color: var(--navy);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .main .badge {
+      padding: 5px 9px;
+      border-radius: 30px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Trang chi tiết Case */
+    .main .detail-page-heading {
+      margin-bottom: 20px;
+    }
+
+    .main .detail-card {
+      padding: 21px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(16, 39, 52, .04);
+    }
+
+    .main .detail-card-heading h2 {
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .main .info-label {
+      color: #78858d;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .35px;
+    }
+
+    .main .info-value {
+      color: #263746;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .main .case-hero {
+      border-radius: 8px;
+      box-shadow: 0 7px 20px rgba(16, 39, 52, .08);
+    }
+
+    .main .request-box,
+    .main .result-box,
+    .main .history-detail,
+    .main .workflow-note,
+    .main .form-note {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+    }
+
+    .main .sla-summary-item {
+      border-radius: 6px;
+      background: #faf9f6;
+    }
+
+    .main .save-button {
+      min-height: 44px;
+      font-size: 13px;
+    }
+
+    .main .message,
+    .main .alert {
+      border-radius: 6px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+    }
+
+    .main .footer {
+      color: #929da2;
+      font-size: 10px;
+      letter-spacing: .4px;
+    }
+
+    /* Hộp xác nhận đăng xuất: chỉ đồng bộ kiểu chữ, không đổi hành vi */
+    .confirm-box,
+    .confirm-box * {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .confirm-title {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .main { padding: 25px 22px; }
+      .main .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .main { padding: 22px 16px; }
+      .main .card { padding: 17px; }
+      .main .detail-card { padding: 17px; }
+      .main .heading { align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .main .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .main .stat { padding: 13px 12px; }
+      .main .stat-value { font-size: 24px; }
+      .main .detail-card-heading h2 { font-size: 17px; }
+    }
+
+  
+
+    /* ===== STAFF CASE WORKFLOW: NHẬN CASE + POPUP XỬ LÝ ===== */
+    #detailView {
+      position: fixed;
+      inset: 0;
+      z-index: 5000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-y: auto;
+      background: rgba(7, 18, 29, .72);
+      backdrop-filter: blur(5px);
+    }
+    #detailView[hidden] { display: none !important; }
+    #detailView > .detail-page-heading,
+    #detailView > #detailMessageArea,
+    #detailView > #pageLoading,
+    #detailView > #pageContent {
+      width: min(900px, 100%);
+    }
+    #detailView > .detail-page-heading { display: none; }
+    #detailView > #detailMessageArea {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      z-index: 2;
+      transform: translateX(-50%);
+      width: min(700px, calc(100% - 32px));
+    }
+    #detailView > #pageLoading {
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    #detailView > #pageContent {
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    #detailView .case-hero {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+      margin: 0;
+      border-radius: 13px 13px 0 0;
+      padding: 19px 24px;
+    }
+    #detailView .detail-grid-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(290px, .85fr);
+      gap: 14px;
+      padding: 18px;
+    }
+    #detailView .detail-primary-column,
+    #detailView .detail-secondary-column { gap: 14px; }
+    #detailView .detail-card { padding: 17px; box-shadow: none; }
+    #detailView .detail-card-heading { margin-bottom: 12px; }
+    #detailView .detail-card-heading h2 { font-size: 17px; }
+    #detailView .history-list { max-height: 170px; overflow-y: auto; }
+    #detailView .workflow-note { font-size: 11px; }
+    #detailView .detail-heading-actions { display: none; }
+    #detailView .detail-card.update-card {
+      border: 1px solid #e8e2d6;
+      background: #fffdf9;
+    }
+    #detailView .save-button { margin-top: 8px; }
+    .main .receive-button {
+      min-height: 34px;
+      padding: 7px 11px;
+      color: #fff;
+      background: #26734d;
+      border: 1px solid #26734d;
+      white-space: nowrap;
+    }
+    .main .receive-button:hover {
+      background: #1f603f;
+      border-color: #1f603f;
+    }
+    .main tbody tr { cursor: pointer; }
+    .main tbody tr td:last-child { cursor: default; }
+    @media(max-width: 760px) {
+      #detailView { padding: 10px; align-items: flex-start; }
+      #detailView > #pageContent { max-height: calc(100vh - 20px); }
+      #detailView .detail-grid-layout { grid-template-columns: 1fr; padding: 12px; }
+      #detailView .detail-secondary-column { grid-template-columns: 1fr; }
+      #detailView .case-hero { padding: 16px; }
+    }
+
+  
+
+    /* ===== POPUP CASE: BỐ CỤC TẬP TRUNG, DỄ QUAN SÁT ===== */
+    #detailView {
+      padding: 20px;
+      background: rgba(8, 20, 31, .76);
+    }
+    #detailView > #pageContent {
+      width: min(980px, 100%);
+      max-height: calc(100vh - 40px);
+      border-radius: 12px;
+      border-color: #dfe5e8;
+    }
+    #detailView .case-hero {
+      padding: 16px 22px;
+      min-height: 86px;
+      background: #173447;
+    }
+    #detailView .hero-kicker {
+      font-size: 9px;
+      letter-spacing: 1.5px;
+    }
+    #detailView .hero-id {
+      font-size: 22px;
+      line-height: 1.25;
+    }
+    #detailView .hero-meta {
+      font-size: 11px;
+    }
+    #detailView .detail-grid-layout {
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+      gap: 16px;
+      padding: 16px;
+      align-items: start;
+    }
+    #detailView .detail-primary-column,
+    #detailView .detail-secondary-column {
+      gap: 12px;
+    }
+    #detailView .detail-card {
+      padding: 16px;
+      border: 1px solid #e6e9e8;
+      border-radius: 8px;
+      background: #fff;
+    }
+    #detailView .detail-card-heading {
+      margin-bottom: 13px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef0ed;
+    }
+    #detailView .section-kicker {
+      margin-bottom: 3px;
+      font-size: 9px;
+      letter-spacing: 1.1px;
+    }
+    #detailView .detail-card-heading h2 {
+      font-size: 16px;
+      line-height: 1.3;
+    }
+    #detailView .detail-card-description {
+      margin-top: 3px;
+      font-size: 10px;
+    }
+    #detailView .detail-section-icon { display: none; }
+
+    /* Thông tin cơ bản thành lưới ngắn, giảm khoảng trống */
+    #detailView .info-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 14px;
+    }
+    #detailView .info-item-wide { grid-column: span 3; }
+    #detailView .info-label {
+      margin-bottom: 3px;
+      font-size: 9px;
+      letter-spacing: .25px;
+    }
+    #detailView .info-value {
+      font-size: 11px;
+      line-height: 1.45;
+    }
+    #detailView .detail-divider {
+      margin: 12px 0;
+      background: #edf0ed;
+    }
+    #detailView .detail-block { margin-top: 11px; }
+    #detailView .request-box,
+    #detailView .result-box {
+      padding: 10px 12px;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+    #detailView .request-box { border-left-width: 3px; }
+    #detailView .result-box { max-height: 88px; overflow-y: auto; }
+
+    /* SLA gọn thành ba ô theo dõi */
+    #detailView .sla-summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #detailView .sla-summary-item {
+      padding: 9px 10px;
+      border-radius: 6px;
+      background: #f8f9f7;
+    }
+    #detailView .sla-summary-wide { grid-column: auto; }
+    #detailView .sla-summary-item strong,
+    #detailView .sla-summary-item #slaValue {
+      display: block;
+      margin-top: 4px;
+      color: #263746;
+      font-size: 10px;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    /* Khu vực cập nhật là trọng tâm của popup */
+    #detailView .detail-card.update-card {
+      padding: 17px;
+      border: 1px solid #d9e3e8;
+      border-top: 3px solid #c6a66b;
+      background: #fff;
+    }
+    #detailView .update-card .detail-card-heading {
+      margin-bottom: 12px;
+    }
+    #detailView .update-card .detail-card-heading h2 {
+      font-size: 18px;
+    }
+    #detailView .update-card .form-group {
+      margin-bottom: 11px;
+    }
+    #detailView .update-card .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #344b59;
+      font-size: 11px;
+    }
+    #detailView .update-card select,
+    #detailView .update-card textarea {
+      width: 100%;
+      border: 1px solid #d9e0e2;
+      border-radius: 6px;
+      background: #fbfcfc;
+      color: #263746;
+      font: 12px Arial, sans-serif;
+    }
+    #detailView .update-card select {
+      min-height: 40px;
+      padding: 8px 10px;
+    }
+    #detailView .update-card textarea {
+      min-height: 78px;
+      padding: 10px 11px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    #detailView .update-card #progressDetail { min-height: 92px; }
+    #detailView .update-card #resolutionSummary { min-height: 72px; }
+    #detailView .update-card .help {
+      margin-top: 4px;
+      font-size: 10px;
+      line-height: 1.4;
+    }
+    #detailView .save-button {
+      width: 100%;
+      min-height: 43px;
+      margin-top: 3px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    #detailView .history-disclosure {
+      padding: 0;
+      overflow: hidden;
+      background: #fbfcfb;
+    }
+    #detailView .history-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+      list-style: none;
+    }
+    #detailView .history-summary::-webkit-details-marker { display: none; }
+    #detailView .history-summary strong {
+      display: block;
+      color: #263746;
+      font-size: 11px;
+    }
+    #detailView .history-summary small {
+      display: block;
+      margin-top: 2px;
+      color: #78858d;
+      font-size: 10px;
+    }
+    #detailView .history-toggle {
+      color: #8b7044;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #detailView .history-disclosure[open] .history-summary {
+      border-bottom: 1px solid #e8ece9;
+    }
+    #detailView .history-list {
+      max-height: 180px;
+      overflow-y: auto;
+      padding: 13px 14px;
+    }
+    #detailView .history-item { padding-bottom: 11px; }
+    #detailView .history-title { font-size: 11px; }
+    #detailView .history-meta,
+    #detailView .history-detail { font-size: 10px; }
+
+    @media(max-width: 760px) {
+      #detailView { padding: 8px; }
+      #detailView > #pageContent { max-height: calc(100vh - 16px); }
+      #detailView .detail-grid-layout { grid-template-columns: 1fr; padding: 11px; }
+      #detailView .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #detailView .info-item-wide { grid-column: span 2; }
+      #detailView .sla-summary-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media(max-width: 420px) {
+      #detailView .info-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      #detailView .sla-summary-grid { grid-template-columns: 1fr; }
+      #detailView .hero-id { font-size: 19px; }
+    }
+
+  .sla-cd { display:block; margin-top:4px; font-size:12px; font-weight:700; color:#1d6b4f; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.sla-cd.late { color:#b3261e; }
+
+    /* ===== Cửa sổ xử lý Case (pop-up) ===== */
+    .pm-bg { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(8,12,24,.55); }
+    .pm-bg[hidden] { display: none; }
+    .pm { width: min(820px,100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(8,12,24,.3); color: #263746; font-size: 14px; line-height: 1.5; text-align: left; }
+    .pm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 22px 26px 16px; border-bottom: 1px solid #e9e7e1; }
+    .pm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: #78858d; }
+    .pm-code { font-weight: 700; font-size: 13px; color: #173447; }
+    .pm-head h2 { margin: 8px 0 0; font-size: 20px; line-height: 1.3; color: #173447; }
+    .pm-x { border: 0; background: transparent; font-size: 26px; line-height: 1; color: #78858d; cursor: pointer; padding: 0 6px 4px; border-radius: 6px; }
+    .pm-x:hover { background: #f4f2ec; color: #263746; }
+    .pm-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: #f1f0ec; color: #5d6970; }
+    .pm-pill.ok { background: #e7f3ec; color: #2f6b45; }
+    .pm-pill.warn { background: #fbf1de; color: #8a5a12; }
+    .pm-pill.bad { background: #fbe9e7; color: #a33a32; }
+    .pm-pill.info { background: #e6eefb; color: #2f5aa8; }
+    .pm-steps { display: flex; gap: 6px; margin: 0; padding: 12px 26px; list-style: none; background: #f8f6f1; border-bottom: 1px solid #e9e7e1; }
+    .pm-steps li { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #78858d; white-space: nowrap; }
+    .pm-steps li:last-child { flex: none; }
+    .pm-steps li i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; background: #fff; border: 1.5px solid #e1ddd3; }
+    .pm-steps li:not(:last-child)::after { content: ''; flex: 1; min-width: 8px; height: 1.5px; background: #e1ddd3; }
+    .pm-steps li.done, .pm-steps li.cur { color: #173447; }
+    .pm-steps li.done i { background: #173447; border-color: #173447; color: #fff; }
+    .pm-steps li.done::after { background: #173447; }
+    .pm-steps li.cur i { background: #c6a66b; border-color: #c6a66b; color: #fff; }
+    .pm-body { display: grid; gap: 18px; padding: 20px 26px; overflow: auto; }
+    .pm-label { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #78858d; }
+    .pm-desc { padding: 12px 14px; border-left: 3px solid #c6a66b; border-radius: 0 8px 8px 0; background: #faf7f0; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pm-info { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px 16px; margin: 0; }
+    .pm-info dt { font-size: 11.5px; font-weight: 600; color: #78858d; }
+    .pm-info dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: #263746; overflow-wrap: anywhere; }
+    .pm-note { padding: 10px 12px; border-radius: 8px; background: #f8f6f1; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pm-sla { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #e7f3ec; font-size: 13px; }
+    .pm-sla.warn { background: #fbf1de; }
+    .pm-sla.bad { background: #fbe9e7; }
+    .pm-sla .sla-cd { display: inline; margin: 0; font-size: 14px; }
+    .pm textarea { width: 100%; min-height: 140px; padding: 10px 12px; border: 1px solid #dfe3e3; border-radius: 8px; background: #fff; color: #263746; font: inherit; font-size: 13.5px; line-height: 1.5; resize: vertical; }
+    .pm textarea:focus { outline: 2px solid #c6a66b; border-color: transparent; }
+    .pm-hint { margin-top: 6px; font-size: 12px; color: #78858d; }
+    .pm-msg { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .pm-msg.error { background: #fbe9e7; color: #a33a32; }
+    .pm-msg.success { background: #e7f3ec; color: #2f6b45; }
+    .pm-hist summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #173447; }
+    .pm-hist-item { padding: 8px 0 8px 12px; border-left: 2px solid #e9e7e1; margin-left: 4px; font-size: 13px; }
+    .pm-hist-item small { display: block; color: #78858d; }
+    .pm-foot { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 26px; border-top: 1px solid #e9e7e1; }
+    .pm-tip { margin-right: auto; font-size: 12.5px; color: #78858d; }
+    .pm-link { margin-right: auto; border: 0; background: none; padding: 0; color: #173447; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .pm-btn { min-height: 40px; padding: 9px 18px; border: 1px solid #d8e0e4; border-radius: 6px; background: #fff; color: #173447; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pm-btn:hover { border-color: #c6a66b; background: #f8f4eb; }
+    .pm-btn.primary { background: #173447; border-color: #173447; color: #fff; }
+    .pm-btn.primary:hover { background: #102734; border-color: #102734; }
+    .pm-btn[disabled] { opacity: .55; cursor: not-allowed; }
+    .pm-loading { padding: 48px 26px; text-align: center; color: #78858d; }
+    /* Bảng "Case của tôi" */
+    .my-desc { max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #78858d; font-size: 12.5px; margin-top: 2px; }
+    .my-tbl th, .my-tbl td.nw, .my-tbl td.code-cell { white-space: nowrap; }
+    .my-tbl tr.closed td { color: #78858d; }
+    .my-tbl tr { cursor: pointer; }
+    @media (max-width: 600px) {
+      .pm-steps li span { display: none; }
+      .pm-steps li.cur span { display: inline; }
+      .pm-tip { display: none; }
+      .pm-head, .pm-body, .pm-foot, .pm-steps { padding-left: 16px; padding-right: 16px; }
+    }
+  
+    /* =====================================================================
+       THEME ĐỒNG BỘ VỚI TRANG KHÁCH / LỄ TÂN: ảnh nền + khung kính mờ
+       ===================================================================== */
+    body { background: var(--navy-dark); }
+    .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2200&q=80") center / cover no-repeat; }
+    .bg::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(10,26,36,.90) 0%, rgba(16,39,52,.74) 45%, rgba(16,39,52,.55) 100%); }
+    .layout { position: relative; z-index: 1; background: transparent; }
+    .sidebar { background: rgba(10,26,36,.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-right: 1px solid rgba(255,255,255,.08); }
+    .brand-mark { border-color: rgba(198,166,107,.8); }
+    .profile-card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.10); border-radius: 12px; }
+    .nav-item { border-radius: 10px; border-left: 0; }
+    .nav-item.active { background: rgba(198,166,107,.18); color: #fff; box-shadow: inset 3px 0 0 var(--gold); }
+    .logout-btn { border-radius: 10px; background: transparent; border-color: rgba(198,166,107,.7); color: #f1e3c6; }
+    .logout-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    .main { background: transparent; padding: 26px 32px 32px; }
+    .pg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; color: #fff; }
+    .main .pg-eyebrow { font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: #e2cfa6; font-weight: 700; }
+    .main .pg-head h1 { margin: 6px 0 4px; font-family: Arial, Helvetica, sans-serif; font-size: 28px; font-weight: 500; line-height: 1.15; color: #fff; }
+    .main .pg-head p { margin: 0; font-size: 13.5px; color: rgba(255,255,255,.78); max-width: 640px; }
+    .pg-right { display: flex; align-items: center; gap: 10px; }
+    .main .pg-clock { padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; backdrop-filter: blur(6px); }
+    .main .pg-refresh { padding: 9px 15px; border-radius: 999px; border: 1px solid rgba(198,166,107,.75); background: rgba(198,166,107,.16); color: #fff; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .main .pg-refresh:hover { background: var(--gold); border-color: var(--gold); }
+    #messageArea:empty { display: none; }
+    #messageArea { margin-bottom: 12px; }
+
+    /* Khung kính sáng */
+    .main .stat { background: rgba(255,255,255,.94); border: 1px solid rgba(255,255,255,.6); border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.18); padding: 12px 16px; }
+    .main .stat::before { top: 14px; bottom: 14px; border-radius: 0 4px 4px 0; }
+    .main .stat-label { font-size: 11px; margin-bottom: 4px; }
+    .main .stat-value { font-size: 24px; font-weight: 800; }
+    .main .card { background: rgba(255,255,255,.95); border: 1px solid rgba(255,255,255,.6); border-radius: 18px; padding: 18px 22px; box-shadow: 0 24px 60px rgba(0,0,0,.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .main .filters { display: flex !important; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin-bottom: 12px; }
+    .main .filters > div { flex: 1 1 150px; min-width: 0; }
+    .main .filters > div:first-child { flex: 2 1 240px; }
+    .main .filters > .btn { flex: none; min-height: 43px; }
+    .main .filters label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .main .filters input, .main .filters select { width: 100%; border-radius: 10px; }
+    .main .btn { border-radius: 10px; }
+    .main .table-wrap { border: 1px solid #ece8df; border-radius: 12px; }
+    .main th { background: #f6f3ec; position: sticky; top: 0; z-index: 1; font-size: 11px; padding: 13px 12px; }
+    .main td { padding: 10px 12px; font-size: 12px; }
+    .main tbody tr:hover td { background: #faf7f0; }
+    .main td:first-child { white-space: nowrap; }
+    .main .footer { display: none; }
+
+    /* Phân trang 1 2 3 */
+    .tpager { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .tpager:empty { display: none; }
+    .tpager .tp-nums { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tpager button, .tpager .tp-gap { min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid #e6e2d9; border-radius: 9px; background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tpager .tp-gap { border: 0; background: none; cursor: default; display: inline-grid; place-items: center; }
+    .tpager button:hover:not(:disabled) { border-color: var(--gold); background: #fbf7ef; }
+    .tpager button[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .tpager button:disabled { opacity: .4; cursor: default; }
+    .tpager b { color: var(--navy); }
+
+    /* Pop-up: một kiểu chung với trang khách */
+    .pm-bg, .confirm-bg { background: rgba(12,27,36,.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+    .pm { border: 0; border-top: 5px solid var(--gold); border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+    .pm-head h2 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif !important; font-weight: 500; }
+    .confirm-box { max-width: 420px; padding: 28px 26px 24px; border-top: 5px solid var(--gold); border-radius: 14px; box-shadow: 0 22px 65px rgba(0,0,0,.28); }
+    .confirm-icon { width: 56px; height: 56px; border: 1px solid #e7d6b6; background: #fbf7ef; color: #a3834b; font-size: 25px; font-weight: 700; }
+    .confirm-box .confirm-title { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif !important; font-weight: 500 !important; font-size: 23px !important; }
+    .confirm-text { font-size: 14px; white-space: pre-line; }
+    .confirm-bg .confirm-actions button { min-height: 44px; border-radius: 8px; font-size: 13.5px; }
+    #logoutCancel { color: #173447; background: #fff; border: 1px solid #e6e2d9; }
+    #logoutCancel:hover { background: #f7f5f0; border-color: #e6e2d9; color: #173447; }
+    #logoutOk { color: #fff; background: #a33a32; border: 1px solid #a33a32; box-shadow: none; }
+    #logoutOk:hover { background: #87302a; border-color: #87302a; }
+
+    /* Vừa 1 màn hình trên máy tính: bảng tự chia trang */
+    @media (min-width: 761px) {
+      .layout { height: 100vh; height: 100dvh; overflow: hidden; }
+      .sidebar { height: 100vh; height: 100dvh; overflow-y: auto; }
+      .main { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; padding: 18px 28px 20px; }
+      #dashboardView { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      .pg-head { flex: none; margin-bottom: 14px; align-items: center; }
+      .main .pg-head h1 { margin: 3px 0 2px; }
+      .main .pg-head p { font-size: 12.5px; }
+      .main .stats { flex: none; gap: 12px; margin-bottom: 14px; }
+      .main .card { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; }
+      .main .card > * { flex: none; }
+      .main .table-wrap { flex: 1 1 auto; min-height: 120px; overflow: auto; }
+    }
+    @media (min-width: 1200px) {
+      .main .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (min-width: 761px) and (max-height: 700px) {
+      .main .pg-head p { display: none; }
+    }
+    @media (max-width: 760px) {
+      .sidebar { background: rgba(10,26,36,.82); }
+      .profile-area { display: none; }
+      .nav-item { white-space: nowrap; }
+      .sidebar-top { display: flex; align-items: center; justify-content: space-between; }
+      .main { padding: 18px 14px 24px; }
+      .pg-head { margin-bottom: 14px; }
+      .main .pg-head h1 { font-size: 26px; }
+      .main .pg-clock { display: none; }
+      .main .card { padding: 16px; border-radius: 14px; }
+      .main .filters > div, .main .filters > div:first-child { flex: 1 1 100%; }
+      .main .filters > .btn { flex: 1 1 100%; }
+      .confirm-actions { flex-direction: column-reverse; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="bg" aria-hidden="true"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark">F</div>
+          <div>
+            <div class="brand-name">FIVITEL</div>
+            <div class="brand-sub">SERVICE DESK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-area">
+        <div class="profile-card">
+          <div class="profile-avatar" id="staffAvatar">N</div>
+          <div class="profile-info">
+            <strong id="staffGreeting">Đang tải tài khoản...</strong>
+            <span>Staff · Nhân viên</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-section">
+        <div class="nav-label">Làm việc</div>
+        <div class="nav-list">
+          <div class="nav-item active">
+            <span class="nav-icon">▦</span>
+            <span>Dashboard công việc</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="logout-btn" type="button" onclick="confirmLogout(staffLogout)">
+          <span>↪</span> Đăng xuất
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+    <section id="dashboardView">
+    <header class="pg-head">
+      <div>
+        <div class="pg-eyebrow" id="pgEyebrow">FIVITEL · Nhân viên</div>
+        <h1>Dashboard công việc</h1>
+        <p>Danh sách yêu cầu/khiếu nại được phân công cho bạn.</p>
+      </div>
+      <div class="pg-right">
+        <div class="pg-clock" id="pgClock"></div>
+        <button class="pg-refresh" type="button" onclick="loadDashboard()" title="Làm mới dữ liệu">↻ Làm mới</button>
+      </div>
+    </header>
+
+    <div id="messageArea"></div>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="stat-label">Case được phân công</div>
+        <div class="stat-value" id="statTotal">—</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">Mới tiếp nhận</div>
+        <div class="stat-value" id="statNew">—</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">Đang xử lý</div>
+        <div class="stat-value" id="statProcessing">—</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">Chờ xác nhận hoàn tất</div>
+        <div class="stat-value" id="statWaiting">—</div>
+      </div>
+
+      <div class="stat">
+        <div class="stat-label">Đang trễ hạn</div>
+        <div class="stat-value" id="statOverdue">—</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="filters">
+        <div>
+          <label for="searchInput">Tìm kiếm Case</label>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Mã Case, phòng, nội dung yêu cầu..."
+          >
+        </div>
+
+        <div>
+          <label for="statusFilter">Trạng thái</label>
+          <select id="statusFilter">
+            <option value="">Tất cả trạng thái</option>
+            <option>Mới tiếp nhận</option>
+            <option>Đã phân công</option>
+            <option>Đang xử lý</option>
+            <option>Chờ xác nhận hoàn tất</option>
+            <option>Hoàn tất</option>
+            <option>Đã hủy</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="slaFilter">Tình trạng SLA</label>
+          <select id="slaFilter">
+            <option value="">Tất cả SLA</option>
+            <option>Chưa tính SLA</option>
+            <option>Còn hạn</option>
+            <option>Sắp hết hạn</option>
+            <option>Đang trễ hạn</option>
+            <option>Hoàn tất đúng hạn</option>
+            <option>Hoàn tất muộn</option>
+            <option>Đã hủy</option>
+          </select>
+        </div>
+
+        <button
+          class="btn"
+          type="button"
+          onclick="resetStaffFilters()">
+          Xóa lọc
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>MÃ CASE</th>
+              <th>PHÒNG / KHÁCH</th>
+              <th>NỘI DUNG YÊU CẦU</th>
+              <th>LOẠI CASE</th>
+              <th>HẠN SLA</th>
+              <th>TRẠNG THÁI</th>
+              <th>SLA</th>
+              <th>THAO TÁC</th>
+            </tr>
+          </thead>
+
+          <tbody id="caseTableBody">
+            <tr>
+              <td colspan="8" class="loading">
+                Đang tải dữ liệu...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="footer">
+        FIVITEL SERVICE DESK · STAFF DASHBOARD
+      </div>
+    </section>
+    </section>
+
+    
+    </main>
+  </div>
+
+<!-- CỬA SỔ XỬ LÝ CASE -->
+<div class="pm-bg" id="pmModal" hidden>
+  <div class="pm" id="pmBox" role="dialog" aria-modal="true" aria-labelledby="pmTitle"></div>
+</div>
+
+<div class="confirm-bg" id="logoutConfirm" aria-hidden="true">
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-icon">⇥</div>
+    <h3 class="confirm-title" id="confirmTitle">Đăng xuất?</h3>
+    <p class="confirm-text">
+      Bạn có chắc chắn muốn đăng xuất khỏi hệ thống FIVITEL Service Desk?
+    </p>
+    <div class="confirm-actions">
+      <button type="button" id="logoutCancel">Ở lại</button>
+      <button type="button" id="logoutOk">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+<script>
+  // ========================================
+  // 1. CẤU HÌNH
+  // ========================================
+  // Hộp xác nhận đăng xuất (thay cho confirm() của trình duyệt)
+  function confirmLogout(onOk) {
+    const box = document.getElementById('logoutConfirm');
+    const ok = document.getElementById('logoutOk');
+    const cancel = document.getElementById('logoutCancel');
+
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+    }
+
+    function close() {
+      box.classList.remove('open');
+      box.setAttribute('aria-hidden', 'true');
+      document.removeEventListener('keydown', onKey);
+    }
+
+    ok.onclick = function () { close(); onOk(); };
+    cancel.onclick = close;
+    box.onclick = function (e) { if (e.target === box) close(); };
+
+    document.addEventListener('keydown', onKey);
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    cancel.focus();
+  }
+  // Dùng JSON.stringify để đưa dữ liệu từ Main.gs
+  // vào JavaScript an toàn, tránh lỗi dấu nháy.
+  const STAFF_WEB_APP_URL =
+    <?!= JSON.stringify(webAppUrl || '') ?>;
+
+  const TEMPLATE_TOKEN =
+    <?!= JSON.stringify(token || '') ?>;
+
+  const STAFF_TOKEN_KEY = 'FIVITEL_SESSION_TOKEN';
+
+
+  // ========================================
+  // 2. LẤY TOKEN ĐĂNG NHẬP
+  // ========================================
+
+  function getStaffToken() {
+    if (TEMPLATE_TOKEN) {
+      sessionStorage.setItem(
+        STAFF_TOKEN_KEY,
+        TEMPLATE_TOKEN
+      );
+    }
+
+    return sessionStorage.getItem(STAFF_TOKEN_KEY) || '';
+  }
+
+
+  // ========================================
+  // 3. HÀM HỖ TRỢ
+  // ========================================
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/[&<>"']/g, function(ch) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#039;'
+        }[ch];
+      });
+  }
+
+
+  function showMessage(message, type) {
+    const area = document.getElementById('messageArea');
+
+    if (!message) {
+      area.innerHTML = '';
+      return;
+    }
+
+    area.innerHTML =
+      '<div class="message ' + type + '">' +
+      escapeHtml(message) +
+      '</div>';
+  }
+
+
+  function statusBadge(status) {
+    if (status === 'Hoàn tất') {
+      return 'badge badge-success';
+    }
+
+    if (status === 'Đang xử lý') {
+      return 'badge badge-blue';
+    }
+
+    if (status === 'Chờ xác nhận hoàn tất') {
+      return 'badge badge-warning';
+    }
+
+    if (status === 'Đã hủy') {
+      return 'badge badge-danger';
+    }
+
+    return 'badge';
+  }
+
+
+  function slaBadge(status) {
+    if (status === 'Đang trễ hạn' || status === 'Hoàn tất muộn') {
+      return 'badge badge-danger';
+    }
+
+    if (status === 'Sắp hết hạn') {
+      return 'badge badge-warning';
+    }
+
+    if (status === 'Còn hạn' || status === 'Hoàn tất đúng hạn') {
+      return 'badge badge-success';
+    }
+
+    return 'badge';
+  }
+
+  // Điều hướng chi tiết ngay trong cùng trang
+  let currentCaseId = '';
+  let currentCase = null;
+  let isSaving = false;
+
+  function openCaseDetail(caseId) {
+    currentCaseId = String(caseId || '').trim();
+    if (!currentCaseId) return;
+    currentCase = null;
+    document.getElementById('pmBox').innerHTML = '<div class="pm-loading">Đang tải thông tin Case...</div>';
+    document.getElementById('pmModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+    loadCaseDetail();
+  }
+
+  function showDashboard() {
+    const ta = document.getElementById('pmText');
+    if (ta && ta.getAttribute('data-case')) pmDrafts[ta.getAttribute('data-case')] = ta.value;
+    document.getElementById('pmModal').hidden = true;
+    document.body.style.overflow = '';
+    currentCaseId = '';
+    currentCase = null;
+    if (detailChanged) {
+      detailChanged = false;
+      loadDashboard();
+    }
+  }
+
+  // ========================================
+  // 5. TẢI DỮ LIỆU DASHBOARD
+  // ========================================
+
+  function loadDashboard() {
+    const token = getStaffToken();
+
+    if (!token) {
+      window.top.location.href =
+        STAFF_WEB_APP_URL + '?page=login';
+
+      return;
+    }
+
+    const filters = {
+      search: document.getElementById('searchInput').value,
+      status: document.getElementById('statusFilter').value,
+      sla: document.getElementById('slaFilter').value
+    };
+
+    document.getElementById('caseTableBody').innerHTML =
+      '<tr><td colspan="8" class="loading">' +
+      'Đang tải dữ liệu...</td></tr>';
+
+    google.script.run
+
+      .withSuccessHandler(function(result) {
+        if (!result || !result.success) {
+          showMessage(
+            'Không tải được dữ liệu Dashboard.',
+            'error'
+          );
+
+          return;
+        }
+
+        const profile = result.profile || {};
+        const stats = result.stats || {};
+
+        const staffName = profile.name || 'Nhân viên';
+        document.getElementById('staffGreeting').textContent =
+          staffName + (profile.employeeId ? ' · ' + profile.employeeId : '');
+        document.getElementById('staffAvatar').textContent = staffName.charAt(0).toUpperCase();
+        var pgEb = document.getElementById('pgEyebrow');
+        if (pgEb) pgEb.textContent = 'Xin chào, ' + staffName;
+
+        document.getElementById('statTotal').textContent =
+          stats.total != null ? stats.total : 0;
+
+        document.getElementById('statNew').textContent =
+          stats.newCases != null ? stats.newCases : 0;
+
+        document.getElementById('statProcessing').textContent =
+          stats.processing != null ? stats.processing : 0;
+
+        document.getElementById('statWaiting').textContent =
+          stats.waitingConfirmation != null
+            ? stats.waitingConfirmation
+            : 0;
+
+        document.getElementById('statOverdue').textContent =
+          stats.overdue != null ? stats.overdue : 0;
+
+        renderCases(result.cases || []);
+        showMessage(staffNotice, 'success');
+        staffNotice = '';
+      })
+
+      .withFailureHandler(function(error) {
+        showMessage(
+          error && error.message
+            ? error.message
+            : 'Không thể tải Dashboard.',
+          'error'
+        );
+
+        document.getElementById('caseTableBody').innerHTML =
+          '<tr><td colspan="8" class="empty">' +
+          'Không thể tải dữ liệu. Vui lòng thử lại.' +
+          '</td></tr>';
+      })
+
+      .staffGetDashboardData(token, filters);
+  }
+
+
+  // ========================================
+  // 6. HIỂN THỊ DANH SÁCH CASE
+  // ========================================
+
+  function renderCases(cases) {
+    const tbody = document.getElementById('caseTableBody');
+
+    if (!cases.length) {
+      tbody.innerHTML =
+        '<tr><td colspan="8" class="empty">' +
+        'Chưa có Case nào được phân công cho tài khoản này.' +
+        '</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = cases.map(function(item) {
+      const status = normalizeVietnameseText(item.status || '');
+      const stage = pmStage(status);   // Tiếp nhận / Xử lý / Xem đều mở cửa sổ xử lý
+      const label = stage === 'todo' ? 'Tiếp nhận' : stage === 'doing' ? 'Xử lý' : 'Xem';
+      const action = `<button class="btn ${stage === 'todo' ? 'receive-button' : stage === 'doing' ? 'btn-primary' : ''}" type="button" onclick="event.stopPropagation(); openCaseDetail('${escapeHtml(item.caseId)}')">${label}</button>`;
+
+      return `
+        <tr onclick="openCaseDetail('${escapeHtml(item.caseId)}')" title="Mở Case để xem và cập nhật">
+          <td><span class="case-code">${escapeHtml(item.caseId)}</span></td>
+          <td>
+            <strong>${escapeHtml(item.room || '—')}</strong><br>
+            <span class="muted">${escapeHtml(item.guest || '')}</span>
+          </td>
+          <td>${escapeHtml(item.description || '—')}</td>
+          <td>
+            ${escapeHtml(item.caseType || '')}<br>
+            <span class="muted">${escapeHtml(item.category || '')}</span>
+          </td>
+          <td>${escapeHtml(item.deadline || '—')}</td>
+          <td><span class="${statusBadge(status)}">${escapeHtml(status)}</span></td>
+          <td><span class="${slaBadge(item.slaStatus)}">${escapeHtml(item.slaStatus || '—')}</span>${slaCountdown(item)}</td>
+          <td>${action}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // Nhân viên xác nhận tiếp nhận Case được phân công.
+  // Chỉ chuyển trạng thái; nội dung xử lý chi tiết được nhập ở popup sau đó.
+  function receiveCase(caseId, button) {
+    if (isSaving) return;
+    const token = getStaffToken();
+    if (!token || !caseId) {
+      showMessage('Phiên đăng nhập không hợp lệ. Vui lòng đăng nhập lại.', 'error');
+      return;
+    }
+
+    if (button) { button.disabled = true; button.textContent = 'Đang tiếp nhận...'; }
+
+    isSaving = true;
+    google.script.run
+      .withSuccessHandler(function(result) {
+        isSaving = false;
+        if (!result || !result.success) {
+          if (button) { button.disabled = false; button.textContent = 'Tiếp nhận'; }
+          showMessage(result && result.message ? result.message : 'Không thể tiếp nhận Case.', 'error');
+          return;
+        }
+        showMessage(result.message || 'Đã tiếp nhận Case. Trạng thái chuyển sang Đang xử lý.', 'success');
+        loadDashboard();
+      })
+      .withFailureHandler(function(error) {
+        isSaving = false;
+        if (button) { button.disabled = false; button.textContent = 'Tiếp nhận'; }
+        showMessage(error && error.message ? error.message : 'Không thể tiếp nhận Case.', 'error');
+      })
+      .staffUpdateCaseProgress(token, {
+        caseId: caseId,
+        status: 'Đang xử lý',
+        detail: 'Nhân viên đã xác nhận tiếp nhận Case.',
+        resolutionSummary: ''
+      });
+  }
+
+
+  // ========================================
+  // CHI TIẾT CASE - HIỂN THỊ TRONG CÙNG TRANG
+  // ========================================
+  function normalizeVietnameseText(value) {
+    const text = String(value == null ? '' : value);
+    return typeof text.normalize === 'function' ? text.normalize('NFC') : text;
+  }
+
+  /* ===== Cửa sổ xử lý Case: phần dùng chung ===== */
+  var PM_STAGE = {
+    todo: ['Chờ tiếp nhận', 'warn', 1],
+    doing: ['Đang xử lý', 'info', 0],
+    wait: ['Chờ Lễ tân xác nhận', '', 2],
+    done: ['Hoàn tất', 'ok', 3],
+    cancel: ['Đã hủy', '', 4],
+    other: ['—', '', 5]
+  };
+
+  function pmEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pmStage(status) {
+    var s = String(status || '').trim();
+    if (s.normalize) s = s.normalize('NFC');
+    return s === 'Đã phân công' || s === 'Mới tiếp nhận' ? 'todo'
+      : s === 'Đang xử lý' ? 'doing'
+      : s === 'Chờ xác nhận hoàn tất' ? 'wait'
+      : s === 'Hoàn tất' ? 'done'
+      : s === 'Đã hủy' ? 'cancel' : 'other';
+  }
+
+  function pmActive(status) {
+    var st = pmStage(status);
+    return st === 'todo' || st === 'doing';
+  }
+
+  function pmPrio(p) {
+    p = p || 'Bình thường';
+    return '<span class="pm-pill ' + (p === 'Khẩn cấp' ? 'bad' : p === 'Cao' ? 'warn' : '') + '">' + pmEsc(p) + '</span>';
+  }
+
+  function pmSlaKind(t) {
+    t = String(t || '');
+    return /trễ|muộn/i.test(t) ? 'bad' : /Sắp/.test(t) ? 'warn' : /Còn hạn|đúng hạn/.test(t) ? 'ok' : '';
+  }
+
+  function pmStagePill(status) {
+    var m = PM_STAGE[pmStage(status)];
+    return '<span class="pm-pill ' + m[1] + '">' + (m[0] === '—' ? pmEsc(status || '—') : m[0]) + '</span>';
+  }
+
+  /* o: { code, room, priority, status, slaText, title, desc, info:[[nhãn, giá trị]], blocks, form, foot, rework, deadline, deadlineMs } */
+  function pmRender(o) {
+    var st = pmStage(o.status);
+    var idx = { todo: 0, doing: 1, wait: 2, done: 4 }[st];
+    if (idx == null) idx = -1;
+    var steps = idx < 0 ? '' : '<ol class="pm-steps">' +
+      ['Được giao', 'Đang xử lý', 'Chờ Lễ tân xác nhận', 'Hoàn tất'].map(function (t, i) {
+        return '<li class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '"><i>' + (i < idx ? '✓' : i + 1) + '</i><span>' + t + '</span></li>';
+      }).join('') + '</ol>';
+    var info = (o.info || []).filter(function (x) { return x[1]; });
+    var strip = st === 'doing' && o.deadline
+      ? '<div class="pm-sla ' + pmSlaKind(o.slaText) + '"><span>Hạn SLA <b>' + pmEsc(o.deadline) + '</b></span>' +
+        (o.deadlineMs ? '<span class="sla-cd" data-dl="' + Number(o.deadlineMs) + '"></span>' : '') + '</div>'
+      : '';
+    return '<div class="pm-head"><div>' +
+      '<div class="pm-meta"><span class="pm-code">' + pmEsc(o.code) + '</span>' +
+      (o.room ? '<span>· Phòng ' + pmEsc(o.room) + '</span>' : '') +
+      pmPrio(o.priority) + pmStagePill(o.status) +
+      (st !== 'doing' && st !== 'todo' && o.slaText ? '<span class="pm-pill ' + pmSlaKind(o.slaText) + '">' + pmEsc(o.slaText) + '</span>' : '') +
+      (o.rework ? '<span class="pm-pill warn">Xử lý lại ×' + o.rework + '</span>' : '') +
+      '</div><h2 id="pmTitle">' + pmEsc(o.title) + '</h2></div>' +
+      '<button type="button" class="pm-x" data-pm="close" aria-label="Đóng">×</button></div>' +
+      steps +
+      '<div class="pm-body">' +
+      '<div id="pmMsg"></div>' +
+      strip +
+      '<div><div class="pm-label">Khách phản ánh</div><div class="pm-desc">' + pmEsc(o.desc || '—') + '</div></div>' +
+      (info.length ? '<dl class="pm-info">' + info.map(function (x) {
+        return '<div><dt>' + pmEsc(x[0]) + '</dt><dd>' + pmEsc(x[1]) + '</dd></div>';
+      }).join('') + '</dl>' : '') +
+      (o.blocks || '') + (o.form || '') +
+      '</div>' +
+      '<div class="pm-foot">' + (o.foot || '<button type="button" class="pm-btn" data-pm="close">Đóng</button>') + '</div>';
+  }
+
+  function pmNoteBlock(label, text) {
+    return text ? '<div><div class="pm-label">' + pmEsc(label) + '</div><div class="pm-note">' + pmEsc(text) + '</div></div>' : '';
+  }
+
+  function pmMessage(text, type) {
+    var el = document.getElementById('pmMsg');
+    if (!el) return;
+    el.innerHTML = text ? '<div class="pm-msg ' + (type || 'error') + '">' + pmEsc(text) + '</div>' : '';
+  }
+
+  let detailChanged = false;
+  let staffNotice = '';
+  let pmFlash = '';
+  const pmDrafts = {};
+
+  function slaCountdown(item) {
+    if (!item || !item.deadlineMs || String(item.status || '').trim() !== 'Đang xử lý') return '';
+    return '<span class="sla-cd" data-dl="' + Number(item.deadlineMs) + '"></span>';
+  }
+
+  function tickSlaCountdown() {
+    document.querySelectorAll('.sla-cd[data-dl]').forEach(function(el) {
+      const rem = Number(el.getAttribute('data-dl')) - Date.now();
+      const abs = Math.abs(rem);
+      const h = Math.floor(abs / 3600000);
+      const m = Math.floor((abs % 3600000) / 60000);
+      const s = Math.floor((abs % 60000) / 1000);
+      const t = (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      el.textContent = rem >= 0 ? '⏱ Còn ' + t : '⏱ Trễ ' + t;
+      el.classList.toggle('late', rem < 0);
+    });
+  }
+  setInterval(tickSlaCountdown, 1000);
+
+  function pmErrorBox(message) {
+    return '<div class="pm-head"><div><h2>Không mở được Case</h2></div>' +
+      '<button type="button" class="pm-x" data-pm="close" aria-label="Đóng">×</button></div>' +
+      '<div class="pm-body"><div class="pm-msg error">' + pmEsc(message) + '</div></div>' +
+      '<div class="pm-foot"><button type="button" class="pm-btn" data-pm="close">Đóng</button></div>';
+  }
+
+  function loadCaseDetail() {
+    const token = getStaffToken();
+    if (!token) {
+      window.top.location.href = STAFF_WEB_APP_URL + '?page=login';
+      return;
+    }
+    const caseId = currentCaseId;
+    if (!caseId) return;
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        if (caseId !== currentCaseId) return;
+        if (!result || !result.success || !result.case) {
+          document.getElementById('pmBox').innerHTML = pmErrorBox('Không tải được thông tin Case.');
+          return;
+        }
+        currentCase = result.case;
+        const profile = result.profile || {};
+        const name = profile.name || 'Nhân viên';
+        document.getElementById('staffGreeting').textContent = name + (profile.employeeId ? ' · ' + profile.employeeId : '');
+        document.getElementById('staffAvatar').textContent = name.charAt(0).toUpperCase();
+        renderCaseDetail(result.case, result.history || [], !!result.canUpdate);
+      })
+      .withFailureHandler(function(error) {
+        if (caseId !== currentCaseId) return;
+        document.getElementById('pmBox').innerHTML = pmErrorBox(error && error.message ? error.message : 'Đã xảy ra lỗi khi tải Case.');
+      })
+      .staffGetCaseDetail(token, caseId);
+  }
+
+  function renderCaseDetail(item, history, canUpdate) {
+    const oldTa = document.getElementById('pmText');
+    if (oldTa && oldTa.getAttribute('data-case')) pmDrafts[oldTa.getAttribute('data-case')] = oldTa.value;
+
+    const status = normalizeVietnameseText(item.status || '');
+    const s = pmStage(status);
+    const canAccept = canUpdate && s === 'todo';
+    const canWork = canUpdate && s === 'doing';
+
+    const hist = history.length
+      ? '<details class="pm-hist"><summary>Lịch sử xử lý (' + history.length + ')</summary><div style="margin-top:8px">' +
+        history.map(function(h) {
+          return '<div class="pm-hist-item"><b>' + pmEsc(h.actionType || h.status || 'Cập nhật Case') + '</b>' +
+            '<small>' + pmEsc([h.actionAt, h.actor].filter(Boolean).join(' · ')) + '</small>' +
+            (h.detail ? '<div>' + pmEsc(h.detail) + '</div>' : '') + '</div>';
+        }).join('') + '</div></details>'
+      : '';
+
+    const form = (canWork
+      ? '<div><label class="pm-label" for="pmText">Nội dung xử lý <span style="color:#a33a32">*</span></label>' +
+        '<textarea id="pmText" data-case="' + pmEsc(item.caseId) + '" maxlength="3000" placeholder="Mô tả việc đã làm. Khi xử lý xong, ghi rõ kết quả để Lễ tân xác nhận với khách…">' + pmEsc(pmDrafts[item.caseId] || '') + '</textarea>' +
+        '<div class="pm-hint"><b>Lưu tiến độ</b>: ghi vào lịch sử, Case vẫn Đang xử lý. <b>Gửi kết quả</b>: chuyển Lễ tân xác nhận hoàn tất với khách.</div></div>'
+      : '') + hist;
+
+    const foot = canAccept
+      ? '<span class="pm-tip">SLA bắt đầu tính khi bạn tiếp nhận.</span>' +
+        '<button type="button" class="pm-btn" data-pm="close">Để sau</button>' +
+        '<button type="button" class="pm-btn primary" data-pm="accept">Tiếp nhận xử lý</button>'
+      : canWork
+        ? '<button type="button" class="pm-btn" data-pm="close">Đóng</button>' +
+          '<button type="button" class="pm-btn" data-pm="save">Lưu tiến độ</button>' +
+          '<button type="button" class="pm-btn primary" data-pm="send">Gửi kết quả</button>'
+        : '<button type="button" class="pm-btn" data-pm="close">Đóng</button>';
+
+    document.getElementById('pmBox').innerHTML = pmRender({
+      code: item.caseId,
+      room: item.room,
+      priority: item.priority,
+      status: status,
+      slaText: item.slaStatus,
+      title: (item.caseType || 'Case') + (item.category ? ' – ' + item.category : ''),
+      desc: item.description,
+      info: [
+        ['Khách', item.guest],
+        ['Bộ phận', item.department],
+        ['Tạo lúc', item.createdAt],
+        ['Hạn SLA', s !== 'doing' && s !== 'todo' ? item.deadline : ''],
+        ['Hoàn tất lúc', item.completedAt]
+      ],
+      blocks: pmNoteBlock(canWork ? 'Kết quả đã gửi trước đó' : 'Kết quả xử lý', item.resolution),
+      form: form,
+      foot: foot,
+      rework: item.reworkCount,
+      deadline: item.deadline,
+      deadlineMs: item.deadlineMs
+    });
+    tickSlaCountdown();
+    if (pmFlash) { pmMessage(pmFlash, 'success'); pmFlash = ''; }
+  }
+
+  function pmSubmit(kind, button) {
+    if (isSaving || !currentCase) return;
+    const token = getStaffToken();
+    const caseId = currentCase.caseId;
+    const ta = document.getElementById('pmText');
+    let payload;
+
+    if (kind === 'accept') {
+      payload = { caseId: caseId, status: 'Đang xử lý', detail: 'Nhân viên đã xác nhận tiếp nhận Case.', resolutionSummary: '' };
+    } else {
+      const text = normalizeVietnameseText(ta ? ta.value : '').trim();
+      if (!text) {
+        pmMessage(kind === 'send' ? 'Vui lòng nhập kết quả xử lý trước khi gửi Lễ tân xác nhận.' : 'Vui lòng nhập nội dung cập nhật tiến độ.', 'error');
+        if (ta) ta.focus();
+        return;
+      }
+      payload = kind === 'save'
+        ? { caseId: caseId, status: 'Đang xử lý', detail: text, resolutionSummary: '' }
+        : { caseId: caseId, status: 'Chờ xác nhận hoàn tất', detail: 'Nhân viên gửi kết quả xử lý.', resolutionSummary: text };
+    }
+
+    isSaving = true;
+    const buttons = document.querySelectorAll('#pmBox .pm-foot button');
+    buttons.forEach(function(b) { b.disabled = true; });
+    const label = button.textContent;
+    button.textContent = kind === 'accept' ? 'Đang tiếp nhận...' : kind === 'send' ? 'Đang gửi...' : 'Đang lưu...';
+    pmMessage('', '');
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        isSaving = false;
+        if (!result || !result.success) {
+          buttons.forEach(function(b) { b.disabled = false; });
+          button.textContent = label;
+          pmMessage(result && result.message ? result.message : 'Không thể cập nhật Case.', 'error');
+          return;
+        }
+        detailChanged = true;
+        if (kind !== 'accept') {
+          delete pmDrafts[caseId];
+          if (ta) { ta.value = ''; ta.removeAttribute('data-case'); }
+        }
+        if (kind === 'send') {
+          staffNotice = result.message || 'Đã gửi kết quả xử lý cho Lễ tân.';
+          showDashboard();
+          return;
+        }
+        pmFlash = result.message || (kind === 'accept' ? 'Đã tiếp nhận Case.' : 'Đã lưu tiến độ.');
+        loadCaseDetail();
+      })
+      .withFailureHandler(function(error) {
+        isSaving = false;
+        buttons.forEach(function(b) { b.disabled = false; });
+        button.textContent = label;
+        pmMessage(error && error.message ? error.message : 'Không thể cập nhật Case.', 'error');
+      })
+      .staffUpdateCaseProgress(token, payload);
+  }
+
+  document.addEventListener('click', function(e) {
+    const modal = document.getElementById('pmModal');
+    if (!modal || modal.hidden) return;
+    if (e.target === modal) { showDashboard(); return; }
+    const b = e.target.closest('[data-pm]');
+    if (!b || !modal.contains(b) || b.disabled) return;
+    const act = b.getAttribute('data-pm');
+    if (act === 'close') showDashboard();
+    else pmSubmit(act, b);
+  });
+
+  // ========================================
+  // 7. ĐĂNG XUẤT
+  // ========================================
+
+  function staffLogout() {
+    const token = getStaffToken();
+
+    google.script.run
+
+      .withSuccessHandler(function() {
+        sessionStorage.removeItem(STAFF_TOKEN_KEY);
+
+        window.top.location.href =
+          STAFF_WEB_APP_URL + '?page=login';
+      })
+
+      .withFailureHandler(function() {
+        sessionStorage.removeItem(STAFF_TOKEN_KEY);
+
+        window.top.location.href =
+          STAFF_WEB_APP_URL + '?page=login';
+      })
+
+      .staffLogout(token);
+  }
+
+
+  // ========================================
+  // 8. TỰ ĐỘNG TẢI DASHBOARD
+  // ========================================
+
+  document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && !document.getElementById('pmModal').hidden) showDashboard();
+    });
+    // Bộ lọc tự áp dụng khi thay đổi
+    let searchTimer = null;
+    document.getElementById('searchInput').addEventListener('input', function() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(loadDashboard, 350);
+    });
+    document.getElementById('statusFilter').addEventListener('change', loadDashboard);
+    document.getElementById('slaFilter').addEventListener('change', loadDashboard);
+    loadDashboard();
+  });
+
+  function resetStaffFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('slaFilter').value = '';
+    loadDashboard();
+  }
+
+
+  // ========================================
+  // GIAO DIỆN: đồng hồ + phân trang bảng (1 2 3 …)
+  // ========================================
+  function tickPageClock() {
+    var el = document.getElementById('pgClock');
+    if (!el) return;
+    var d = new Date(), W = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    var p = function (x) { return ('0' + x).slice(-2); };
+    el.textContent = W[d.getDay()] + ', ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  tickPageClock();
+  setInterval(tickPageClock, 30000);
+
+  var TP = {};
+  function tpFit() { return window.matchMedia('(min-width: 761px)').matches; }
+  function tpNums(n, p) {
+    if (n <= 7) return Array.from({ length: n }, function (_, i) { return i + 1; });
+    var out = [1];
+    if (p > 3) out.push('…');
+    for (var i = Math.max(2, p - 1); i <= Math.min(n - 1, p + 1); i++) out.push(i);
+    if (p < n - 2) out.push('…');
+    out.push(n);
+    return out;
+  }
+  function tpApply(id, keepSize) {
+    var st = TP[id];
+    if (!st) return;
+    if (!st.wrap.offsetParent) return;
+    var rows = [].slice.call(st.tb.rows);
+    rows.forEach(function (r) { r.style.display = ''; });
+    var data = rows.filter(function (r) { return !r.querySelector('td.empty, td.loading'); });
+    if (data.length < 2) { st.pg.innerHTML = ''; return; }
+    var size = 8;
+    if (keepSize && st.size) size = st.size;
+    else if (tpFit()) {
+      data.forEach(function (r) { r.style.display = 'none'; });
+      size = 0;
+      while (size < data.length) {
+        data[size].style.display = '';
+        if (size > 0 && st.wrap.scrollHeight > st.wrap.clientHeight + 1) { data[size].style.display = 'none'; break; }
+        size++;
+      }
+      size = Math.max(1, size);
+    }
+    st.size = size;
+    var pages = [];
+    for (var i = 0; i < data.length; i += size) pages.push(data.slice(i, i + size));
+    st.page = Math.min(Math.max(1, st.page), pages.length);
+    var show = pages[st.page - 1];
+    data.forEach(function (r) { r.style.display = show.indexOf(r) < 0 ? 'none' : ''; });
+    st.wrap.scrollTop = 0;
+    if (pages.length < 2) { st.pg.innerHTML = '<span>' + data.length + ' Case</span>'; return; }
+    var first = data.indexOf(show[0]) + 1, last = first + show.length - 1;
+    st.pg.innerHTML =
+      '<span>Hiển thị <b>' + first + '–' + last + '</b> / ' + data.length + ' Case</span>' +
+      '<span class="tp-nums">' +
+        '<button type="button" data-p="' + (st.page - 1) + '" aria-label="Trang trước"' + (st.page === 1 ? ' disabled' : '') + '>‹</button>' +
+        tpNums(pages.length, st.page).map(function (p) {
+          return p === '…' ? '<span class="tp-gap">…</span>'
+            : '<button type="button" data-p="' + p + '"' + (p === st.page ? ' aria-current="page"' : '') + '>' + p + '</button>';
+        }).join('') +
+        '<button type="button" data-p="' + (st.page + 1) + '" aria-label="Trang sau"' + (st.page === pages.length ? ' disabled' : '') + '>›</button>' +
+      '</span>';
+  }
+  function tpApplyAll() { Object.keys(TP).forEach(function (id) { tpApply(id); }); }
+  function tpSetup(id) {
+    var tb = document.getElementById(id);
+    if (!tb) return;
+    var wrap = tb.closest('.table-wrap');
+    var pg = document.createElement('div');
+    pg.className = 'tpager';
+    pg.id = id + 'Pager';
+    wrap.parentNode.insertBefore(pg, wrap.nextSibling);
+    TP[id] = { tb: tb, wrap: wrap, pg: pg, page: 1 };
+    new MutationObserver(function () { tpApply(id); }).observe(tb, { childList: true });
+    pg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-p]');
+      if (!b || b.disabled) return;
+      TP[id].page = Number(b.getAttribute('data-p'));
+      tpApply(id, true);
+    });
+    var card = wrap.closest('.card');
+    function back() { TP[id].page = 1; }
+    card.addEventListener('input', function (e) { if (e.target.closest('.filters')) back(); });
+    card.addEventListener('change', function (e) { if (e.target.closest('.filters')) back(); });
+    card.addEventListener('click', function (e) { if (e.target.closest('.filters .btn')) back(); });
+  }
+  tpSetup('caseTableBody');
+  var tpTimer;
+  window.addEventListener('resize', function () { clearTimeout(tpTimer); tpTimer = setTimeout(tpApplyAll, 150); });
+</script>
+</body>
+</html>

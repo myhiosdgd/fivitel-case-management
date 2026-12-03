@@ -1,0 +1,6 @@
+﻿Mã tiêu chí,Tiêu chí,Trọng số,Cách tính,Cập nhật bởi,Cập nhật lúc
+T,Tải công việc hiện tại,30,1 − số Case đang mở / tải tối đa,Ngô Thị Dung,02/12/2026
+R,Thời gian rảnh,25,"min(số phút rảnh / 60, 1)",Ngô Thị Dung,02/12/2026
+K,Kỹ năng phù hợp,20,"1 kỹ năng chính, 0,5 kỹ năng phụ, 0 không có",Ngô Thị Dung,02/12/2026
+H,Hiệu suất 30 ngày,15,"trung bình (tỷ lệ đúng hạn, CSAT/5); nhân viên mới 0,7",Ngô Thị Dung,02/12/2026
+V,Vị trí / khu vực,10,"1 cùng tầng, 0,5 tầng kề, 0 xa",Ngô Thị Dung,02/12/2026

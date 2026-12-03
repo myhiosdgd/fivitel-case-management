@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102734">
+  <title>FIVITEL Boutique Danang | Hỗ trợ khách lưu trú</title>
+
+  <style>
+    :root {
+      --navy: #173447; --navy-dark: #102734; --gold: #c6a66b; --gold-dark: #a3834b;
+      --text: #263746; --muted: #6b7880; --border: #e6e2d9;
+      --ok: #2f6b45; --ok-soft: #e7f3ec; --bad: #a33a32; --bad-soft: #fbe9e7;
+      --glass: rgba(255,255,255,.94);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font: 15px/1.55 Arial, Helvetica, sans-serif; color: var(--text); background: var(--navy-dark); overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    .bg { position: fixed; inset: 0; z-index: 0;
+      background: url("https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=2200&q=80") center / cover no-repeat; transform: scale(1.02); }
+    .bg::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(10,26,36,.88) 0%, rgba(16,39,52,.62) 48%, rgba(16,39,52,.32) 100%); }
+    .app { position: relative; z-index: 1; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+
+    .topbar { flex: none; width: min(1200px, calc(100% - 40px)); margin: 0 auto; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #fff; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font-size: 20px; }
+    .brand-name { font-size: 19px; letter-spacing: 2.5px; line-height: 1.1; }
+    .brand-sub { font-size: 9px; letter-spacing: 2.5px; color: rgba(255,255,255,.7); margin-top: 3px; }
+    .top-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; font-size: 13.5px; font-weight: 700; color: #fff; backdrop-filter: blur(6px); transition: .2s; }
+    .top-link:hover { background: var(--gold); border-color: var(--gold); }
+
+    .stage { flex: 1; min-height: 0; width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: 4px 0 18px; display: grid; grid-template-columns: 1fr 560px; gap: 56px; align-items: center; overflow-y: auto; }
+    .foot { flex: none; display: flex; justify-content: center; gap: 14px; color: rgba(255,255,255,.55); font-size: 11.5px; padding: 0 0 12px; letter-spacing: .4px; }
+    .foot a:hover { color: #fff; text-decoration: underline; }
+
+    /* ---------- Hero ---------- */
+    .hero { color: #fff; max-width: 560px; }
+    .eyebrow { color: #f0d7a5; font-size: 11px; font-weight: 700; letter-spacing: 3.5px; }
+    .hero h1 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-weight: 500; font-size: clamp(34px, 4.4vw, 56px); line-height: 1.1; margin: 14px 0; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+    .hero h1 span { color: #f0d7a5; font-style: italic; }
+    .hero p { font-size: 15.5px; color: rgba(255,255,255,.88); max-width: 470px; }
+    .flow { list-style: none; display: flex; gap: 10px; margin-top: 28px; flex-wrap: wrap; }
+    .flow li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.22); border-radius: 12px; background: rgba(255,255,255,.08); backdrop-filter: blur(6px); font-size: 13px; color: rgba(255,255,255,.92); }
+    .flow b { width: 26px; height: 26px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--gold); color: #fff; font-size: 12px; }
+    .hero .track { display: inline-flex; gap: 6px; margin-top: 22px; color: #f0d7a5; font-weight: 700; font-size: 14px; border-bottom: 1px solid rgba(240,215,165,.5); padding-bottom: 2px; }
+    .hero .track:hover { color: #fff; border-color: #fff; }
+
+    /* ---------- Card form ---------- */
+    .glass { background: var(--glass); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.6); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+    .card { padding: 24px 26px; display: flex; flex-direction: column; max-height: 100%; }
+    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .card h2 { color: var(--navy); font-size: 20px; }
+    .stepper { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .stepper span { display: inline-flex; align-items: center; gap: 6px; }
+    .stepper i { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; border: 1.5px solid #ddd8cc; background: #fff; }
+    .stepper .on { color: var(--navy); }
+    .stepper .on i { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .stepper .done i { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .stepper em { width: 18px; height: 1.5px; background: #ddd8cc; }
+    .lead { color: var(--muted); font-size: 13.5px; margin: 4px 0 16px; }
+
+    .label { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
+    .label small { font-weight: 400; color: var(--muted); }
+    .types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .type { min-height: 64px; padding: 8px 6px; border: 1px solid var(--border); border-radius: 12px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 12.5px; font-weight: 700; text-align: center; line-height: 1.25; cursor: pointer; transition: border-color .15s, background .15s; }
+    .type span { font-size: 18px; line-height: 1; }
+    .type:hover { border-color: var(--gold); }
+    .type[aria-checked="true"] { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .skeleton { height: 64px; border-radius: 12px; background: linear-gradient(90deg, #eee9df 25%, #f6f3ec 50%, #eee9df 75%); background-size: 200% 100%; animation: sh 1.2s infinite; }
+    @keyframes sh { to { background-position: -200% 0; } }
+
+    .field { margin-bottom: 12px; }
+    .ctl { width: 100%; height: 46px; padding: 0 13px; border: 1px solid #d9dcd8; border-radius: 10px; background: #fff; font-size: 14.5px; transition: border-color .15s, box-shadow .15s; }
+    select.ctl { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23173447' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center; padding-right: 36px; }
+    textarea.ctl { height: 96px; padding: 10px 13px; resize: none; line-height: 1.5; }
+    .ctl:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198,166,107,.2); }
+    .ctl[aria-invalid="true"] { border-color: var(--bad); }
+    .ctl:disabled { background: #f4f2ec; color: var(--muted); }
+    .row2 { display: grid; grid-template-columns: 120px 1fr; gap: 10px; }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; margin-bottom: 14px; border-radius: 10px; background: #f6f2e9; font-size: 13px; }
+    .summary b { color: var(--navy); }
+    .summary button { margin-left: auto; border: 0; background: none; color: var(--gold-dark); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+
+    .actions { display: flex; gap: 10px; margin-top: 6px; }
+    .btn { flex: 1; min-height: 48px; border: 1px solid #d8dfe2; border-radius: 10px; background: #fff; color: var(--navy); font-size: 14.5px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: .15s; }
+    .btn:hover { border-color: var(--gold); background: #f8f4eb; }
+    .btn.primary { flex: 2; background: var(--navy); border-color: var(--navy); color: #fff; }
+    .btn.primary:hover { background: var(--navy-dark); }
+    .btn[disabled] { opacity: .65; cursor: wait; }
+    .spin { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .alert { margin-top: 12px; padding: 10px 13px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); font-size: 13.5px; font-weight: 600; }
+    .privacy { margin-top: 12px; font-size: 11.5px; color: var(--muted); text-align: center; }
+
+    /* ---------- Thành công ---------- */
+    .done { text-align: center; padding: 8px 4px 4px; }
+    .done .ok-ic { width: 60px; height: 60px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); font-size: 28px; font-weight: 700; }
+    .done h2 { margin-bottom: 4px; }
+    #doneTitle:focus { outline: none; }
+    .done p { color: var(--muted); font-size: 13.5px; }
+    .code-box { margin: 16px 0 6px; padding: 14px; border: 1px dashed #d5c29e; border-radius: 12px; background: #fffaf0; }
+    .code-box small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+    .code-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 4px; }
+    .code { font-size: 24px; font-weight: 800; letter-spacing: 1.5px; color: var(--navy); }
+    .copy { border: 1px solid #e3d6bb; border-radius: 8px; background: #fff; padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--gold-dark); cursor: pointer; }
+    .mail-note { font-size: 12.5px; margin: 8px 0 16px; }
+    .mail-note.warn { color: #8a5a12; }
+
+    @media (max-width: 960px) {
+      .stage { grid-template-columns: 1fr; gap: 18px; align-content: start; padding-top: 6px; }
+      .hero h1 { font-size: 30px; margin: 6px 0; }
+      .hero p, .flow, .hero .track { display: none; }
+      .card { max-height: none; }
+    }
+    @media (max-width: 560px) {
+      .topbar, .stage { width: calc(100% - 24px); }
+      .topbar { height: 64px; }
+      .top-link span { display: none; }
+      .card { padding: 20px 16px; }
+      .types { gap: 6px; margin-bottom: 10px; }
+      .type { min-height: 52px; font-size: 11.5px; padding: 6px 4px; }
+      .type span { font-size: 16px; }
+      .skeleton { height: 52px; }
+      .eyebrow, .lead, .privacy { display: none; }
+      .hero h1 { font-size: 24px; margin: 0; }
+      .card-head { margin-bottom: 12px; }
+      textarea.ctl { height: 80px; }
+      .field { margin-bottom: 10px; }
+      .row2 { grid-template-columns: 110px 1fr; }
+      .foot { display: none; }
+    }
+
+    /* ---------- Pop-up thông báo / xác nhận (một pop-up duy nhất, không chồng) ---------- */
+    .am { position: fixed; inset: 0; z-index: 10020; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(12,27,36,.62); backdrop-filter: blur(3px); }
+    .am.show { display: flex; }
+    .am-box { width: min(420px, 100%); padding: 28px 26px 24px; border-top: 5px solid var(--gold); border-radius: 14px; background: #fff; text-align: center; box-shadow: 0 22px 65px rgba(0,0,0,.28); animation: amIn .2s ease; }
+    @keyframes amIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .am-ic { width: 56px; height: 56px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #e7d6b6; background: #fbf7ef; color: var(--gold-dark); font-size: 26px; font-weight: 700; }
+    .am-ic.success { color: var(--ok); border-color: #cfe5d4; background: var(--ok-soft); }
+    .am-ic.error, .am-ic.danger { color: var(--bad); border-color: #f0cccc; background: var(--bad-soft); }
+    .am-box h2 { margin: 0 0 8px; color: var(--navy); font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 23px; font-weight: 500; }
+    .am-box p { margin: 0 auto 22px; color: var(--muted); font-size: 14px; line-height: 1.6; white-space: pre-line; }
+    .am-act { display: flex; gap: 10px; }
+    .am-btn { flex: 1; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--navy); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: .15s; }
+    .am-btn:hover { background: #f7f5f0; }
+    .am-btn.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .am-btn.primary:hover { background: var(--navy-dark); }
+    .am-btn.danger { border-color: var(--bad); background: var(--bad); color: #fff; }
+    .am-btn.danger:hover { background: #87302a; }
+    .am-btn:disabled { opacity: .6; cursor: wait; }
+    .am-btn:focus-visible { outline: 3px solid rgba(198,166,107,.55); outline-offset: 2px; }
+    @media (max-width: 560px) { .am-box { padding: 24px 18px 18px; } .am-act { flex-direction: column-reverse; } }
+
+
+/* =========================================
+   FIVITEL – TỐI ƯU FORM KHÁCH HÀNG
+   Ghi đè CSS cũ, không thay đổi JavaScript
+========================================= */
+
+/* Mở rộng khu vực nội dung và form */
+.stage {
+  width: min(1280px, calc(100% - 48px));
+  grid-template-columns: minmax(0, 1fr) minmax(540px, 580px);
+  gap: 38px;
+  padding-top: 4px;
+  padding-bottom: 10px;
+}
+
+/* Form gọn hơn */
+.card {
+  width: 100%;
+  padding: 19px 22px;
+  max-height: 100%;
+}
+
+/* Tiêu đề */
+.card h2 {
+  font-size: 19px;
+}
+
+.lead {
+  font-size: 13px;
+  margin: 3px 0 11px;
+}
+
+/* Danh mục hỗ trợ: 4 cột thay vì 3 */
+.types {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.type {
+  min-height: 56px;
+  padding: 6px 5px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+
+.type span {
+  font-size: 17px;
+}
+
+/* Các trường nhập */
+.field {
+  margin-bottom: 9px;
+}
+
+.label {
+  margin-bottom: 5px;
+}
+
+.ctl {
+  height: 42px;
+  font-size: 14px;
+}
+
+textarea.ctl {
+  height: 76px;
+  padding: 9px 12px;
+}
+
+/* Nút thao tác */
+.actions {
+  margin-top: 4px;
+  gap: 8px;
+}
+
+.btn {
+  min-height: 44px;
+}
+
+.privacy {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+/* Khung thông tin khi sang bước 2 */
+.summary {
+  padding: 8px 11px;
+  margin-bottom: 10px;
+}
+
+/* Màn hình laptop nhỏ và tablet */
+@media (max-width: 1100px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr) minmax(480px, 540px);
+    gap: 24px;
+  }
+
+  .types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hero h1 {
+    font-size: clamp(30px, 3.5vw, 42px);
+  }
+}
+
+/* Tablet và màn hình nhỏ: chuyển thành một cột */
+@media (max-width: 960px) {
+  .stage {
+    width: min(680px, calc(100% - 32px));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-content: start;
+    padding-top: 6px;
+    padding-bottom: 20px;
+  }
+
+  .card {
+    width: 100%;
+    max-height: none;
+  }
+
+  .hero {
+    max-width: none;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 560px) {
+  .stage {
+    width: calc(100% - 24px);
+    gap: 12px;
+  }
+
+  .card {
+    padding: 18px 15px;
+  }
+
+  .types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .type {
+    min-height: 52px;
+    font-size: 11.5px;
+  }
+
+  textarea.ctl {
+    height: 80px;
+  }
+}
+
+/* Laptop có chiều cao thấp */
+@media (min-width: 961px) and (max-height: 800px) {
+  .topbar {
+    height: 64px;
+  }
+
+  .card {
+    padding: 14px 20px;
+  }
+
+  .lead {
+    margin-bottom: 8px;
+  }
+
+  .type {
+    min-height: 49px;
+  }
+
+  .types {
+    margin-bottom: 7px;
+  }
+
+  textarea.ctl {
+    height: 64px;
+  }
+
+  .field {
+    margin-bottom: 7px;
+  }
+
+  .privacy {
+    margin-top: 6px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <a href="<?= webAppUrl ?>" class="brand" target="_top" aria-label="FIVITEL – Trang chủ">
+        <div class="brand-mark">✧</div>
+        <div><div class="brand-name">FIVITEL</div><div class="brand-sub">BOUTIQUE DANANG</div></div>
+      </a>
+      <a href="<?= webAppUrl ?>?page=track" class="top-link" target="_top">⌕ <span>Tra cứu yêu cầu</span></a>
+    </header>
+
+    <main class="stage">
+      <section class="hero">
+        <div class="eyebrow">FIVITEL GUEST EXPERIENCE</div>
+        <h1>Every stay deserves <span>exceptional care.</span></h1>
+        <p>Cần thêm khăn tắm, báo sự cố thiết bị hay góp ý dịch vụ? Gửi yêu cầu ngay tại đây — đội ngũ FIVITEL sẽ tiếp nhận và xử lý cho bạn.</p>
+        <ol class="flow">
+          <li><b>1</b>Gửi yêu cầu</li>
+          <li><b>2</b>Theo dõi tiến độ</li>
+          <li><b>3</b>Đánh giá dịch vụ</li>
+        </ol>
+        <a href="<?= webAppUrl ?>?page=track" class="track" target="_top">Đã gửi yêu cầu? Tra cứu tiến độ →</a>
+      </section>
+
+      <section class="glass card" aria-labelledby="formTitle">
+        <!-- BƯỚC 1 + 2 -->
+        <form id="guestRequestForm" novalidate>
+          <div class="card-head">
+            <h2 id="formTitle">Gửi yêu cầu hỗ trợ</h2>
+            <div class="stepper" aria-hidden="true">
+              <span id="st1" class="on"><i>1</i>Yêu cầu</span><em></em><span id="st2"><i>2</i>Thông tin</span>
+            </div>
+          </div>
+
+          <div id="step1">
+            <p class="lead">Chọn loại hỗ trợ và mô tả ngắn gọn nhu cầu của bạn.</p>
+            <div class="label" id="typeLabel">Bạn cần hỗ trợ về</div>
+            <div class="types" id="types" role="radiogroup" aria-labelledby="typeLabel">
+              <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+            </div>
+            <div class="field">
+              <label class="label" for="category">Vấn đề cụ thể</label>
+              <select class="ctl" id="category" disabled><option value="">Chọn loại hỗ trợ trước</option></select>
+            </div>
+            <div class="field">
+              <label class="label" for="description">Mô tả <small id="descCount">0/1000</small></label>
+              <textarea class="ctl" id="description" maxlength="1000" placeholder="VD: Điều hòa phòng không mát từ tối qua, có tiếng kêu lạ…"></textarea>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn primary" id="nextBtn">Tiếp tục →</button>
+            </div>
+          </div>
+
+          <div id="step2" hidden>
+            <p class="lead">Thông tin để khách sạn liên hệ và để bạn tra cứu tiến độ.</p>
+            <div class="summary"><span>Yêu cầu: <b id="sumText"></b></span><button type="button" id="editBtn">Sửa</button></div>
+            <div class="row2">
+              <div class="field">
+                <label class="label" for="room">Số phòng</label>
+                <input class="ctl" id="room" inputmode="numeric" placeholder="VD: 502" autocomplete="off">
+              </div>
+              <div class="field">
+                <label class="label" for="guest">Họ và tên</label>
+                <input class="ctl" id="guest" placeholder="Nguyễn Văn A" autocomplete="name">
+              </div>
+            </div>
+            <div class="field">
+              <label class="label" for="email">Email</label>
+              <input class="ctl" id="email" type="email" inputmode="email" placeholder="ten@gmail.com" autocomplete="email">
+              <div class="hint">Mã yêu cầu sẽ được gửi về email này để bạn tra cứu.</div>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" id="backBtn">← Quay lại</button>
+              <button type="submit" class="btn primary" id="submitButton">Gửi yêu cầu</button>
+            </div>
+          </div>
+
+          <div class="alert" id="formMessage" role="alert" hidden></div>
+          <p class="privacy">Thông tin chỉ dùng để tiếp nhận và xử lý yêu cầu của bạn tại FIVITEL.</p>
+        </form>
+
+        <!-- THÀNH CÔNG -->
+        <div class="done" id="doneView" hidden>
+          <div class="ok-ic" aria-hidden="true">✓</div>
+          <h2 id="doneTitle" tabindex="-1">Đã gửi yêu cầu</h2>
+          <p>Cảm ơn bạn! FIVITEL đã tiếp nhận và sẽ xử lý sớm nhất.</p>
+          <div class="code-box">
+            <small>MÃ YÊU CẦU CỦA BẠN</small>
+            <div class="code-row"><span class="code" id="doneCode"></span><button type="button" class="copy" id="copyBtn">Sao chép</button></div>
+          </div>
+          <p class="mail-note" id="mailNote"></p>
+          <div class="actions">
+            <button type="button" class="btn" id="againBtn">Gửi yêu cầu khác</button>
+            <a class="btn primary" id="trackLink" href="<?= webAppUrl ?>?page=track" target="_top">Theo dõi tiến độ →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="foot">
+      <span>© <span id="currentYear"></span> FIVITEL BOUTIQUE DANANG</span>
+      <a href="<?= webAppUrl ?>?page=login" target="_top">Nhân viên đăng nhập</a>
+    </div>
+  </div>
+
+  <div class="am" id="am" aria-hidden="true">
+    <div class="am-box" role="dialog" aria-modal="true" aria-labelledby="amTitle" aria-describedby="amText">
+      <div class="am-ic" id="amIc">!</div>
+      <h2 id="amTitle"></h2>
+      <p id="amText"></p>
+      <div class="am-act" id="amAct"></div>
+    </div>
+  </div>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    $('currentYear').textContent = new Date().getFullYear();
+    var BASE = '<?= webAppUrl ?>';
+    var cfg = { caseTypes: [], byType: {} };
+    var sel = { type: '' };
+    var busy = false;
+
+    (function () {
+      var room = <?!= JSON.stringify(room || '') ?>;
+      if (room) $('room').value = room;
+    })();
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function icon(t) {
+      var s = String(t).toLowerCase();
+      if (/kỹ thuật|thiết bị|sửa/.test(s)) return '🔧';
+      if (/buồng|phòng|dọn|vệ sinh/.test(s)) return '🛏️';
+      if (/ẩm thực|ăn|uống|nhà hàng/.test(s)) return '🍽️';
+      if (/khiếu nại|phàn nàn/.test(s)) return '💬';
+      if (/lễ tân|dịch vụ|tiện ích/.test(s)) return '🛎️';
+      if (/an ninh|bảo vệ/.test(s)) return '🛡️';
+      if (/khác/.test(s)) return '✦';
+      return '✧';
+    }
+
+    function showError(msg, field) {
+      $('formMessage').textContent = msg || '';
+      $('formMessage').hidden = !msg;
+      document.querySelectorAll('.ctl').forEach(function (el) { el.setAttribute('aria-invalid', el.id === field ? 'true' : 'false'); });
+      if (field && $(field)) $(field).focus();
+    }
+
+    /* ---------- Cấu hình loại / nhóm vấn đề từ Config_SLA ---------- */
+    function loadConfig() {
+      google.script.run
+        .withSuccessHandler(function (c) {
+          if (!c || !Array.isArray(c.caseTypes) || !c.caseTypes.length) return configError('Chưa có danh mục yêu cầu nào đang áp dụng.');
+          cfg.caseTypes = c.caseTypes;
+          cfg.byType = c.issueGroupsByType || {};
+          if (!Object.keys(cfg.byType).length && Array.isArray(c.issueGroups)) {
+            c.caseTypes.forEach(function (t) { cfg.byType[t] = c.issueGroups.slice(); });
+          }
+          renderTypes();
+        })
+        .withFailureHandler(function (e) { configError((e && e.message) || 'Không tải được danh mục yêu cầu.'); })
+        .getPublicFormConfig();
+    }
+
+    function configError(msg) {
+      $('types').innerHTML = '';
+      popup({ type: 'error', title: 'Chưa tải được danh mục', text: msg + '\nVui lòng tải lại trang hoặc liên hệ Lễ tân.', ok: 'Tải lại trang', onOk: function () { location.reload(); } });
+    }
+
+    function renderTypes() {
+      // Đưa "Khác" xuống cuối
+      var list = cfg.caseTypes.slice().sort(function (a, b) {
+        return (String(a).toLowerCase() === 'khác') - (String(b).toLowerCase() === 'khác');
+      });
+      $('types').innerHTML = list.map(function (t) {
+        return '<button type="button" class="type" role="radio" data-type="' + esc(t) + '" aria-checked="' + (t === sel.type) + '"><span aria-hidden="true">' + icon(t) + '</span>' + esc(t) + '</button>';
+      }).join('');
+    }
+
+    function pickType(t) {
+      sel.type = t;
+      document.querySelectorAll('.type').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-type') === t)); });
+      var groups = cfg.byType[t] || [];
+      var c = $('category');
+      c.innerHTML = groups.length
+        ? '<option value="">-- Chọn vấn đề --</option>' + groups.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g) + '</option>'; }).join('')
+        : '<option value="">Chưa có vấn đề nào cho mục này</option>';
+      c.disabled = !groups.length;
+      if (groups.length === 1) c.value = groups[0];
+      showError('');
+    }
+
+    $('types').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-type]');
+      if (b) { pickType(b.getAttribute('data-type')); $('category').focus(); }
+    });
+    $('types').addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].indexOf(e.key) < 0) return;
+      var bs = Array.prototype.slice.call(document.querySelectorAll('.type'));
+      var i = bs.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      var n = bs[(i + (e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length];
+      n.focus(); pickType(n.getAttribute('data-type'));
+    });
+
+    $('description').addEventListener('input', function () { $('descCount').textContent = this.value.length + '/1000'; });
+
+    /* ---------- Chuyển bước ---------- */
+    function goStep(n) {
+      $('step1').hidden = n !== 1;
+      $('step2').hidden = n !== 2;
+      $('st1').className = n === 1 ? 'on' : 'done';
+      $('st1').querySelector('i').textContent = n === 1 ? '1' : '✓';
+      $('st2').className = n === 2 ? 'on' : '';
+      showError('');
+      if (n === 2) {
+        $('sumText').textContent = sel.type + ' · ' + $('category').value;
+        var first = ['room', 'guest', 'email'].filter(function (id) { return !$(id).value.trim(); })[0] || 'room';
+        $(first).focus();
+      } else {
+        $('description').focus();
+      }
+    }
+
+    $('nextBtn').addEventListener('click', function () {
+      if (!sel.type) { showError('Vui lòng chọn loại hỗ trợ.'); var t = document.querySelector('.type'); if (t) t.focus(); return; }
+      if (!$('category').value) return showError('Vui lòng chọn vấn đề cụ thể.', 'category');
+      if ($('description').value.trim().length < 5) return showError('Vui lòng mô tả ngắn gọn nhu cầu của bạn.', 'description');
+      goStep(2);
+    });
+    $('backBtn').addEventListener('click', function () { goStep(1); });
+    $('editBtn').addEventListener('click', function () { goStep(1); });
+
+    /* ---------- Gửi ---------- */
+    $('guestRequestForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!$('step1').hidden) { $('nextBtn').click(); return; }
+      if (busy) return;
+      var data = {
+        room: $('room').value.trim(), guest: $('guest').value.trim(), email: $('email').value.trim(),
+        caseType: sel.type, category: $('category').value, description: $('description').value.trim()
+      };
+      if (!data.room) return showError('Vui lòng nhập số phòng.', 'room');
+      if (!data.guest) return showError('Vui lòng nhập họ và tên.', 'guest');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return showError('Email chưa đúng định dạng.', 'email');
+      showError('');
+      busy = true;
+      var btn = $('submitButton');
+      btn.disabled = true; $('backBtn').disabled = true;
+      btn.innerHTML = '<span class="spin"></span>Đang gửi…';
+      var done = function () { busy = false; btn.disabled = false; $('backBtn').disabled = false; btn.textContent = 'Gửi yêu cầu'; };
+      google.script.run
+        .withSuccessHandler(function (r) {
+          done();
+          if (r && r.success) showDone(r, data.email);
+          else popup({ type: 'error', title: 'Chưa gửi được yêu cầu', text: (r && r.message) || 'Chưa thể gửi yêu cầu. Vui lòng thử lại.' });
+        })
+        .withFailureHandler(function (err) { done(); popup({ type: 'error', title: 'Không thể kết nối', text: (err && err.message) || 'Đã xảy ra lỗi khi gửi. Vui lòng kiểm tra kết nối và thử lại.' }); })
+        .submitGuestCase(data);
+    });
+
+    function showDone(r, email) {
+      $('guestRequestForm').hidden = true;
+      $('doneView').hidden = false;
+      $('doneCode').textContent = r.caseId || '';
+      $('mailNote').className = 'mail-note' + (r.emailSent ? '' : ' warn');
+      $('mailNote').textContent = r.emailSent
+        ? 'Email xác nhận đã được gửi đến ' + email + '.'
+        : 'Chưa gửi được email xác nhận — vui lòng lưu lại mã yêu cầu ở trên.';
+      $('trackLink').href = BASE + '?page=track&caseId=' + encodeURIComponent(r.caseId || '');
+      $('doneTitle').focus();
+    }
+
+    $('copyBtn').addEventListener('click', function () {
+      var code = $('doneCode').textContent, b = this;
+      var ok = function () { b.textContent = 'Đã chép ✓'; setTimeout(function () { b.textContent = 'Sao chép'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok, ok);
+      else ok();
+    });
+
+    // Gửi tiếp yêu cầu khác: giữ phòng / tên / email, xóa phần nội dung
+    $('againBtn').addEventListener('click', function () {
+      sel.type = '';
+      renderTypes();
+      $('category').innerHTML = '<option value="">Chọn loại hỗ trợ trước</option>';
+      $('category').disabled = true;
+      $('description').value = '';
+      $('descCount').textContent = '0/1000';
+      $('doneView').hidden = true;
+      $('guestRequestForm').hidden = false;
+      goStep(1);
+      var t = document.querySelector('.type'); if (t) t.focus();
+    });
+
+    /* ---------- Pop-up: popup({type, title, text, ok, cancel, danger, onOk(busy)}) ---------- */
+    var AM = { last: null, busy: false };
+    function popup(o) {
+      var am = $('am'), t = o.type || 'info';
+      if (!am.classList.contains('show')) AM.last = document.activeElement;
+      AM.busy = false;
+      $('amIc').className = 'am-ic ' + t;
+      $('amIc').textContent = t === 'success' ? '✓' : t === 'error' ? '✕' : t === 'info' ? 'i' : '!';
+      $('amTitle').textContent = o.title || '';
+      $('amText').textContent = o.text || '';
+      var act = $('amAct');
+      act.innerHTML = '';
+      function mk(label, cls) { var b = document.createElement('button'); b.type = 'button'; b.className = 'am-btn ' + (cls || ''); b.textContent = label; act.appendChild(b); return b; }
+      var no = o.cancel ? mk(o.cancel) : null;
+      var ok = mk(o.ok || 'Đã hiểu', o.danger ? 'danger' : 'primary');
+      if (no) no.addEventListener('click', closePopup);
+      ok.addEventListener('click', function () {
+        if (!o.onOk) return closePopup();
+        o.onOk(function (text) {
+          AM.busy = true;
+          act.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+          ok.innerHTML = '<span class="spin"></span>' + text;
+        });
+      });
+      am.classList.add('show');
+      am.setAttribute('aria-hidden', 'false');
+      (no || ok).focus();
+    }
+    function closePopup() {
+      if (AM.busy) return;
+      var am = $('am');
+      if (!am.classList.contains('show')) return;
+      am.classList.remove('show');
+      am.setAttribute('aria-hidden', 'true');
+      if (AM.last && document.contains(AM.last)) AM.last.focus();
+    }
+    function popupOpen() { return $('am').classList.contains('show'); }
+    $('am').addEventListener('click', function (e) { if (e.target === this) closePopup(); });
+    $('am').addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); closePopup(); return; }
+      if (e.key !== 'Tab') return;
+      var bs = [].slice.call(this.querySelectorAll('button:not(:disabled)'));
+      if (!bs.length) return e.preventDefault();
+      var i = bs.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); bs[bs.length - 1].focus(); }
+      else if (!e.shiftKey && i === bs.length - 1) { e.preventDefault(); bs[0].focus(); }
+    });
+
+    document.addEventListener('DOMContentLoaded', loadConfig);
+  </script>
+</body>
+</html>

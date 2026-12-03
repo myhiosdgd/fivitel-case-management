@@ -1,0 +1,12 @@
+# clasp
+.clasp.json
+.clasprc.json
+# secrets
+.env
+*.secret
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+node_modules/

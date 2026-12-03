@@ -1,0 +1,164 @@
+﻿History_ID,Case_ID,Status_Code,Action_Type,Actor,Action_At,Action_Detail
+HIS-C8D30C3914F7,FV-91409D89,Mới tiếp nhận,Phân công,Trần Quốc Bảo,05/11/2026 23:42:08,Quản lý giao cho Phạm Thị Lan
+HIS-D2F80CEE454E,FV-523DF391,Mới tiếp nhận,Phân công,Trần Quốc Bảo,05/11/2026 23:59:47,Quản lý giao cho Nguyễn Hoàng Nam
+HIS-60C6195F3092,FV-420BE654,Mới tiếp nhận,Phân công,Trần Quốc Bảo,06/11/2026 0:01:21,Quản lý giao cho Nguyễn Hoàng Nam
+HIS-2F33C88382C1,FV-420BE654,Đang xử lý,Cập nhật tiến độ,Nguyễn Hoàng Nam,06/11/2026 1:41:19,Đang kiểm tra
+HIS-29046287C53D,FV-523DF391,Đang xử lý,Cập nhật tiến độ,Nguyễn Hoàng Nam,06/11/2026 2:47:56,Đã cung cấp
+HIS-A6D0C9319AD7,FV-420BE654,Chờ xác nhận hoàn tất,Thay đổi trạng thái,Nguyễn Hoàng Nam,08/11/2026 1:28:24,Đã hoàn thành | Kết quả xử lý: Đã sửa chữa điều hòa cho phòng 501
+HIS-9518FE8565A9,FV-420BE654,Hoàn tất,Xác nhận hoàn tất,Phan Trần Tú Sương,08/11/2026 2:25:03,Lễ tân xác nhận Case đã hoàn tất.
+HIS-86A70820FF92,FV-54246913,Chờ phân công,Tạo Case,Khách hàng,28/11/2026 8:52:35,Tạo Case mới. Bộ phận: Buồng phòng
+HIS-649250E713E6,FV-50283E88,Đã hủy,Hủy Case,Khách hàng,28/11/2026 20:58:38,Khách tự hủy yêu cầu.
+HIS-BCC2C408E1A5,FV-420BE654,Hoàn tất,Khách đánh giá,Khách hàng,28/11/2026 20:59:13,Đánh giá 5/5 | okii
+HIS-EA3D8413A702,FV-D67AF45D,Chờ phân công,Phân loại,Lê Thị Trà My,30/11/2026 7:53:30,Mới tiếp nhận → Chờ phân công | Xác nhận bộ phận: Buồng phòng → Lễ tân
+HIS-BBE52EF1A8A7,FV-D67AF45D,Đã hủy,Hủy Case,Lê Thị Trà My,30/11/2026 7:54:53,Chờ phân công → Đã hủy | Lễ tân hủy Case.
+HIS-2C183AF4F209,FV-91F9C3EF,Mới tiếp nhận,Tạo Case,Khách hàng,30/11/2026 8:33:42,Tạo Case mới. Bộ phận: Lễ tân
+HIS-705D06BB5EDF,FV-91F9C3EF,Chờ phân công,Phân loại,Lê Thị Trà My,30/11/2026 8:34:30,Mới tiếp nhận → Chờ phân công | Xác nhận bộ phận: Lễ tân → Lễ tân
+HIS-591F43AFCED5,FV-7BCC4691,Đã hủy,Hủy Case,Lê Thị Trà My,30/11/2026 8:35:35,Mới tiếp nhận → Đã hủy | Lễ tân hủy Case.
+HIS-DEBFC0F8B7A2,FV-91F9C3EF,Đã phân công,Phân công,Lê Thị Trà My,30/11/2026 8:37:36,Quản lý giao cho Lý Thu Trang
+HIS-51B6A6F2CEF8,FV-B23D2310,Chờ phân công,Tạo Case,Lễ tân - Lê Thị Trà My,30/11/2026 8:44:47,Tạo Case mới. Bộ phận: Lễ tân
+HIS-088199D74F7B,FV-F64EE772,Mới tiếp nhận,Tạo Case,Khách hàng,30/11/2026 8:49:50,Tạo Case mới. Bộ phận: Cần phân loại
+HIS-E61B7C98FA48,FV-F64EE772,Chờ phân công,Phân loại,Lê Thị Trà My,30/11/2026 8:50:35,Mới tiếp nhận → Chờ phân công | Xác nhận bộ phận: Cần phân loại → Kỹ thuật
+HIS-15B7909E9D5D,FV-91409D89,Đã hủy,Hủy Case,Lê Thị Trà My,30/11/2026 8:56:14,Mới tiếp nhận → Đã hủy | Lễ tân hủy Case.
+HIS-DCAA435ABE15,FV-F64EE772,Đã hủy,Hủy Case,Khách hàng,30/11/2026 10:12:01,Khách tự hủy yêu cầu.
+HIS-6CAF5E0104A0,FV-36F8CAAE,Mới tiếp nhận,Tạo Case,Lễ tân - Lê Thị Trà My,30/11/2026 10:32:02,Tạo Case mới. Bộ phận: chưa xác định
+HIS-211E2D5C82D3,FV-B23D2310,Đã hủy,Hủy Case,Lê Thị Trà My,30/11/2026 10:32:54,Chờ phân công → Đã hủy | Lễ tân hủy Case.
+HIS-027D3718F52E,FV-36F8CAAE,Chờ phân công,Phân loại,Lê Thị Trà My,30/11/2026 10:33:14,Mới tiếp nhận → Chờ phân công | Xác nhận bộ phận: Quản lý
+HIS-73ED5EBFB847,FV-07F895C2,Chờ phân công,Tạo Case,Lễ tân - Phan Trần Tú Sương,30/11/2026 11:31:35,Tạo Case mới. Bộ phận: F&B
+HIS-2B0F5DFADAF0,FV-54246913,Đã phân công,Phân công,Lê Thị Trà My,30/11/2026 12:26:59,Quản lý giao cho Đỗ Hữu Dũng
+HIS-FCE7A0CDE2A3,FV-07F895C2,Đã phân công,Phân công,Lê Thị Trà My,30/11/2026 12:29:43,Quản lý giao cho Võ Đức Quân
+HIS-B98A5A90F53C,FV-54246913,Đang xử lý,Cập nhật tiến độ,Đỗ Hữu Dũng,30/11/2026 13:05:09,Nhân viên đã xác nhận tiếp nhận Case.
+HIS-FFC82E298B00,FV-BD61FABE,Mới tiếp nhận,Tạo Case,Khách hàng,30/11/2026 19:57:08,Tạo Case mới. Bộ phận: chưa xác định
+HIS-5556F1000FAA,FV-65B8E5DD,Mới tiếp nhận,Tạo Case,Khách hàng,02/12/2026 7:05:19,Tạo Case mới. Bộ phận: chưa xác định
+HIS-A8EC5B3A0CE5,FV-65B8E5DD,Chờ phân công,Phân loại,Lê Thị Trà My,02/12/2026 7:07:55,Mới tiếp nhận → Chờ phân công | Khác → Hỗ trợ sau lưu trú / Phản hồi về trải nghiệm lưu trú | Bộ phận: Lễ tân | Ưu tiên: Bình thường
+HIS-CEB33C9212D4,FV-FEB625F7,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 7:18:27,Tạo Case mới. Bộ phận: Lễ tân
+HIS-F2A06C1B4790,FV-FEB625F7,Đã phân công,Phân công,Lê Thị Trà My,02/12/2026 7:33:20,Quản lý giao cho Hoàng Thị Thảo
+HIS-548E10E5C76C,FV-36F8CAAE,Đã phân công,Phân công,Lê Thị Trà My,02/12/2026 7:50:21,Quản lý giao cho Ngô Thị Dung | Ghi chú: Cần quản lý xử lý case này
+HIS-4800EA186EF7,FV-36F8CAAE,Đang xử lý,Tiếp nhận,Ngô Thị Dung,02/12/2026 7:51:10,Quản lý tiếp nhận Case
+HIS-73C0DA702DB8,FV-36F8CAAE,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Ngô Thị Dung,02/12/2026 7:52:18,"Quản lý gửi kết quả xử lý | Kết quả xử lý: Đã xử lý, xin lỗi khách hàng"
+HIS-3D207A9C2B32,FV-8942D4FB,Chờ phân công,Tạo Case,Lễ tân - Lê Thị Trà My,02/12/2026 8:31:42,Tạo Case mới. Bộ phận: Quản lý
+HIS-D8503F568E31,FV-36F8CAAE,Chờ xác nhận hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 9:04:19,Đánh giá 5/5 | hài lòng với quá trình xử lý
+HIS-780CC7F23207,FV-36F8CAAE,Hoàn tất,Đóng Case,Lê Thị Trà My,02/12/2026 9:11:55,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-B5864FA5F3E3,FV-TS01000,Mới tiếp nhận,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:26:48,[TEST] Tạo Case. Bộ phận: chưa xác định
+HIS-E1763C403ABE,FV-TS02001,Mới tiếp nhận,Tạo Case,Khách hàng,02/12/2026 9:26:49,[TEST] Tạo Case. Bộ phận: chưa xác định
+HIS-38A7E08CB8B4,FV-TS03002,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:26:49,[TEST] Tạo Case. Bộ phận: Kỹ thuật
+HIS-0E930EB85E6A,FV-TS04003,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:26:50,[TEST] Tạo Case. Bộ phận: Lễ tân
+HIS-47B5BC03C491,FV-TS05004,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:26:50,[TEST] Tạo Case. Bộ phận: Buồng phòng
+HIS-DE221405452B,FV-TS06005,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:26:52,[TEST] Tạo Case. Bộ phận: Buồng phòng
+HIS-AC82890F5167,FV-TS07006,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:26:52,[TEST] Tạo Case. Bộ phận: F&B
+HIS-AE651627184C,FV-TS07006,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:26:53,[TEST] Giao cho Trần Minh Đức
+HIS-B54099C3F550,FV-TS08007,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:26:54,[TEST] Tạo Case. Bộ phận: Lễ tân
+HIS-1A0E2ACEEBB2,FV-TS08007,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:26:54,[TEST] Giao cho Nguyễn Hoàng Nam
+HIS-253FCE857A7B,FV-TS09008,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:26:55,[TEST] Tạo Case. Bộ phận: Kỹ thuật
+HIS-EF640FAB3180,FV-TS09008,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:26:56,[TEST] Giao cho Dương Ngọc An
+HIS-42C771452961,FV-TS09008,Đang xử lý,Tiếp nhận,Dương Ngọc An,02/12/2026 9:26:57,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-A92C7FB61854,FV-TS10009,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:26:57,[TEST] Tạo Case. Bộ phận: Buồng phòng
+HIS-8A1E8EE53519,FV-TS10009,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:26:58,[TEST] Giao cho Phạm Thị Lan
+HIS-FF2A10F053F7,FV-TS10009,Đang xử lý,Tiếp nhận,Phạm Thị Lan,02/12/2026 9:26:59,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-76D4D3E88B96,FV-TS11010,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:00,[TEST] Tạo Case. Bộ phận: Kỹ thuật
+HIS-608F697DEEC6,FV-TS11010,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:00,[TEST] Giao cho Phạm Hữu Hà
+HIS-7B0E3670023E,FV-TS11010,Đang xử lý,Tiếp nhận,Phạm Hữu Hà,02/12/2026 9:27:01,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-52C02E23FCFD,FV-TS12011,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:01,[TEST] Tạo Case. Bộ phận: Lễ tân
+HIS-7502AA55E573,FV-TS12011,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:02,[TEST] Giao cho Bùi Minh Sơn
+HIS-97D9A4FFD280,FV-TS12011,Đang xử lý,Tiếp nhận,Bùi Minh Sơn,02/12/2026 9:27:03,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-E62E49A3BC18,FV-TS13012,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:27:04,[TEST] Tạo Case. Bộ phận: Quản lý
+HIS-365FD945D045,FV-TS13012,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:04,[TEST] Giao cho Ngô Thị Dung
+HIS-802154243CE8,FV-TS14013,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:05,[TEST] Tạo Case. Bộ phận: Buồng phòng
+HIS-EF085637DB21,FV-TS14013,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:05,[TEST] Giao cho Phạm Văn Chi
+HIS-61BDD8357D04,FV-TS14013,Đang xử lý,Tiếp nhận,Phạm Văn Chi,02/12/2026 9:27:06,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-316B00965391,FV-TS14013,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Phạm Văn Chi,02/12/2026 9:27:06,"[TEST] Kết quả: Đã mang lên 1 bộ bàn chải, dao cạo và kem đánh răng."
+HIS-18F386392478,FV-TS15014,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:07,[TEST] Tạo Case. Bộ phận: Lễ tân
+HIS-0F32941881F8,FV-TS15014,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:07,[TEST] Giao cho Huỳnh Thanh Yến
+HIS-DC4762D24F19,FV-TS15014,Đang xử lý,Tiếp nhận,Huỳnh Thanh Yến,02/12/2026 9:27:08,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-B1F0D7912458,FV-TS15014,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Huỳnh Thanh Yến,02/12/2026 9:27:08,"[TEST] Kết quả: Đã nhắc nhở nhân viên ca sáng, cập nhật ghi chú phòng không dọn trước 10h."
+HIS-E593E585C057,FV-TS16015,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:27:09,[TEST] Tạo Case. Bộ phận: Quản lý
+HIS-57A250A37D03,FV-TS16015,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:10,[TEST] Giao cho Ngô Thị Dung
+HIS-E37F6388952C,FV-TS16015,Đang xử lý,Tiếp nhận,Ngô Thị Dung,02/12/2026 9:27:10,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-1E8832E3F8CC,FV-TS16015,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Ngô Thị Dung,02/12/2026 9:27:11,"[TEST] Kết quả: Đã chuyển khách sang phòng 707, phun khử trùng phòng 705, tặng voucher ăn sáng."
+HIS-1AF8445729C2,FV-TS17016,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:11,[TEST] Tạo Case. Bộ phận: F&B
+HIS-0214C0A601DC,FV-TS17016,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:12,[TEST] Giao cho Nguyễn Quốc Phúc
+HIS-EEB388118B98,FV-TS17016,Đang xử lý,Tiếp nhận,Nguyễn Quốc Phúc,02/12/2026 9:27:12,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-94A7D6B1B42C,FV-TS17016,Đang xử lý,Xử lý tiếp,Lễ tân (test),02/12/2026 9:27:13,"[TEST] B - Còn cần hỗ trợ, xử lý tiếp"
+HIS-D6AC8C0E1CBC,FV-TS17016,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Nguyễn Quốc Phúc,02/12/2026 9:27:13,[TEST] Kết quả: Lần 2: Bếp đã bổ sung 3 món chay và giữ đến 10h.
+HIS-CA7B86615098,FV-TS18017,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:14,[TEST] Tạo Case. Bộ phận: Buồng phòng
+HIS-9FCEA814A75A,FV-TS18017,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:14,[TEST] Giao cho Ngô Quốc Khánh
+HIS-1CE08C6087B3,FV-TS18017,Đang xử lý,Tiếp nhận,Ngô Quốc Khánh,02/12/2026 9:27:15,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-1C0A2114FE98,FV-TS18017,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Ngô Quốc Khánh,02/12/2026 9:27:15,[TEST] Kết quả: Đã thay toàn bộ khăn tắm.
+HIS-0C200FD2779B,FV-TS18017,Hoàn tất,Đóng Case,Lễ tân (test),02/12/2026 9:27:15,[TEST] A - Khách hài lòng
+HIS-860A40C2239B,FV-TS19018,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:27:16,[TEST] Tạo Case. Bộ phận: Kỹ thuật
+HIS-463EB240564E,FV-TS19018,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:17,[TEST] Giao cho Lê Minh Tú
+HIS-EAC0F4F433BF,FV-TS19018,Đang xử lý,Tiếp nhận,Lê Minh Tú,02/12/2026 9:27:17,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-AF67FC115C95,FV-TS19018,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Lê Minh Tú,02/12/2026 9:27:18,"[TEST] Kết quả: Đã dò lại kênh, hướng dẫn khách dùng remote."
+HIS-91C10D40F2D0,FV-TS19018,Hoàn tất,Đóng Case,Lễ tân (test),02/12/2026 9:27:18,[TEST] A - Khách hài lòng
+HIS-EDE6F5A9F74D,FV-TS19018,Hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 9:27:19,[TEST] Đánh giá 5/5
+HIS-94A8546ADCD8,FV-TS20019,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:19,[TEST] Tạo Case. Bộ phận: Buồng phòng
+HIS-CA7BAF91DDE1,FV-TS20019,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:20,[TEST] Giao cho Hồ Thị Vy
+HIS-21E2F2AC441E,FV-TS20019,Đang xử lý,Tiếp nhận,Hồ Thị Vy,02/12/2026 9:27:20,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-C278B477923F,FV-TS20019,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Hồ Thị Vy,02/12/2026 9:27:21,"[TEST] Kết quả: Đã hút bụi lại lần 3, lau sàn ban công."
+HIS-9051565FD379,FV-TS20019,Chờ phân công,Mở lại Case,Lễ tân (test),02/12/2026 9:27:21,[TEST] Đã mở lại 2 lần
+HIS-A7F3ADCCFA27,FV-TS20019,Hoàn tất,Đóng Case,Lễ tân (test),02/12/2026 9:27:22,[TEST] A - Khách hài lòng
+HIS-E8ED272A50CD,FV-TS21020,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 9:27:22,[TEST] Tạo Case. Bộ phận: F&B
+HIS-490F0AB4DA4D,FV-TS21020,Đã phân công,Phân công,Quản lý (test),02/12/2026 9:27:23,[TEST] Giao cho Bùi Thu Uyên
+HIS-CC18D1E583F5,FV-TS21020,Đang xử lý,Tiếp nhận,Bùi Thu Uyên,02/12/2026 9:27:23,"[TEST] Tiếp nhận Case, bắt đầu tính SLA"
+HIS-BCF655CD7673,FV-TS21020,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Bùi Thu Uyên,02/12/2026 9:27:24,[TEST] Kết quả: Đã làm lại món và miễn phí đơn hàng.
+HIS-AAD46D15CBFB,FV-TS21020,Hoàn tất,Đóng Case,Lễ tân (test),02/12/2026 9:27:25,"[TEST] C - Chưa hài lòng, không cần hỗ trợ thêm"
+HIS-0E73C56FE2B4,FV-TS21020,Hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 9:27:25,[TEST] Đánh giá 2/5
+HIS-ABD0C00BFD02,FV-TS22021,Chờ phân công,Tạo Case,Lễ tân - dữ liệu test,02/12/2026 9:27:26,[TEST] Tạo Case. Bộ phận: Lễ tân
+HIS-E730C9A94CB7,FV-TS22021,Đã hủy,Hủy Case,Khách hàng,02/12/2026 9:27:27,[TEST] Khách tự hủy yêu cầu.
+HIS-1EA0C1F1A7AD,FV-TS15014,Đang xử lý,Xử lý tiếp,Lê Thị Trà My,02/12/2026 9:42:33,"Chờ xác nhận hoàn tất → Đang xử lý | B - Còn cần hỗ trợ, xử lý tiếp | Khách cần hỗ trợ thêm"
+HIS-F9317969E22B,FV-TS13012,Đang xử lý,Tiếp nhận,Ngô Thị Dung,02/12/2026 9:49:02,Quản lý tiếp nhận Case
+HIS-D04943B32BF1,FV-TS13012,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Ngô Thị Dung,02/12/2026 9:50:39,Quản lý gửi kết quả xử lý | Kết quả xử lý: Đã xin lỗi khách và hoàn tiền lại.
+HIS-F9CFE40F2F54,FV-TS13012,Chờ xác nhận hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 9:52:26,Đánh giá 4/5
+HIS-25810D16B099,FV-TS13012,Hoàn tất,Đóng Case,Lê Thị Trà My,02/12/2026 9:53:56,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-243CB1FBD7AF,FV-TS18017,Hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 10:04:02,Đánh giá 1/5
+HIS-8A945DC5A94B,FV-TS15014,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Huỳnh Thanh Yến,02/12/2026 10:04:29,Lễ tân gửi kết quả xử lý | Kết quả xử lý: Đã xử lý
+HIS-B2C8F8516606,FV-TS15014,Chờ xác nhận hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 10:06:51,Đánh giá 5/5
+HIS-1C93DCA07C14,FV-TS15014,Hoàn tất,Đóng Case,Huỳnh Thanh Yến,02/12/2026 10:07:17,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-756AB578B8F7,FV-TS16015,Hoàn tất,Đóng Case,Huỳnh Thanh Yến,02/12/2026 10:07:57,"Chờ xác nhận hoàn tất → Hoàn tất | C - Chưa hài lòng, không cần hỗ trợ thêm | Chưa hài lòng"
+HIS-D9380F5AF23F,FV-TS17016,Hoàn tất,Đóng Case,Huỳnh Thanh Yến,02/12/2026 10:08:43,Chờ xác nhận hoàn tất → Hoàn tất | Không liên hệ được khách | không
+HIS-C340317667E9,FV-TS03002,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 11:12:36,Quản lý giao cho Trần Gia Bình
+HIS-F99A2B5368EB,FV-TS04003,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 11:13:05,Quản lý giao cho Lý Thu Trang
+HIS-4B332BB64D59,FV-TS06005,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 11:13:17,Quản lý giao cho Nguyễn Đức Linh
+HIS-96E8C269A4C1,FV-8942D4FB,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 11:14:43,Quản lý giao cho Ngô Thị Dung | Ghi chú: Cần quản lý can thiệp
+HIS-DEBCBF20F5EF,FV-54246913,Đang xử lý,Cập nhật tiến độ,Đỗ Hữu Dũng,02/12/2026 11:18:10,Xử lý
+HIS-F5C6F5314D40,FV-8942D4FB,Đang xử lý,Tiếp nhận,Ngô Thị Dung,02/12/2026 11:19:04,Quản lý tiếp nhận Case
+HIS-AD8EB9B543CF,FV-8942D4FB,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Ngô Thị Dung,02/12/2026 11:19:41,Quản lý gửi kết quả xử lý | Kết quả xử lý: Doneeee
+HIS-BDA8EC76A191,FV-BD61FABE,Chờ phân công,Phân loại,Huỳnh Thanh Yến,02/12/2026 11:38:40,Mới tiếp nhận → Chờ phân công | Khác → Thanh toán / hóa đơn / Yêu cầu hoàn tiền / tranh chấp | Bộ phận: Quản lý | Ưu tiên: Cao
+HIS-53A430A85C25,FV-BD61FABE,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 11:41:46,Quản lý giao cho Ngô Thị Dung | Ghi chú: Quản lý
+HIS-CA45013D6BF5,FV-BD61FABE,Đang xử lý,Tiếp nhận,Ngô Thị Dung,02/12/2026 11:42:06,Quản lý tiếp nhận Case
+HIS-EAA35CA896BE,FV-BD61FABE,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Ngô Thị Dung,02/12/2026 11:42:31,Quản lý gửi kết quả xử lý | Kết quả xử lý: Đã xử lý
+HIS-7E67AFA89ED3,FV-54246913,Đang xử lý,Cập nhật tiến độ,Đỗ Hữu Dũng,02/12/2026 11:53:52,Đã xử lý
+HIS-FFBC2958E679,FV-54246913,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Đỗ Hữu Dũng,02/12/2026 11:54:17,Nhân viên gửi kết quả xử lý. | Kết quả xử lý: Doneeeee
+HIS-5359F52DC460,FV-65B8E5DD,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 12:05:27,Quản lý giao cho Hoàng Thị Thảo
+HIS-1D21CA443C49,FV-FD917540,Đã hủy,Hủy Case,Huỳnh Thanh Yến,02/12/2026 12:06:11,Mới tiếp nhận → Đã hủy | Khách không còn nhu cầu hỗ trợ
+HIS-10959641D1A6,FV-E40A28C9,Mới tiếp nhận,Tạo Case,Khách hàng,02/12/2026 12:08:57,Tạo Case mới. Bộ phận: chưa xác định
+HIS-B82F07984CBB,FV-TS02001,Chờ phân công,Phân loại,Huỳnh Thanh Yến,02/12/2026 12:22:53,Mới tiếp nhận → Chờ phân công | Bộ phận: Quản lý
+HIS-04601647A617,FV-F0740BD6,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 13:28:20,Tạo Case mới. Bộ phận: Lễ tân
+HIS-783E5599117E,FV-907F959D,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 13:44:26,Tạo Case mới. Bộ phận: Lễ tân
+HIS-72886B72FD86,FV-907F959D,Đã hủy,Hủy Case,Khách hàng,02/12/2026 13:44:58,Khách tự hủy yêu cầu.
+HIS-34ADC23567F6,FV-A005AE4D,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 13:53:49,Tạo Case mới. Bộ phận: Buồng phòng
+HIS-3A24332E8B75,FV-653E9896,Đã hủy,Hủy Case,Khách hàng,02/12/2026 13:55:26,Khách tự hủy yêu cầu.
+HIS-84A4E592266B,FV-A005AE4D,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 14:39:40,Quản lý giao cho Nguyễn Đức Linh (khác đề xuất: Đỗ Hữu Dũng) | Ghi chú: Thuận tiện di chuyển hơn
+HIS-8AAE50794B7E,FV-54246913,Hoàn tất,Đóng Case,Lê Thị Trà My,02/12/2026 14:48:07,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-F34D5F4E8526,FV-4843588F,Mới tiếp nhận,Tạo Case,Khách hàng,02/12/2026 21:54:02,Tạo Case mới. Bộ phận: chưa xác định
+HIS-2734268FBFFD,FV-AFC151E5,Chờ phân công,Tạo Case,Khách hàng,02/12/2026 22:44:24,Tạo Case mới. Bộ phận: Lễ tân
+HIS-7FFE0C420686,FV-F0740BD6,Đã phân công,Phân công,Ngô Thị Dung,02/12/2026 22:53:16,Quản lý giao cho Đặng Gia Long
+HIS-29449F9B9221,FV-F0740BD6,Đang xử lý,Tiếp nhận,Đặng Gia Long,02/12/2026 22:55:19,Lễ tân tiếp nhận Case
+HIS-6B2EA92DCB38,FV-F0740BD6,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Đặng Gia Long,02/12/2026 22:56:16,Lễ tân gửi kết quả xử lý | Kết quả xử lý: Khách sạn đã ghi nhận đanh giá từ bạn.
+HIS-71B04F716D95,FV-F0740BD6,Chờ xác nhận hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 22:57:57,Đánh giá 5/5
+HIS-FB048BC42C95,FV-TS14013,Hoàn tất,Đóng Case,Đặng Gia Long,02/12/2026 22:59:32,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-24B75CE4DB9A,FV-8942D4FB,Hoàn tất,Đóng Case,Đặng Gia Long,02/12/2026 22:59:49,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-7DCEFCEE09C7,FV-F0740BD6,Hoàn tất,Đóng Case,Đặng Gia Long,02/12/2026 23:00:06,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-2F9707915A8B,FV-8942D4FB,Hoàn tất,Khách đánh giá,Khách hàng,02/12/2026 23:03:22,Đánh giá 4/5
+HIS-E49E4CF11E71,FV-801B91B4,Chờ phân công,Tạo Case,Khách hàng,03/12/2026 0:02:48,Tạo Case mới. Bộ phận: Kỹ thuật
+HIS-A7FE00F565EB,FV-E40A28C9,Đã hủy,Hủy Case,Khách hàng,03/12/2026 0:07:23,Khách tự hủy yêu cầu.
+HIS-625B5B338B51,FV-907F959D,Đã hủy,Hủy Case,Khách hàng,03/12/2026 0:09:23,Khách tự hủy yêu cầu.
+HIS-33333BA54836,FV-801B91B4,Đã phân công,Phân công,Ngô Thị Dung,03/12/2026 0:20:38,Quản lý giao cho Lê Minh Tú
+HIS-250978FA862B,FV-801B91B4,Đang xử lý,Tiếp nhận,Lê Minh Tú,03/12/2026 0:25:04,Nhân viên đã xác nhận tiếp nhận Case.
+HIS-FD1100D72438,FV-801B91B4,Chờ xác nhận hoàn tất,Gửi kết quả xử lý,Lê Minh Tú,03/12/2026 0:27:06,Nhân viên gửi kết quả xử lý. | Kết quả xử lý: Đã xử lý xong
+HIS-6E8A1ABFCEFE,FV-801B91B4,Chờ xác nhận hoàn tất,Khách đánh giá,Khách hàng,03/12/2026 0:28:27,Đánh giá 5/5
+HIS-5EE05890F40C,FV-TS01000,Chờ phân công,Chọn bộ phận,Lê Thị Trà My,03/12/2026 0:39:16,Mới tiếp nhận → Chờ phân công | Bộ phận: Kỹ thuật
+HIS-457DC0B08E57,FV-4F038A3D,Đã hủy,Hủy Case,Lê Thị Trà My,03/12/2026 0:41:25,Mới tiếp nhận → Đã hủy | Khách không còn nhu cầu hỗ trợ nữa.
+HIS-258A6BDC3AFC,FV-BD61FABE,Hoàn tất,Đóng Case,Lê Thị Trà My,03/12/2026 0:44:06,Chờ xác nhận hoàn tất → Hoàn tất | A - Khách hài lòng
+HIS-0D85AB485516,FV-TS18017,Chờ phân công,Mở lại Case,Lê Thị Trà My,03/12/2026 0:46:11,Hoàn tất → Chờ phân công | cần xử lý | Khách phàn nàn về nhân viên Ngô Quốc Khánh
+HIS-FBAC173F2D63,FV-FDB20252,Chờ phân công,Tạo Case,Lễ tân - Lê Thị Trà My,03/12/2026 0:47:53,Tạo Case mới. Bộ phận: Buồng phòng
+HIS-94CBFF52D14B,FV-B1D24F4A,Chờ phân công,Tạo Case,Lễ tân - Lê Thị Trà My,03/12/2026 0:50:16,Tạo Case mới. Bộ phận: Lễ tân

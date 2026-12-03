@@ -1,0 +1,3666 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173447">
+  <title>FIVITEL | Reception Service Desk</title>
+
+  <style>
+    :root {
+      --navy: #173447;
+      --navy-dark: #102734;
+      --gold: #c6a66b;
+      --gold-hover: #ae8c52;
+      --cream: #f8f6f1;
+      --text: #263746;
+      --muted: #78858d;
+      --white: #ffffff;
+      --border: #e9e7e1;
+      --green: #39724b;
+      --red: #b84040;
+      --shadow: 0 8px 25px rgba(16,39,52,.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    button, input, select, textarea {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ===== LAYOUT ===== */
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== SIDEBAR ===== */
+
+    .sidebar {
+      width: 265px;
+      min-width: 265px;
+      min-height: 100vh;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      z-index: 50;
+    }
+
+    .sidebar-top {
+      padding: 28px 23px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-family: "Palatino Linotype", serif;
+      font-size: 25px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-size: 23px;
+      letter-spacing: 2px;
+      color: white;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      letter-spacing: 2.3px;
+      color: #d8c49d;
+      margin-top: 4px;
+    }
+
+    /* PROFILE */
+
+    .profile-area {
+      padding: 20px 17px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 12px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 7px;
+      min-width: 0;
+    }
+
+    .profile-avatar {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy-dark);
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .profile-info {
+      min-width: 0;
+    }
+
+    .profile-info strong {
+      display: block;
+      font-size: 12px;
+      color: white;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-info span {
+      display: block;
+      font-size: 10px;
+      color: #c5d0d5;
+      margin-top: 3px;
+    }
+
+    /* NAVIGATION */
+
+    .nav-section {
+      padding: 25px 17px;
+      flex: 1;
+    }
+
+    .nav-label {
+      color: #b5c2c8;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin: 0 12px 14px;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 12px 13px;
+      border-radius: 5px;
+      border-left: 3px solid transparent;
+      color: #d0d9dd;
+      font-size: 13px;
+      font-weight: 600;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .nav-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 17px;
+      color: #d8c49d;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.08);
+      color: white;
+    }
+
+    .nav-item.active {
+      background: rgba(255,255,255,.10);
+      border-left-color: var(--gold);
+      color: white;
+    }
+
+    .nav-item.active .nav-icon {
+      color: var(--gold);
+    }
+
+    /* LOGOUT */
+
+    .sidebar-bottom {
+      padding: 20px 17px 25px;
+      border-top: 1px solid rgba(255,255,255,.13);
+    }
+
+    .logout-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 15px;
+      border: 1px solid var(--gold);
+      border-radius: 5px;
+      background: var(--gold);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+
+    .logout-btn:hover {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ===== MAIN CONTENT ===== */
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 32px 35px;
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn .2s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: .5; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .page-heading h1 {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-size: 31px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--navy);
+      margin-bottom: 7px;
+    }
+
+    .page-heading p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .section-label {
+      color: #a3834b;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    /* BUTTONS */
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: .2s ease;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border: 1px solid var(--gold);
+      color: white;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+      border-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      border: 1px solid var(--navy);
+      color: white;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-dark);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: #9b7940;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    /* ===== STAT CARDS ===== */
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 19px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--gold);
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-bottom: 11px;
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--navy);
+      font-family: "Palatino Linotype", serif;
+      font-size: 29px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    /* ===== PANELS ===== */
+
+    .panel {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 23px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 19px;
+    }
+
+    .panel-heading h2 {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      color: var(--navy);
+      font-size: 21px;
+      font-weight: 500;
+    }
+
+    .panel-description {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ===== TABLE ===== */
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 820px;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f5f2eb;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      text-align: left;
+      padding: 13px 12px;
+      white-space: nowrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      color: var(--text);
+      font-size: 11px;
+      padding: 13px 12px;
+      border-bottom: 1px solid #efeee9;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover td {
+      background: #fcfbf8;
+    }
+
+    .case-link {
+      color: var(--navy);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .case-link:hover {
+      color: #a3834b;
+      text-decoration: underline;
+    }
+
+    .case-actions {
+      min-width: 245px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .case-actions select {
+      min-height: 34px;
+      padding: 6px 8px;
+      font-size: 11px;
+    }
+
+    .case-actions .btn {
+      padding: 7px 10px;
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .case-action-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: #a33d3d;
+      border: 1px solid #e4caca;
+    }
+
+    .btn-danger-outline:hover {
+      background: #fff4f3;
+      border-color: #b84040;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 35px 15px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ===== STATUS ===== */
+
+    .badge {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-new {
+      background: #edf1f3;
+      color: #31556b;
+    }
+
+    .status-processing {
+      background: #f7f0e3;
+      color: #98712f;
+    }
+
+    .status-waiting {
+      background: #f0edf4;
+      color: #70588e;
+    }
+
+    .status-completed {
+      background: #edf5ef;
+      color: #39724b;
+    }
+
+    .status-cancelled {
+      background: #f0efed;
+      color: #737873;
+    }
+
+    .sla-overdue {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .sla-normal {
+      color: var(--green);
+      font-weight: 600;
+    }
+    
+    .sla-warning {
+      color: #9a6c20;
+      font-weight: 700;
+    }
+
+    /* ===== FILTERS ===== */
+
+    .filters {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 19px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      min-height: 43px;
+      padding: 10px 12px;
+      border: 1px solid #dcdedc;
+      border-radius: 5px;
+      background: white;
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198,166,107,.13);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #a5adb2;
+    }
+
+    /* ===== FORM ===== */
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .required {
+      color: var(--red);
+    }
+
+    textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .form-hint {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        margin-top: 25px;
+    }
+
+    .message {
+      display: none;
+      margin-bottom: 18px;
+      padding: 13px 15px;
+      border-radius: 5px;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .message.success {
+      display: block;
+      color: #23623f;
+      background: #edf7f0;
+      border: 1px solid #c8e5d0;
+    }
+
+    .message.error {
+      display: block;
+      color: #963b3b;
+      background: #fff1f0;
+      border: 1px solid #f0ceca;
+    }
+
+    /* ===== MODAL ===== */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16,39,52,.62);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      width: 100%;
+      max-width: 760px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 15px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 17px;
+      margin-bottom: 20px;
+    }
+
+    .modal-header h2 {
+      font-family: "Palatino Linotype", serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--navy);
+    }
+
+    .modal-header p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .close-btn {
+      width: 33px;
+      height: 33px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      background: white;
+      color: var(--navy);
+      font-size: 19px;
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      background: #f5f2eb;
+      border-color: var(--gold);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 17px;
+    }
+
+    .detail-item {
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 13px;
+      min-width: 0;
+    }
+
+    .detail-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-bottom: 5px;
+    }
+
+    .detail-item strong {
+      display: block;
+      color: var(--navy);
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .history-title {
+      font-family: "Palatino Linotype", serif;
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 500;
+      margin: 22px 0 16px;
+    }
+
+    .history-item {
+      border-left: 2px solid var(--gold);
+      padding: 0 0 17px 15px;
+      margin-left: 7px;
+    }
+
+    .history-item strong {
+      color: var(--navy);
+      font-size: 11px;
+    }
+
+    .history-item p {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    @media (max-width: 1150px) {
+      .stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 760px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        min-width: 0;
+        min-height: auto;
+        height: auto;
+        position: relative;
+      }
+
+      .sidebar-top {
+        padding: 16px 18px;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+      }
+
+      .brand-name {
+        font-size: 21px;
+      }
+
+      .profile-area {
+        padding: 12px 15px;
+      }
+
+      .profile-card {
+        padding: 10px;
+      }
+
+      .nav-section {
+        padding: 12px 12px 15px;
+      }
+
+      .nav-label {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        gap: 6px;
+      }
+
+      .nav-item {
+        flex-shrink: 0;
+        padding: 10px;
+        font-size: 11px;
+      }
+
+      .nav-item.active {
+        border-left-color: transparent;
+        border-bottom: 2px solid var(--gold);
+      }
+
+      .sidebar-bottom {
+        padding: 10px 15px 14px;
+      }
+
+      .logout-btn {
+        padding: 10px;
+      }
+
+      .main {
+        padding: 23px 17px;
+      }
+
+      .page-heading h1 {
+        font-size: 26px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 15px;
+      }
+
+      .stat-card strong {
+        font-size: 25px;
+      }
+
+      .panel {
+        padding: 16px;
+      }
+
+      .form-grid,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .topbar > .btn {
+        width: 100%;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+      }
+
+      .form-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      margin-top: 24px;
+      }
+
+          .form-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        margin-top: 24px;
+    }
+
+      .modal-content {
+        padding: 18px;
+      }
+    }
+
+    /* ===== HỘP XÁC NHẬN ĐĂNG XUẤT ===== */
+    .confirm-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(16, 39, 52, .62);
+    }
+
+    .confirm-bg.open {
+      display: flex;
+    }
+
+    .confirm-box {
+      width: 100%;
+      max-width: 400px;
+      padding: 28px 26px 22px;
+      background: #fff;
+      border-top: 4px solid #c6a66b;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+      text-align: center;
+      font-family: inherit;
+      animation: confirmIn .18s ease;
+    }
+
+    @keyframes confirmIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .confirm-icon {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #c6a66b;
+      border-radius: 50%;
+      color: #c6a66b;
+      font-size: 22px;
+    }
+
+    .confirm-title {
+      margin: 0 0 8px;
+      color: #173447;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      font-size: 22px;
+      font-weight: 500;
+    }
+
+    .confirm-text {
+      margin: 0 0 22px;
+      color: #78858d;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .confirm-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .confirm-actions button {
+      flex: 1;
+      min-height: 44px;
+      border-radius: 5px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    #logoutCancel {
+      background: #fff;
+      border: 1px solid #e9e7e1;
+      color: #173447;
+    }
+
+    #logoutCancel:hover {
+      border-color: #c6a66b;
+      color: #9b7940;
+    }
+
+    #logoutOk {
+      background: #c6a66b;
+      border: 1px solid #c6a66b;
+      color: #fff;
+    }
+
+    #logoutOk:hover {
+      background: #ae8c52;
+      border-color: #ae8c52;
+    }
+
+    #actionModalCancel {
+      background: #fff;
+      border: 1px solid #e9e7e1;
+      color: #173447;
+    }
+
+    #actionModalCancel:hover {
+      border-color: #c6a66b;
+      color: #9b7940;
+    }
+
+    #actionModalConfirm {
+      background: #c6a66b;
+      border: 1px solid #c6a66b;
+      color: #fff;
+    }
+
+    #actionModalConfirm:hover {
+      background: #ae8c52;
+      border-color: #ae8c52;
+    }
+  
+/* =========================================================
+   RECEPTION UI REFINEMENT
+   - Main content: one readable sans-serif font
+   - Sidebar: intentionally unchanged
+   - KPI numbers: differentiated semantic colors
+   - Buttons: stronger contrast and clearer hierarchy
+========================================================= */
+
+/* One font family for all main content, headings, labels and numbers */
+.main,
+.main *,
+.modal,
+.modal *,
+.confirm-bg,
+.confirm-bg * {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.main .page-heading h1 {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.35px;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+.main .panel-heading h2 {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.2px;
+}
+
+.main .stat-card strong {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -.6px;
+}
+
+.modal-header h2,
+.history-title,
+.confirm-title {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-weight: 700;
+}
+
+/* KPI colors: total / new / processing / waiting / overdue */
+.main .stats .stat-card:nth-child(1) {
+  --kpi-color: #245b82;
+  --kpi-soft: #edf5fb;
+}
+.main .stats .stat-card:nth-child(2) {
+  --kpi-color: #b7791f;
+  --kpi-soft: #fff7e8;
+}
+.main .stats .stat-card:nth-child(3) {
+  --kpi-color: #286b9b;
+  --kpi-soft: #edf6fc;
+}
+.main .stats .stat-card:nth-child(4) {
+  --kpi-color: #7653a6;
+  --kpi-soft: #f4effb;
+}
+.main .stats .stat-card:nth-child(5) {
+  --kpi-color: #bd3f3f;
+  --kpi-soft: #fff0ef;
+}
+
+.main .stats .stat-card::before {
+  width: 4px;
+  background: var(--kpi-color, var(--gold));
+}
+.main .stats .stat-card strong {
+  color: var(--kpi-color, var(--navy));
+}
+.main .stats .stat-card p {
+  color: #5f6e78;
+  font-size: 11px;
+  font-weight: 600;
+}
+.main .stats .stat-card {
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.main .stats .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 26px rgba(16,39,52,.10);
+}
+
+/* More visible buttons with a consistent height and clear hover/focus states */
+.main .btn,
+.modal .btn,
+.confirm-bg button {
+  min-height: 38px;
+  border-radius: 6px;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05px;
+  transition: background .18s ease, border-color .18s ease,
+              color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.main .btn-gold {
+  color: #fff;
+  background: #ad843e;
+  border: 1px solid #ad843e;
+  box-shadow: 0 3px 8px rgba(173,132,62,.20);
+}
+.main .btn-gold:hover {
+  color: #fff;
+  background: #916b2e;
+  border-color: #916b2e;
+  box-shadow: 0 5px 12px rgba(145,107,46,.25);
+  transform: translateY(-1px);
+}
+
+.main .btn-navy {
+  color: #fff;
+  background: #173f59;
+  border: 1px solid #173f59;
+  box-shadow: 0 3px 8px rgba(23,63,89,.18);
+}
+.main .btn-navy:hover {
+  color: #fff;
+  background: #102c40;
+  border-color: #102c40;
+  box-shadow: 0 5px 12px rgba(16,44,64,.23);
+  transform: translateY(-1px);
+}
+
+.main .btn-outline {
+  color: #173f59;
+  background: #f1f6fa;
+  border: 1px solid #b9cbd8;
+}
+.main .btn-outline:hover {
+  color: #102c40;
+  background: #e2edf4;
+  border-color: #6e91a8;
+  box-shadow: 0 3px 8px rgba(23,63,89,.10);
+}
+
+.main .btn-danger-outline {
+  color: #a83232;
+  background: #fff1f0;
+  border: 1px solid #e4b6b3;
+}
+.main .btn-danger-outline:hover {
+  color: #fff;
+  background: #b84040;
+  border-color: #b84040;
+  box-shadow: 0 4px 10px rgba(184,64,64,.18);
+}
+
+.main button:focus-visible,
+.modal button:focus-visible,
+.confirm-bg button:focus-visible {
+  outline: 3px solid rgba(47,116,158,.30);
+  outline-offset: 2px;
+}
+
+.main button:disabled,
+.modal button:disabled,
+.confirm-bg button:disabled {
+  opacity: .55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Form action buttons: primary action stands out, cancel stays secondary */
+.main .form-actions .btn-gold {
+  min-width: 150px;
+}
+.main .form-actions .btn-outline {
+  min-width: 110px;
+}
+
+/* Slightly improve readability of tables and form controls */
+.main th {
+  font-size: 11px;
+  font-weight: 700;
+}
+.main td {
+  font-size: 12px;
+}
+.main input,
+.main select,
+.main textarea {
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 13px;
+}
+.main .badge {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Keep modal actions visually consistent with the refreshed interface */
+.confirm-title {
+  font-size: 21px;
+}
+#logoutOk,
+#actionModalConfirm {
+  color: #fff;
+  background: #ad843e;
+  border: 1px solid #ad843e;
+  box-shadow: 0 3px 8px rgba(173,132,62,.18);
+}
+#logoutOk:hover,
+#actionModalConfirm:hover {
+  color: #fff;
+  background: #916b2e;
+  border-color: #916b2e;
+}
+#logoutCancel,
+#actionModalCancel {
+  color: #173f59;
+  background: #f1f6fa;
+  border: 1px solid #b9cbd8;
+}
+#logoutCancel:hover,
+#actionModalCancel:hover {
+  background: #e2edf4;
+  border-color: #6e91a8;
+}
+
+@media (max-width: 760px) {
+  .main .page-heading h1 { font-size: 23px; }
+  .main .stats .stat-card strong { font-size: 26px; }
+  .main .btn { min-height: 40px; }
+}
+
+.sla-cd { display:block; margin-top:4px; font-size:12px; font-weight:700; color:#1d6b4f; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.sla-cd.late { color:#b3261e; }
+
+/* ===== QUẢN LÝ CASE / CASE CỦA TÔI ===== */
+.nav-item { position: relative; }
+.nav-count { margin-left: auto; min-width: 20px; padding: 2px 7px; border-radius: 10px; background: var(--gold); color: #173447; font-size: 10px; font-weight: 700; text-align: center; }
+.nav-count:empty { display: none; }
+.action-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+/* Ô thao tác: mặc định xanh navy, đang chọn chuyển vàng (màu chủ đạo) */
+.action-tab { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--navy); border-radius: 7px; background: var(--navy); text-align: left; cursor: pointer; transition: background .15s, border-color .15s, box-shadow .15s, transform .15s; }
+.action-tab:hover { background: #21475f; border-color: #21475f; transform: translateY(-1px); }
+.action-tab.active { background: var(--gold); border-color: var(--gold); box-shadow: 0 4px 14px rgba(198,166,107,.35); }
+.at-icon { flex: 0 0 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,.12); color: var(--gold); font-size: 15px; font-weight: 700; }
+.action-tab.active .at-icon { background: #fff; color: #98712f; }
+.at-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.at-text b { color: #fff; font-size: 13px; font-weight: 600; }
+.at-text small { color: rgba(255,255,255,.7); font-size: 11px; line-height: 1.35; }
+.action-tab.active .at-text b { color: var(--navy); }
+.action-tab.active .at-text small { color: rgba(23,52,71,.75); }
+.at-count { min-width: 26px; padding: 3px 8px; border-radius: 12px; background: var(--gold); color: var(--navy); font-size: 12px; font-weight: 700; text-align: center; }
+.action-tab.active .at-count { background: var(--navy); color: #fff; }
+.action-hint { margin-bottom: 14px; padding: 10px 13px; border-left: 3px solid var(--gold); background: #faf8f3; color: #5d6870; font-size: 12px; line-height: 1.55; border-radius: 0 5px 5px 0; }
+.action-hint:empty { display: none; }
+.manage-filters { grid-template-columns: 2fr 1fr 1fr 1fr 1fr auto; }
+.manage-meta { margin: -8px 0 10px; font-size: 12px; color: var(--muted); }
+.cell-sub { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; }
+.cell-clip { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 280px; font-size: 12px; color: #4a5560; }
+.prio { display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 3px; font-size: 10px; font-weight: 700; }
+.prio-urgent { background: #fbe9e7; color: #b3261e; }
+.prio-high { background: #fcf1de; color: #98712f; }
+.prio-normal { background: #edf1f3; color: #52697a; }
+.tag-complaint { display: inline-block; margin-left: 6px; padding: 2px 6px; border-radius: 3px; background: #fbe9e7; color: #b3261e; font-size: 10px; font-weight: 700; }
+.inline-classify { display: flex; gap: 6px; align-items: center; min-width: 330px; }
+.inline-classify select { min-height: 36px; padding: 6px 8px; font-size: 12px; }
+.inline-classify .btn, .row-btn { padding: 8px 12px; font-size: 11px; white-space: nowrap; min-height: 36px; }
+tr.row-click { cursor: pointer; }
+.mine-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { padding: 7px 12px; border: 1px solid #e3e1da; border-radius: 16px; background: #fff; color: #4a5560; font-size: 12px; cursor: pointer; }
+.chip b { margin-left: 4px; color: var(--navy); }
+.chip.active { border-color: var(--gold); background: #fbf7ef; color: var(--navy); }
+.mine-card { border: 1px solid #e6e4de; border-left: 4px solid var(--gold); border-radius: 7px; padding: 16px 18px; margin-bottom: 12px; background: #fff; }
+.mine-card.processing { border-left-color: #1d6b4f; }
+.mine-card.late { border-left-color: #b3261e; }
+.mine-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+.mine-title { font-size: 14px; color: var(--navy); }
+.mine-title .case-link { font-weight: 700; }
+.mine-sub { margin-top: 4px; font-size: 12px; color: var(--muted); }
+.mine-desc { margin: 10px 0; font-size: 13px; color: #3c4650; line-height: 1.55; white-space: pre-line; }
+.mine-sla { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 12px; color: #4a5560; margin-bottom: 10px; }
+.mine-sla .sla-cd { display: inline-block; margin: 0; font-size: 13px; }
+.mine-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.mine-card textarea { min-height: 80px; }
+#actionModalInput { display: none; width: 100%; min-height: 80px; margin: -8px 0 16px; text-align: left; }
+#actionModalInput.show { display: block; }
+#actionModalInput.invalid { border-color: #b3261e; box-shadow: 0 0 0 3px rgba(179,38,30,.12); }
+@media (max-width: 1150px) {
+  .action-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .manage-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .action-tabs, .manage-filters { grid-template-columns: 1fr; }
+  .nav-count { margin-left: 6px; }
+}
+
+    /* ===== Cửa sổ xử lý Case (pop-up) ===== */
+    .pm-bg { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(8,12,24,.55); }
+    .pm-bg[hidden] { display: none; }
+    .pm { width: min(820px,100%); max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; background: #fff; border-radius: 12px; box-shadow: 0 20px 50px rgba(8,12,24,.3); color: #263746; font-size: 14px; line-height: 1.5; text-align: left; }
+    .pm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 22px 26px 16px; border-bottom: 1px solid #e9e7e1; }
+    .pm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: #78858d; }
+    .pm-code { font-weight: 700; font-size: 13px; color: #173447; }
+    .pm-head h2 { margin: 8px 0 0; font-size: 20px; line-height: 1.3; color: #173447; }
+    .pm-x { border: 0; background: transparent; font-size: 26px; line-height: 1; color: #78858d; cursor: pointer; padding: 0 6px 4px; border-radius: 6px; }
+    .pm-x:hover { background: #f4f2ec; color: #263746; }
+    .pm-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: #f1f0ec; color: #5d6970; }
+    .pm-pill.ok { background: #e7f3ec; color: #2f6b45; }
+    .pm-pill.warn { background: #fbf1de; color: #8a5a12; }
+    .pm-pill.bad { background: #fbe9e7; color: #a33a32; }
+    .pm-pill.info { background: #e6eefb; color: #2f5aa8; }
+    .pm-steps { display: flex; gap: 6px; margin: 0; padding: 12px 26px; list-style: none; background: #f8f6f1; border-bottom: 1px solid #e9e7e1; }
+    .pm-steps li { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #78858d; white-space: nowrap; }
+    .pm-steps li:last-child { flex: none; }
+    .pm-steps li i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; background: #fff; border: 1.5px solid #e1ddd3; }
+    .pm-steps li:not(:last-child)::after { content: ''; flex: 1; min-width: 8px; height: 1.5px; background: #e1ddd3; }
+    .pm-steps li.done, .pm-steps li.cur { color: #173447; }
+    .pm-steps li.done i { background: #173447; border-color: #173447; color: #fff; }
+    .pm-steps li.done::after { background: #173447; }
+    .pm-steps li.cur i { background: #c6a66b; border-color: #c6a66b; color: #fff; }
+    .pm-body { display: grid; gap: 18px; padding: 20px 26px; overflow: auto; }
+    .pm-label { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; color: #78858d; }
+    .pm-desc { padding: 12px 14px; border-left: 3px solid #c6a66b; border-radius: 0 8px 8px 0; background: #faf7f0; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pm-info { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px 16px; margin: 0; }
+    .pm-info dt { font-size: 11.5px; font-weight: 600; color: #78858d; }
+    .pm-info dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 600; color: #263746; overflow-wrap: anywhere; }
+    .pm-note { padding: 10px 12px; border-radius: 8px; background: #f8f6f1; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pm-sla { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; background: #e7f3ec; font-size: 13px; }
+    .pm-sla.warn { background: #fbf1de; }
+    .pm-sla.bad { background: #fbe9e7; }
+    .pm-sla .sla-cd { display: inline; margin: 0; font-size: 14px; }
+    .pm textarea { width: 100%; min-height: 140px; padding: 10px 12px; border: 1px solid #dfe3e3; border-radius: 8px; background: #fff; color: #263746; font: inherit; font-size: 13.5px; line-height: 1.5; resize: vertical; }
+    .pm textarea:focus { outline: 2px solid #c6a66b; border-color: transparent; }
+    .pm-hint { margin-top: 6px; font-size: 12px; color: #78858d; }
+    .pm-msg { padding: 10px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .pm-msg.error { background: #fbe9e7; color: #a33a32; }
+    .pm-msg.success { background: #e7f3ec; color: #2f6b45; }
+    .pm-hist summary { cursor: pointer; font-size: 13px; font-weight: 700; color: #173447; }
+    .pm-hist-item { padding: 8px 0 8px 12px; border-left: 2px solid #e9e7e1; margin-left: 4px; font-size: 13px; }
+    .pm-hist-item small { display: block; color: #78858d; }
+    .pm-foot { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 26px; border-top: 1px solid #e9e7e1; }
+    .pm-tip { margin-right: auto; font-size: 12.5px; color: #78858d; }
+    .pm-link { margin-right: auto; border: 0; background: none; padding: 0; color: #173447; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+    .pm-btn { min-height: 40px; padding: 9px 18px; border: 1px solid #d8e0e4; border-radius: 6px; background: #fff; color: #173447; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pm-btn:hover { border-color: #c6a66b; background: #f8f4eb; }
+    .pm-btn.primary { background: #173447; border-color: #173447; color: #fff; }
+    .pm-btn.primary:hover { background: #102734; border-color: #102734; }
+    .pm-btn[disabled] { opacity: .55; cursor: not-allowed; }
+    .pm-loading { padding: 48px 26px; text-align: center; color: #78858d; }
+    /* Bảng "Case của tôi" */
+    .my-desc { max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #78858d; font-size: 12.5px; margin-top: 2px; }
+    .my-tbl th, .my-tbl td.nw, .my-tbl td.code-cell { white-space: nowrap; }
+    .my-tbl tr.closed td { color: #78858d; }
+    .my-tbl tr { cursor: pointer; }
+    @media (max-width: 600px) {
+      .pm-steps li span { display: none; }
+      .pm-steps li.cur span { display: inline; }
+      .pm-tip { display: none; }
+      .pm-head, .pm-body, .pm-foot, .pm-steps { padding-left: 16px; padding-right: 16px; }
+    }
+    @media (min-width: 1100px) { .manage-filters.mine-filters { grid-template-columns: 2fr 1fr 1fr 1fr auto; } }
+    .my-tbl .row-btn { white-space: nowrap; }
+  
+    /* =====================================================================
+       THEME ĐỒNG BỘ VỚI TRANG KHÁCH: ảnh nền toàn màn hình + khung kính mờ
+       ===================================================================== */
+    body { background: var(--navy-dark); }
+    .bg { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2200&q=80") center / cover no-repeat; }
+    .bg::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(10,26,36,.90) 0%, rgba(16,39,52,.74) 45%, rgba(16,39,52,.55) 100%); }
+    .layout { position: relative; z-index: 1; }
+
+    /* Sidebar kính tối */
+    .sidebar { background: rgba(10,26,36,.58); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-right: 1px solid rgba(255,255,255,.08); }
+    .brand-mark { border-color: rgba(198,166,107,.8); }
+    .profile-card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.10); border-radius: 12px; }
+    .nav-item { border-radius: 10px; border-left: 0; }
+    .nav-item.active { background: rgba(198,166,107,.18); color: #fff; box-shadow: inset 3px 0 0 var(--gold); }
+    .logout-btn { border-radius: 10px; background: transparent; border-color: rgba(198,166,107,.7); color: #f1e3c6; }
+    .logout-btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+
+    /* Tiêu đề trang trên nền ảnh */
+    .main { padding: 26px 32px 32px; }
+    .pg-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; color: #fff; }
+    .pg-eyebrow { font-size: 11px; letter-spacing: 2.4px; text-transform: uppercase; color: #e2cfa6; font-weight: 700; }
+    .pg-head h1 { margin: 6px 0 4px; font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 34px; font-weight: 500; line-height: 1.15; color: #fff; }
+    .pg-head h1 em { font-style: italic; color: var(--gold); }
+    .pg-head p { font-size: 13.5px; color: rgba(255,255,255,.78); max-width: 640px; }
+    .pg-clock { padding: 9px 14px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); font-size: 12.5px; font-weight: 600; color: #fff; white-space: nowrap; backdrop-filter: blur(6px); }
+    #page-cases .panel-heading h2, #page-mine .panel-heading h2 { display: none; }
+    #page-cases .panel-description, #page-mine .panel-description { margin-top: 0; font-size: 12.5px; }
+
+    /* Khung kính sáng */
+    .main .stat-card { background: rgba(255,255,255,.94); border: 1px solid rgba(255,255,255,.6); border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.18); backdrop-filter: blur(10px); }
+    .main .stats .stat-card::before { top: 14px; bottom: 14px; border-radius: 0 4px 4px 0; }
+    .panel { background: rgba(255,255,255,.95); border: 1px solid rgba(255,255,255,.6); border-radius: 18px; padding: 24px 26px; box-shadow: 0 24px 60px rgba(0,0,0,.25); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .main .panel-heading h2 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif !important; font-weight: 500; font-size: 22px; letter-spacing: 0; }
+    .filters input, .filters select, .main .field input, .main .field select, .main .field textarea { border-radius: 10px !important; }
+    .main .btn { border-radius: 10px; }
+    .table-wrap { border: 1px solid #ece8df; border-radius: 12px; }
+    .main th { background: #f6f3ec; position: sticky; top: 0; z-index: 1; }
+    .main tbody tr:last-child td { border-bottom: 0; }
+    .main tbody tr:hover td { background: #faf7f0; }
+    .action-tab { border-radius: 12px; }
+
+    /* Pop-up: một kiểu chung với trang khách */
+    .modal, .pm-bg, .confirm-bg { background: rgba(12,27,36,.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+    .modal-content, .pm { border: 0; border-top: 5px solid var(--gold); border-radius: 16px; box-shadow: 0 24px 70px rgba(0,0,0,.32); }
+    .modal-header h2, .pm-head h2 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif !important; font-weight: 500; }
+    .confirm-box { max-width: 420px; padding: 28px 26px 24px; border-top: 5px solid var(--gold); border-radius: 14px; box-shadow: 0 22px 65px rgba(0,0,0,.28); }
+    .confirm-icon { width: 56px; height: 56px; border: 1px solid #e7d6b6; background: #fbf7ef; color: #a3834b; font-size: 25px; font-weight: 700; }
+    .confirm-icon.success { color: #2f6b45; border-color: #cfe5d4; background: #e7f3ec; }
+    .confirm-icon.error, .confirm-icon.danger { color: #a33a32; border-color: #f0cccc; background: #fbe9e7; }
+    .confirm-title { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif !important; font-weight: 500 !important; font-size: 23px !important; }
+    .confirm-text { font-size: 14px; white-space: pre-line; }
+    .confirm-bg .confirm-actions button { min-height: 44px; border-radius: 8px; font-size: 13.5px; }
+    #actionModalCancel, #logoutCancel { color: #173447; background: #fff; border: 1px solid #e6e2d9; }
+    #actionModalCancel:hover, #logoutCancel:hover { background: #f7f5f0; border-color: #e6e2d9; color: #173447; }
+    #actionModalConfirm, #logoutOk { color: #fff; background: #173447; border: 1px solid #173447; box-shadow: none; }
+    #actionModalConfirm:hover, #logoutOk:hover { background: #102734; border-color: #102734; }
+    #actionModal[data-tone="danger"] #actionModalConfirm, #logoutOk { background: #a33a32; border-color: #a33a32; }
+    #actionModal[data-tone="danger"] #actionModalConfirm:hover, #logoutOk:hover { background: #87302a; border-color: #87302a; }
+    #actionModalInput { border-radius: 10px; }
+
+    @media (max-width: 760px) {
+      .sidebar { background: rgba(10,26,36,.82); }
+      .profile-area { display: none; }
+      .nav-item { white-space: nowrap; }
+      .sidebar-top { display: flex; align-items: center; justify-content: space-between; }
+      .main { padding: 18px 14px 24px; }
+      .pg-head { margin-bottom: 14px; }
+      .pg-head h1 { font-size: 26px; }
+      .pg-clock { display: none; }
+      .panel { padding: 16px; border-radius: 14px; }
+      .confirm-actions { flex-direction: column-reverse; }
+    }
+  
+    /* =====================================================================
+       BỐ CỤC VỪA 1 MÀN HÌNH (máy tính): bảng tự chia trang 1 2 3, không cuộn cả trang
+       ===================================================================== */
+    .filters { display: flex !important; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .filters > input { flex: 2 1 220px; min-width: 0; }
+    .filters > select { flex: 1 1 140px; min-width: 0; }
+    .filters > .btn { flex: none; }
+    .tpager { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 12px; font-size: 12.5px; color: var(--muted); }
+    .tpager:empty { display: none; }
+    .main td { padding-top: 10px; padding-bottom: 10px; }
+    .main td:first-child { white-space: nowrap; font-weight: 700; }
+    .tpager .tp-nums { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tpager button, .tpager .tp-gap { min-width: 34px; height: 34px; padding: 0 10px; border: 1px solid #e6e2d9; border-radius: 9px; background: #fff; color: var(--navy); font-weight: 700; font-size: 13px; cursor: pointer; }
+    .tpager .tp-gap { border: 0; background: none; cursor: default; display: inline-grid; place-items: center; }
+    .tpager button:hover:not(:disabled) { border-color: var(--gold); background: #fbf7ef; }
+    .tpager button[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .tpager button:disabled { opacity: .4; cursor: default; }
+    .tpager b { color: var(--navy); }
+
+    @media (min-width: 761px) {
+      .layout { height: 100vh; height: 100dvh; overflow: hidden; }
+      .sidebar { height: 100vh; height: 100dvh; overflow-y: auto; }
+      .main { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; padding: 18px 28px 20px; }
+      .pg-head { flex: none; margin-bottom: 14px; align-items: center; }
+      .pg-head h1 { font-size: 28px; margin: 3px 0 2px; }
+      .pg-head p { font-size: 12.5px; }
+      .page.active { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+      .main .stats { flex: none; gap: 12px; margin-bottom: 14px; }
+      .main .stat-card { padding: 12px 16px; }
+      .main .stat-card p { margin-bottom: 4px; }
+      .main .stats .stat-card strong { font-size: 24px; }
+      .panel { flex: 1; min-height: 0; display: flex; flex-direction: column; margin-bottom: 0; padding: 18px 22px; }
+      .panel > * { flex: none; }
+      .panel-heading { margin-bottom: 12px; }
+      .main .table-wrap { flex: 1 1 auto; min-height: 120px; overflow: auto; }
+      .action-tabs { margin-bottom: 10px; }
+      .action-tab { padding: 9px 12px; }
+      .action-hint { margin-bottom: 10px; }
+      #page-create .panel { overflow-y: auto; }
+    }
+    @media (min-width: 1200px) {
+      .main .stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+    @media (min-width: 761px) and (max-height: 700px) {
+      .pg-head p { display: none; }
+      .panel-description { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <div class="brand-name">FIVITEL</div>
+          <div class="brand-sub">SERVICE DESK</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-area">
+      <div class="profile-card">
+        <div class="profile-avatar" id="profileAvatar">R</div>
+        <div class="profile-info">
+          <strong id="profileName">Lễ tân</strong>
+          <span>Reception Staff</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-label">Làm việc</div>
+
+      <div class="nav-list">
+
+        <div class="nav-item active" onclick="showPage('dashboard', this)">
+          <span class="nav-icon">▦</span>
+          <span>Tổng quan</span>
+        </div>
+
+        <div class="nav-item" onclick="showPage('cases', this)">
+          <span class="nav-icon">▤</span>
+          <span>Quản lý Case</span>
+          <span class="nav-count" id="navCountManage"></span>
+        </div>
+
+        <div class="nav-item" onclick="showPage('mine', this)">
+          <span class="nav-icon">◉</span>
+          <span>Case của tôi</span>
+          <span class="nav-count" id="navCountMine"></span>
+        </div>
+
+        <div class="nav-item" onclick="showPage('create', this)">
+          <span class="nav-icon">＋</span>
+          <span>Tạo yêu cầu</span>
+        </div>
+
+      </div>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="logout()">
+        <span>↪</span>
+        Đăng xuất
+      </button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <header class="pg-head">
+      <div>
+        <div class="pg-eyebrow" id="pgEyebrow">FIVITEL · Lễ tân</div>
+        <h1 id="pgTitle">Tổng quan</h1>
+        <p id="pgSub">Theo dõi toàn bộ Case của khách sạn theo thời gian thực.</p>
+      </div>
+      <div class="pg-clock" id="pgClock"></div>
+    </header>
+
+    <!-- DASHBOARD: TOÀN BỘ DANH SÁCH CASE -->
+    <section class="page active" id="page-dashboard">
+
+      <div class="stats">
+        <div class="stat-card">
+          <p>Tổng số Case</p>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat-card">
+          <p>Mới tiếp nhận</p>
+          <strong id="statNew">0</strong>
+        </div>
+        <div class="stat-card">
+          <p>Đang xử lý</p>
+          <strong id="statProcessing">0</strong>
+        </div>
+        <div class="stat-card">
+          <p>Chờ xác nhận</p>
+          <strong id="statWaiting">0</strong>
+        </div>
+        <div class="stat-card">
+          <p>Quá hạn SLA</p>
+          <strong id="statOverdue">0</strong>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Danh sách toàn bộ Case</h2>
+            <p class="panel-description">
+              Theo dõi yêu cầu của tất cả bộ phận. Bấm vào một dòng để xem chi tiết; các thao tác chọn bộ phận cho Case "Khác", hủy, xác nhận hoàn tất nằm ở tab Quản lý Case.
+            </p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <input
+            id="searchInput"
+            placeholder="Tìm mã Case, phòng, tên khách..."
+            onkeydown="if(event.key==='Enter') loadDashboard()">
+
+          <select id="statusFilter" onchange="loadDashboard()">
+            <option value="">Tất cả trạng thái</option>
+            <option>Mới tiếp nhận</option>
+            <option>Chờ phân công</option>
+            <option>Đã phân công</option>
+            <option>Đang xử lý</option>
+            <option>Chờ xác nhận hoàn tất</option>
+            <option>Hoàn tất</option>
+            <option>Đã hủy</option>
+          </select>
+
+          <select id="departmentFilter" onchange="loadDashboard()">
+            <option value="">Tất cả bộ phận</option>
+          </select>
+
+          <select id="slaFilter" onchange="loadDashboard()">
+            <option value="">Tất cả SLA</option>
+            <option>Chưa tính SLA</option>
+            <option>Còn hạn</option>
+            <option>Sắp hết hạn</option>
+            <option>Đang trễ hạn</option>
+            <option>Hoàn tất đúng hạn</option>
+            <option>Hoàn tất muộn</option>
+            <option>Đã hủy</option>
+          </select>
+
+          <button class="btn btn-outline" onclick="resetFilters()">
+            Xóa lọc
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Mã Case</th>
+                <th>Phòng</th>
+                <th>Khách</th>
+                <th>Loại Case</th>
+                <th>Nhóm vấn đề</th>
+                <th>Bộ phận</th>
+                <th>Người phụ trách</th>
+                <th>Trạng thái</th>
+                <th>SLA</th>
+                <th>Hạn SLA</th>
+              </tr>
+            </thead>
+            <tbody id="caseTableBody">
+              <tr><td colspan="10" class="empty">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUẢN LÝ CASE: CHỌN THAO TÁC, CHỈ HIỆN CASE ÁP DỤNG ĐƯỢC -->
+    <section class="page" id="page-cases">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Quản lý Case</h2>
+            <p class="panel-description">Chọn thao tác cần làm. Bảng chỉ hiện những Case áp dụng được thao tác đó.</p>
+          </div>
+        </div>
+
+        <div class="action-tabs" id="manageActionTabs">
+          <button type="button" class="action-tab" data-action="classify" onclick="setManageAction('classify')">
+            <span class="at-icon">⇥</span><span class="at-text"><b>Chọn bộ phận</b><small>Case loại "Khác"</small></span><span class="at-count" id="mcount-classify">0</span>
+          </button>
+          <button type="button" class="action-tab" data-action="cancel" onclick="setManageAction('cancel')">
+            <span class="at-icon">×</span><span class="at-text"><b>Hủy Case</b><small>Case chưa giao nhân viên</small></span><span class="at-count" id="mcount-cancel">0</span>
+          </button>
+          <button type="button" class="action-tab" data-action="confirm" onclick="setManageAction('confirm')">
+            <span class="at-icon">✓</span><span class="at-text"><b>Xác nhận hoàn tất</b><small>Đã có kết quả, chờ gọi khách</small></span><span class="at-count" id="mcount-confirm">0</span>
+          </button>
+          <button type="button" class="action-tab" data-action="reopen" onclick="setManageAction('reopen')">
+            <span class="at-icon">↻</span><span class="at-text"><b>Khách phản hồi lại</b><small>Mở lại / tạo Case liên kết</small></span><span class="at-count" id="mcount-reopen">0</span>
+          </button>
+        </div>
+
+        <div class="action-hint" id="manageActionHint"></div>
+
+        <div class="filters manage-filters">
+          <input id="mSearch" placeholder="Tìm mã Case, phòng, tên khách, mô tả..." oninput="renderManageTable()">
+          <select id="mType" onchange="renderManageTable()"><option value="">Tất cả loại Case</option></select>
+          <select id="mDept" onchange="renderManageTable()"><option value="">Tất cả bộ phận</option></select>
+          <select id="mPriority" onchange="renderManageTable()"><option value="">Tất cả mức ưu tiên</option></select>
+          <select id="mSort" onchange="renderManageTable()">
+            <option value="old">Chờ lâu nhất trước</option>
+            <option value="new">Mới nhất trước</option>
+          </select>
+          <button class="btn btn-outline" type="button" onclick="resetManageFilters()">Xóa lọc</button>
+        </div>
+
+        <div class="manage-meta" id="manageMeta"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead id="manageHead"></thead>
+            <tbody id="manageBody">
+              <tr><td class="empty">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE CỦA TÔI: CASE QUẢN LÝ GIAO CHO CHÍNH LỄ TÂN NÀY -->
+    <section class="page" id="page-mine">
+      <div class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Case của tôi</h2>
+            <p class="panel-description">
+              Case Quản lý giao cho bạn. Bấm <b>Tiếp nhận</b> / <b>Xử lý</b> để mở cửa sổ xử lý; Case đã gửi kết quả vẫn ở lại đây để theo dõi.
+            </p>
+          </div>
+          <div class="manage-meta" id="mineSummary"></div>
+        </div>
+        <div class="filters manage-filters mine-filters">
+          <input id="mySearch" type="search" placeholder="Tìm mã Case, phòng, tên khách, nội dung..." oninput="renderMine()">
+          <select id="myStatus" onchange="renderMine()">
+            <option value="">Tất cả trạng thái</option>
+            <option value="active">Cần xử lý</option>
+            <option value="todo">Chờ tiếp nhận</option>
+            <option value="doing">Đang xử lý</option>
+            <option value="wait">Chờ xác nhận hoàn tất</option>
+            <option value="closed">Đã đóng (hoàn tất / hủy)</option>
+          </select>
+          <select id="myPriority" onchange="renderMine()">
+            <option value="">Tất cả mức ưu tiên</option>
+            <option>Khẩn cấp</option>
+            <option>Cao</option>
+            <option>Bình thường</option>
+          </select>
+          <select id="mySort" onchange="renderMine()">
+            <option value="">Cần làm trước</option>
+            <option value="deadline">Hạn SLA gần nhất</option>
+            <option value="new">Mới nhất trước</option>
+          </select>
+          <button class="btn btn-outline" type="button" onclick="resetMineFilters()">Xóa lọc</button>
+        </div>
+        <div class="manage-meta" id="mineMeta"></div>
+        <div class="table-wrap">
+          <table class="my-tbl">
+            <thead>
+              <tr><th>Mã Case</th><th>Phòng · Khách</th><th>Nội dung</th><th>Ưu tiên</th><th>Trạng thái</th><th>Hạn SLA</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="mineBody">
+              <tr><td colspan="7" class="empty">Đang tải dữ liệu...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE CASE -->
+    <section class="page" id="page-create">
+
+      <div class="panel">
+        <div id="createMessage" class="message"></div>
+
+        <form id="createForm" onsubmit="submitNewCase(event)">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label>Số phòng <span class="required">*</span></label>
+              <input id="guestRoom" required placeholder="Ví dụ: 501">
+            </div>
+
+            <div class="field">
+              <label>Tên khách hàng <span class="required">*</span></label>
+              <input id="guestName" required placeholder="Nhập tên khách">
+            </div>
+
+            <div class="field full">
+              <label>Email khách hàng <span class="required">*</span></label>
+              <input
+                id="guestEmail"
+                type="email"
+                required
+                placeholder="guest@example.com">
+              <span class="form-hint">Email được sử dụng để liên hệ và cập nhật thông tin yêu cầu.</span>
+            </div>
+
+            <div class="field">
+              <label>Loại Case <span class="required">*</span></label>
+              <select id="caseType" required onchange="updateCategoryOptions()">
+                <option value="">Đang tải cấu hình...</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label>Nhóm vấn đề <span class="required">*</span></label>
+              <select id="category" required>
+                <option value="">Chọn nhóm vấn đề</option>
+              </select>
+            </div>
+
+            <div class="field full">
+              <label>Mô tả yêu cầu <span class="required">*</span></label>
+              <textarea
+                id="description"
+                required
+                placeholder="Mô tả chi tiết yêu cầu hoặc vấn đề của khách hàng..."></textarea>
+              <span class="form-hint">Vui lòng ghi nhận đầy đủ nội dung để bộ phận phụ trách có thể xử lý chính xác.</span>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-gold" id="submitBtn">
+              Gửi yêu cầu
+            </button>
+
+            <button
+              type="button"
+              class="btn btn-outline"
+              onclick="showPage('dashboard')">
+              Hủy
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- CASE DETAIL MODAL -->
+<div class="modal" id="detailModal" onclick="closeModalOutside(event)">
+  <div class="modal-content">
+
+    <div class="modal-header">
+      <div>
+        <h2 id="detailTitle">Chi tiết Case</h2>
+        <p id="detailSubtitle"></p>
+      </div>
+
+      <button class="close-btn" onclick="closeDetail()">×</button>
+    </div>
+
+    <div id="detailContent">
+      <div class="loading">Đang tải...</div>
+    </div>
+
+  </div>
+</div>
+<!-- CỬA SỔ XỬ LÝ CASE CỦA TÔI -->
+<div class="pm-bg" id="pmModal" hidden>
+  <div class="pm" id="pmBox" role="dialog" aria-modal="true" aria-labelledby="pmTitle"></div>
+</div>
+
+<div class="confirm-bg" id="logoutConfirm" aria-hidden="true">
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-icon">⇥</div>
+    <h3 class="confirm-title" id="confirmTitle">Đăng xuất?</h3>
+    <p class="confirm-text">
+      Bạn có chắc chắn muốn đăng xuất khỏi hệ thống FIVITEL Service Desk?
+    </p>
+    <div class="confirm-actions">
+      <button type="button" id="logoutCancel">Ở lại</button>
+      <button type="button" id="logoutOk">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACTION MODAL: CHỌN BỘ PHẬN / HỦY CASE / THÔNG BÁO -->
+<div class="confirm-bg" id="actionModal" aria-hidden="true">
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="actionModalTitle">
+    <div class="confirm-icon" id="actionModalIcon">?</div>
+    <h3 class="confirm-title" id="actionModalTitle">Xác nhận thao tác?</h3>
+    <p class="confirm-text" id="actionModalText"></p>
+    <textarea id="actionModalInput"></textarea>
+    <div class="confirm-actions">
+      <button type="button" id="actionModalCancel">Đóng</button>
+      <button type="button" id="actionModalConfirm">Xác nhận</button>
+    </div>
+  </div>
+</div>
+
+<script>
+    // Hộp xác nhận đăng xuất (thay cho confirm() của trình duyệt)
+  function confirmLogout(onOk) {
+    const box = document.getElementById('logoutConfirm');
+    const ok = document.getElementById('logoutOk');
+    const cancel = document.getElementById('logoutCancel');
+
+    function onKey(e) {
+      if (e.key === 'Escape') close();
+    }
+
+    function close() {
+      box.classList.remove('open');
+      box.setAttribute('aria-hidden', 'true');
+      document.removeEventListener('keydown', onKey);
+    }
+
+    ok.onclick = function () { close(); onOk(); };
+    cancel.onclick = close;
+    box.onclick = function (e) { if (e.target === box) close(); };
+
+    document.addEventListener('keydown', onKey);
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    cancel.focus();
+  }
+  // Modal dùng chung cho chọn bộ phận, hủy Case và thông báo kết quả
+  let actionModalKeyHandler = null;
+
+  function showActionModal(options) {
+    options = options || {};
+
+    const box = document.getElementById('actionModal');
+    const icon = document.getElementById('actionModalIcon');
+    const title = document.getElementById('actionModalTitle');
+    const text = document.getElementById('actionModalText');
+    const cancel = document.getElementById('actionModalCancel');
+    const confirm = document.getElementById('actionModalConfirm');
+
+    icon.textContent = options.icon || '!';
+    const tone = options.tone || ({ '✓': 'success', '×': 'danger' }[options.icon] || '');
+    icon.className = 'confirm-icon' + (tone ? ' ' + tone : '');
+    box.setAttribute('data-tone', tone);
+    title.textContent = options.title || 'Thông báo';
+    text.textContent = options.message || '';
+
+    const input = document.getElementById('actionModalInput');
+    input.value = '';
+    input.classList.remove('invalid');
+    input.classList.toggle('show', !!options.input);
+    input.placeholder = options.input ? (options.input.placeholder || '') : '';
+    input.oninput = function() { input.classList.remove('invalid'); };
+
+    cancel.textContent = options.cancelText || 'Đóng';
+    confirm.textContent = options.confirmText || 'Xác nhận';
+
+    cancel.style.display = options.showCancel === false ? 'none' : '';
+    confirm.style.display = '';
+
+    function close() {
+      box.classList.remove('open');
+      box.setAttribute('aria-hidden', 'true');
+      input.classList.remove('show');
+      document.removeEventListener('keydown', actionModalKeyHandler);
+      actionModalKeyHandler = null;
+      cancel.onclick = null;
+      confirm.onclick = null;
+      box.onclick = null;
+    }
+
+    cancel.onclick = close;
+    confirm.onclick = function() {
+      const value = input.value.trim();
+      if (options.input && options.input.required && !value) {
+        input.classList.add('invalid');
+        input.focus();
+        return;
+      }
+      close();
+      if (typeof options.onConfirm === 'function') {
+        options.onConfirm(value);
+      }
+    };
+
+    box.onclick = function(event) {
+      if (event.target === box && options.closeOnBackdrop !== false) close();
+    };
+
+    if (actionModalKeyHandler) {
+      document.removeEventListener('keydown', actionModalKeyHandler);
+    }
+    actionModalKeyHandler = function(event) {
+      if (event.key === 'Escape' && options.closeOnEscape !== false) close();
+    };
+
+    document.addEventListener('keydown', actionModalKeyHandler);
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+
+    setTimeout(function() {
+      (options.input ? input : (options.showCancel === false ? confirm : cancel)).focus();
+    }, 0);
+  }
+
+  function showActionNotice(title, message, icon) {
+    showActionModal({
+      title: title || 'Thông báo',
+      message: message || '',
+      icon: icon || '✓',
+      showCancel: false,
+      confirmText: 'Đóng'
+    });
+  }
+
+  function showActionError(error, fallbackMessage) {
+    const message = error && error.message
+      ? error.message
+      : String(error || fallbackMessage || 'Đã xảy ra lỗi.');
+
+    const isAuthError =
+      message.toLowerCase().includes('phiên đăng nhập') ||
+      message.toLowerCase().includes('không có quyền');
+
+    showActionModal({
+      tone: 'error',
+      title: isAuthError ? 'Phiên làm việc hết hạn' : 'Không thể thực hiện',
+      message: message || fallbackMessage,
+      icon: '!',
+      showCancel: false,
+      confirmText: 'Đóng',
+      onConfirm: isAuthError ? redirectLogin : null
+    });
+  }
+
+  const WEB_APP_URL = '<?= webAppUrl ?>';
+  const TEMPLATE_TOKEN = <?!= JSON.stringify(token || '') ?>;
+  const TOKEN_KEY = 'FIVITEL_RECEPTION_SESSION_TOKEN';
+
+  let sessionToken = '';
+  let currentCases = [];
+  let currentClassificationDepartments = [];
+
+  let publicConfig = {
+    caseTypes: [],
+    issueGroups: []
+  };
+
+  /* ==========================================
+1. KHỞI TẠO VÀ XÁC THỰC
+  ========================================== */
+
+  function getSessionToken() {
+    // Ưu tiên lấy token do Main.gs truyền trực tiếp xuống từ Server
+    if (TEMPLATE_TOKEN) {
+      sessionStorage.setItem(TOKEN_KEY, TEMPLATE_TOKEN);
+      return TEMPLATE_TOKEN;
+    }
+
+    // Dự phòng lấy từ URL nếu có
+    const tokenFromUrl = new URLSearchParams(window.location.search).get('token');
+    if (tokenFromUrl) {
+      sessionStorage.setItem(TOKEN_KEY, tokenFromUrl);
+      return tokenFromUrl;
+    }
+
+    return sessionStorage.getItem(TOKEN_KEY) || '';
+  }
+
+  function init() {
+    sessionToken = getSessionToken();
+
+    if (!sessionToken) {
+      redirectLogin();
+      return;
+    }
+
+    loadFormConfig();
+    loadDashboard();
+  }
+
+  function redirectLogin() {
+    sessionStorage.removeItem(TOKEN_KEY);
+
+    const target = new URL(WEB_APP_URL);
+    target.searchParams.set('page', 'login');
+
+    window.top.location.href = target.toString();
+  }
+
+  function handleAuthError(error) {
+    const message = error && error.message
+      ? error.message
+      : String(error || '');
+
+    if (
+      message.toLowerCase().includes('phiên đăng nhập') ||
+      message.toLowerCase().includes('không có quyền')
+    ) {
+      redirectLogin();
+      return true;
+    }
+
+    return false;
+  }
+
+  /* ==========================================
+     2. ĐIỀU HƯỚNG TRANG
+  ========================================== */
+
+  function showPage(page, element) {
+    document.querySelectorAll('.page').forEach(function(item) {
+      item.classList.remove('active');
+    });
+
+    const target = document.getElementById('page-' + page);
+
+    if (target) {
+      target.classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(function(item) {
+      item.classList.remove('active');
+    });
+
+    if (element) {
+      element.classList.add('active');
+    } else {
+      document.querySelectorAll('.nav-item').forEach(function(item) {
+        const onclick = item.getAttribute('onclick') || '';
+
+        if (onclick.includes("'" + page + "'")) {
+          item.classList.add('active');
+        }
+      });
+    }
+
+    updatePageHead(page);
+
+    if (page === 'dashboard' || page === 'cases' || page === 'mine') {
+      loadDashboard();
+    }
+  }
+
+  /* Tiêu đề trang + đồng hồ trên nền ảnh */
+  var PAGE_HEAD = {
+    dashboard: ['Tổng quan', 'Theo dõi toàn bộ Case của khách sạn theo thời gian thực.'],
+    cases: ['Quản lý Case', 'Chọn bộ phận, hủy, xác nhận hoàn tất và ghi nhận khách phản hồi lại.'],
+    mine: ['Case của tôi', 'Những Case Quản lý giao trực tiếp cho bạn xử lý.'],
+    create: ['Tạo yêu cầu', 'Ghi nhận yêu cầu của khách tại quầy hoặc qua điện thoại.']
+  };
+  function updatePageHead(page) {
+    var h = PAGE_HEAD[page] || PAGE_HEAD.dashboard;
+    document.getElementById('pgTitle').textContent = h[0];
+    document.getElementById('pgSub').textContent = h[1];
+    var n = (document.getElementById('profileName').textContent || '').trim();
+    document.getElementById('pgEyebrow').textContent = n && n !== 'Lễ tân' ? 'Xin chào, ' + n : 'FIVITEL · Lễ tân';
+    setTimeout(tpApplyAll, 0);
+  }
+  function tickPageClock() {
+    var d = new Date(), W = ['Chủ nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
+    var p = function (x) { return ('0' + x).slice(-2); };
+    document.getElementById('pgClock').textContent = W[d.getDay()] + ', ' + p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+  tickPageClock();
+  setInterval(tickPageClock, 30000);
+
+  /* ==========================================
+     PHÂN TRANG BẢNG (1 2 3 …) — tự tính số dòng vừa khung trên máy tính
+  ========================================== */
+  var TP = {};
+  function tpFit() { return window.matchMedia('(min-width: 761px)').matches; }
+  function tpNums(n, p) {
+    if (n <= 7) return Array.from({ length: n }, function (_, i) { return i + 1; });
+    var out = [1];
+    if (p > 3) out.push('…');
+    for (var i = Math.max(2, p - 1); i <= Math.min(n - 1, p + 1); i++) out.push(i);
+    if (p < n - 2) out.push('…');
+    out.push(n);
+    return out;
+  }
+  function tpApply(id, keepSize) {
+    var st = TP[id];
+    if (!st) return;
+    if (!st.wrap.offsetParent) { st.dirty = true; return; }   // tab đang ẩn: tính lại khi mở
+    st.dirty = false;
+    var rows = [].slice.call(st.tb.rows);
+    rows.forEach(function (r) { r.style.display = ''; });
+    var data = rows.filter(function (r) { return !r.querySelector('td.empty'); });
+    if (data.length < 2) { st.pg.innerHTML = ''; return; }
+
+    // Số dòng / trang: thêm dần dòng cho tới khi khung bảng đầy (máy tính) hoặc 8 dòng (điện thoại)
+    var size = 8;
+    if (keepSize && st.size) size = st.size;
+    else if (tpFit()) {
+      data.forEach(function (r) { r.style.display = 'none'; });
+      size = 0;
+      while (size < data.length) {
+        data[size].style.display = '';
+        if (size > 0 && st.wrap.scrollHeight > st.wrap.clientHeight + 1) { data[size].style.display = 'none'; break; }
+        size++;
+      }
+      size = Math.max(1, size);
+    }
+    st.size = size;
+    var pages = [];
+    for (var i = 0; i < data.length; i += size) pages.push(data.slice(i, i + size));
+
+    st.page = Math.min(Math.max(1, st.page), pages.length);
+    var show = pages[st.page - 1];
+    data.forEach(function (r) { r.style.display = show.indexOf(r) < 0 ? 'none' : ''; });
+    st.wrap.scrollTop = 0;
+
+    if (pages.length < 2) { st.pg.innerHTML = '<span>' + data.length + ' Case</span>'; return; }
+    var first = data.indexOf(show[0]) + 1, last = first + show.length - 1;
+    st.pg.innerHTML =
+      '<span>Hiển thị <b>' + first + '–' + last + '</b> / ' + data.length + ' Case</span>' +
+      '<span class="tp-nums">' +
+        '<button type="button" data-p="' + (st.page - 1) + '" aria-label="Trang trước"' + (st.page === 1 ? ' disabled' : '') + '>‹</button>' +
+        tpNums(pages.length, st.page).map(function (p) {
+          return p === '…' ? '<span class="tp-gap">…</span>'
+            : '<button type="button" data-p="' + p + '"' + (p === st.page ? ' aria-current="page"' : '') + '>' + p + '</button>';
+        }).join('') +
+        '<button type="button" data-p="' + (st.page + 1) + '" aria-label="Trang sau"' + (st.page === pages.length ? ' disabled' : '') + '>›</button>' +
+      '</span>';
+  }
+  function tpApplyAll() { Object.keys(TP).forEach(tpApply); }
+  function tpSetup(id) {
+    var tb = document.getElementById(id);
+    if (!tb) return;
+    var wrap = tb.closest('.table-wrap');
+    var pg = document.createElement('div');
+    pg.className = 'tpager';
+    pg.id = id + 'Pager';
+    wrap.parentNode.insertBefore(pg, wrap.nextSibling);
+    TP[id] = { tb: tb, wrap: wrap, pg: pg, page: 1, dirty: true };
+    new MutationObserver(function () { tpApply(id); }).observe(tb, { childList: true });
+    pg.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-p]');
+      if (!b || b.disabled) return;
+      TP[id].page = Number(b.getAttribute('data-p'));
+      tpApply(id, true);
+    });
+    // Đổi bộ lọc / thao tác → quay về trang 1
+    var panel = wrap.closest('.panel');
+    function back() { TP[id].page = 1; tpApply(id); }
+    panel.addEventListener('input', function (e) { if (e.target.closest('.filters')) back(); });
+    panel.addEventListener('change', function (e) { if (e.target.closest('.filters')) back(); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('.action-tab, .filters .btn')) setTimeout(back, 0); });
+  }
+  ['caseTableBody', 'manageBody', 'mineBody'].forEach(tpSetup);
+  var tpTimer;
+  window.addEventListener('resize', function () { clearTimeout(tpTimer); tpTimer = setTimeout(tpApplyAll, 150); });
+
+
+  /* ==========================================
+     3. HÀM HIỂN THỊ
+  ========================================== */
+
+  function escapeHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function statusClass(status) {
+    const map = {
+      'Mới tiếp nhận': 'status-new',
+      'Chờ phân công': 'status-processing',
+      'Đã phân công': 'status-processing',
+      'Đang xử lý': 'status-processing',
+      'Chờ xác nhận hoàn tất': 'status-waiting',
+      'Hoàn tất': 'status-completed',
+      'Đã hủy': 'status-cancelled'
+    };
+
+    return map[status] || 'status-new';
+  }
+
+  function renderStatus(status) {
+    return '<span class="badge ' + statusClass(status) + '">' +
+      escapeHtml(status) + '</span>';
+  }
+
+  function isOtherCaseType(caseType) {
+    return String(caseType || '').trim().toLocaleLowerCase('vi') === 'khác';
+  }
+
+  function renderSla(status) {
+    const className =
+      (status === 'Đang trễ hạn' || status === 'Hoàn tất muộn')
+        ? 'sla-overdue'
+        : status === 'Sắp hết hạn'
+          ? 'sla-warning'
+          : (status === 'Còn hạn' || status === 'Hoàn tất đúng hạn')
+            ? 'sla-normal'
+            : '';
+
+    return '<span class="' + className + '">' +
+      escapeHtml(status || '—') + '</span>';
+  }
+  // Tab Tổng quan: chỉ để theo dõi, bấm vào dòng để xem chi tiết
+  function renderCaseTable(cases) {
+    const body = document.getElementById('caseTableBody');
+    if (!body) return;
+
+    if (!cases || cases.length === 0) {
+      body.innerHTML = '<tr><td colspan="10" class="empty">Không tìm thấy Case phù hợp.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = cases.map(function(item) {
+      const id = escapeHtml(item.caseId);
+      return '<tr class="row-click" title="Xem chi tiết Case" onclick="openCase(\'' + id + '\')">' +
+        '<td><span class="case-link">' + id + '</span></td>' +
+        '<td>' + escapeHtml(item.room) + '</td>' +
+        '<td>' + escapeHtml(item.guest) + '</td>' +
+        '<td>' + escapeHtml(item.caseType) + '</td>' +
+        '<td>' + escapeHtml(item.category) + '</td>' +
+        '<td>' + escapeHtml(item.department || '—') + '</td>' +
+        '<td>' + escapeHtml(item.assignedEmployee || 'Chưa giao') + '</td>' +
+        '<td>' + renderStatus(item.status) + '</td>' +
+        '<td>' + renderSla(item.slaStatus) + slaCountdown(item) + '</td>' +
+        '<td>' + escapeHtml(item.deadline || '—') + '</td>' +
+        '</tr>';
+    }).join('');
+  }
+
+  function isComplaintCase(item) {
+    return String((item && item.caseType) || '').trim().toLowerCase().indexOf('khiếu nại') === 0;
+  }
+
+  function prioBadge(priority) {
+    const p = String(priority || '').trim();
+    if (!p) return '';
+    const low = p.toLowerCase();
+    const cls = low.indexOf('khẩn') === 0 ? 'prio-urgent' : low === 'cao' ? 'prio-high' : 'prio-normal';
+    return '<span class="prio ' + cls + '">' + escapeHtml(p) + '</span>';
+  }
+
+  function timeAgo(ms) {
+    if (!ms) return '';
+    const mins = Math.floor(Math.max(0, Date.now() - ms) / 60000);
+    if (mins < 60) return mins + ' phút trước';
+    const h = Math.floor(mins / 60);
+    if (h < 24) return h + ' giờ ' + (mins % 60) + ' phút trước';
+    return Math.floor(h / 24) + ' ngày trước';
+  }
+
+  /* ===== TAB QUẢN LÝ CASE: CHỌN THAO TÁC, CHỈ HIỆN CASE TƯƠNG ỨNG ===== */
+  let manageCases = [];
+  let manageAction = '';
+
+  const MANAGE_ACTIONS = {
+    confirm: {
+      match: function(c) { return c.status === 'Chờ xác nhận hoàn tất'; },
+      hint: 'Nhân viên đã gửi kết quả. Liên hệ khách rồi bấm <b>Xác nhận hoàn tất</b> để chọn A (hài lòng), B (xử lý tiếp), C (chưa hài lòng) hoặc Không liên hệ được. Case <b>Khiếu nại</b> và <b>Sự cố</b> chỉ được chọn "Không liên hệ được" sau 24 giờ kể từ lúc gửi kết quả.',
+      sortKey: 'completedMs',
+      defaultSort: 'old',
+      head: ['Mã Case', 'Phòng · Khách', 'Loại · Nhóm vấn đề', 'Người xử lý', 'Kết quả xử lý', 'Gửi kết quả lúc', 'Thao tác'],
+      empty: 'Không có Case nào chờ xác nhận với khách.'
+    },
+    classify: {
+      match: function(c) { return c.status === 'Mới tiếp nhận' && (isOtherCaseType(c.caseType) || !String(c.department || '').trim()); },
+      hint: 'Case khách chọn loại <b>"Khác"</b>. Đọc mô tả rồi chọn <b>bộ phận xử lý</b>; Case giữ nguyên loại "Khác" (SLA theo cấu hình của loại Khác) và chuyển sang Chờ phân công để Quản lý giao việc.',
+      sortKey: 'createdMs',
+      defaultSort: 'old',
+      head: ['Mã Case', 'Phòng · Khách', 'Mô tả yêu cầu', 'Tạo lúc', 'Chọn bộ phận xử lý'],
+      empty: 'Không có Case "Khác" nào cần chọn bộ phận.'
+    },
+    cancel: {
+      match: function(c) { return c.status === 'Mới tiếp nhận' || c.status === 'Chờ phân công'; },
+      hint: 'Chỉ hủy được Case <b>chưa giao cho nhân viên</b> (Mới tiếp nhận hoặc Chờ phân công). Bắt buộc nhập lý do hủy; thao tác không hoàn tác được.',
+      sortKey: 'createdMs',
+      defaultSort: 'new',
+      head: ['Mã Case', 'Phòng · Khách', 'Loại · Nhóm vấn đề', 'Bộ phận', 'Trạng thái', 'Tạo lúc', 'Thao tác'],
+      empty: 'Không có Case nào có thể hủy.'
+    },
+    reopen: {
+      match: function(c) { return c.status === 'Hoàn tất'; },
+      hint: 'Case đã đóng. Khi khách phản hồi lại cùng vấn đề: trong <b>24 giờ</b> và chưa mở lại quá <b>2 lần</b> thì mở lại Case cũ; ngoài ra hệ thống tạo <b>Case mới liên kết</b>.',
+      sortKey: 'closedMs',
+      defaultSort: 'new',
+      head: ['Mã Case', 'Phòng · Khách', 'Loại · Nhóm vấn đề', 'Kết quả xác nhận', 'Đóng lúc', 'Số lần mở lại', 'Thao tác'],
+      empty: 'Chưa có Case nào hoàn tất.'
+    }
+  };
+
+  function countManage(action) {
+    return manageCases.filter(MANAGE_ACTIONS[action].match).length;
+  }
+
+  function updateManageCounts() {
+    Object.keys(MANAGE_ACTIONS).forEach(function(action) {
+      const el = document.getElementById('mcount-' + action);
+      if (el) el.textContent = countManage(action);
+    });
+    const todo = countManage('confirm') + countManage('classify');
+    document.getElementById('navCountManage').textContent = todo ? todo : '';
+  }
+
+  function setManageAction(action) {
+    if (!MANAGE_ACTIONS[action]) return;
+    manageAction = action;
+    document.querySelectorAll('#manageActionTabs .action-tab').forEach(function(btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-action') === action);
+    });
+    document.getElementById('mSort').value = MANAGE_ACTIONS[action].defaultSort;
+    document.getElementById('manageActionHint').innerHTML = MANAGE_ACTIONS[action].hint;
+    fillManageFilterOptions();
+    renderManageTable();
+  }
+
+  function uniqueValues(list, key) {
+    return Array.from(new Set(list.map(function(c) { return String(c[key] || '').trim(); }).filter(Boolean)))
+      .sort(function(a, b) { return a.localeCompare(b, 'vi'); });
+  }
+
+  function fillSelect(id, label, values) {
+    const el = document.getElementById(id);
+    const current = el.value;
+    el.innerHTML = '<option value="">' + escapeHtml(label) + '</option>' + values.map(function(v) {
+      return '<option value="' + escapeHtml(v) + '">' + escapeHtml(v) + '</option>';
+    }).join('');
+    el.value = values.indexOf(current) !== -1 ? current : '';
+  }
+
+  function fillManageFilterOptions() {
+    const list = manageCases.filter(MANAGE_ACTIONS[manageAction].match);
+    fillSelect('mType', 'Tất cả loại Case', uniqueValues(list, 'caseType'));
+    fillSelect('mDept', 'Tất cả bộ phận', uniqueValues(list, 'department'));
+    fillSelect('mPriority', 'Tất cả mức ưu tiên', uniqueValues(list, 'priority'));
+  }
+
+  function resetManageFilters() {
+    document.getElementById('mSearch').value = '';
+    document.getElementById('mType').value = '';
+    document.getElementById('mDept').value = '';
+    document.getElementById('mPriority').value = '';
+    document.getElementById('mSort').value = MANAGE_ACTIONS[manageAction] ? MANAGE_ACTIONS[manageAction].defaultSort : 'old';
+    renderManageTable();
+  }
+
+  function renderManageTable() {
+    const def = MANAGE_ACTIONS[manageAction];
+    if (!def) return;
+
+    const keyword = document.getElementById('mSearch').value.trim().toLowerCase();
+    const type = document.getElementById('mType').value;
+    const dept = document.getElementById('mDept').value;
+    const prio = document.getElementById('mPriority').value;
+    const sort = document.getElementById('mSort').value;
+
+    const all = manageCases.filter(def.match);
+    const list = all.filter(function(c) {
+      if (type && c.caseType !== type) return false;
+      if (dept && c.department !== dept) return false;
+      if (prio && c.priority !== prio) return false;
+      if (keyword) {
+        const text = [c.caseId, c.room, c.guest, c.email, c.caseType, c.category, c.description, c.assignedEmployee]
+          .join(' ').toLowerCase();
+        if (text.indexOf(keyword) === -1) return false;
+      }
+      return true;
+    });
+
+    list.sort(function(a, b) {
+      const x = a[def.sortKey] || a.createdMs || 0;
+      const y = b[def.sortKey] || b.createdMs || 0;
+      return sort === 'new' ? y - x : x - y;
+    });
+
+    document.getElementById('manageMeta').textContent =
+      list.length === all.length ? all.length + ' Case' : 'Hiển thị ' + list.length + ' / ' + all.length + ' Case';
+    document.getElementById('manageHead').innerHTML =
+      '<tr>' + def.head.map(function(h) { return '<th>' + escapeHtml(h) + '</th>'; }).join('') + '</tr>';
+
+    const body = document.getElementById('manageBody');
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="' + def.head.length + '" class="empty">' +
+        escapeHtml(all.length ? 'Không có Case phù hợp với bộ lọc.' : def.empty) + '</td></tr>';
+      return;
+    }
+    body.innerHTML = list.map(function(c) { return manageRow(manageAction, c); }).join('');
+  }
+
+  function manageRow(action, c) {
+    const id = escapeHtml(c.caseId);
+    const idCell = '<td><span class="case-link" onclick="openCase(\'' + id + '\')">' + id + '</span>' +
+      (isComplaintCase(c) ? '<span class="tag-complaint">Khiếu nại</span>' : '') + '</td>';
+    const guestCell = '<td>Phòng ' + escapeHtml(c.room) + '<span class="cell-sub">' + escapeHtml(c.guest) + '</span></td>';
+    const typeCell = '<td>' + escapeHtml(c.caseType) + '<span class="cell-sub">' + escapeHtml(c.category) + '</span>' +
+      prioBadge(c.priority) + '</td>';
+
+    if (action === 'confirm') {
+      return '<tr>' + idCell + guestCell + typeCell +
+        '<td>' + escapeHtml(c.assignedEmployee || '—') + '<span class="cell-sub">' + escapeHtml(c.department || '') + '</span></td>' +
+        '<td><span class="cell-clip" title="' + escapeHtml(c.resolution) + '">' + escapeHtml(c.resolution || '—') + '</span></td>' +
+        '<td>' + escapeHtml(c.completedAt || '—') + '<span class="cell-sub">' + timeAgo(c.completedMs) + '</span></td>' +
+        '<td><button class="btn btn-gold row-btn" type="button" onclick="openCase(\'' + id + '\', \'confirmNote\')">Xác nhận hoàn tất</button></td>' +
+        '</tr>';
+    }
+
+    if (action === 'classify') {
+      const selectId = 'classifyDept-' + String(c.caseId || '').replace(/[^a-zA-Z0-9_-]/g, '');
+      const options = currentClassificationDepartments.map(function(d) {
+        return '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>';
+      }).join('');
+      return '<tr>' + idCell + guestCell +
+        '<td><span class="cell-clip" title="' + escapeHtml(c.description) + '">' + escapeHtml(c.description || '—') + '</span></td>' +
+        '<td>' + escapeHtml(c.createdAt || '—') + '<span class="cell-sub">' + timeAgo(c.createdMs) + '</span></td>' +
+        '<td><div class="inline-classify"><select id="' + selectId + '" aria-label="Chọn bộ phận xử lý cho Case ' + id + '">' +
+        '<option value="">-- Chọn bộ phận --</option>' + options + '</select>' +
+        '<button class="btn btn-gold" type="button" onclick="confirmClassification(\'' + id + '\', \'' + selectId + '\')">Xác nhận</button></div></td>' +
+        '</tr>';
+    }
+
+    if (action === 'cancel') {
+      return '<tr>' + idCell + guestCell + typeCell +
+        '<td>' + escapeHtml(c.department || '—') + '</td>' +
+        '<td>' + renderStatus(c.status) + '</td>' +
+        '<td>' + escapeHtml(c.createdAt || '—') + '<span class="cell-sub">' + timeAgo(c.createdMs) + '</span></td>' +
+        '<td><button class="btn btn-danger-outline row-btn" type="button" onclick="cancelCase(\'' + id + '\')">Hủy Case</button></td>' +
+        '</tr>';
+    }
+
+    // reopen
+    const closedMs = c.closedMs || c.completedMs;
+    const canReopen = closedMs && (Date.now() - closedMs) <= 24 * 3600000 && (c.reopenCount || 0) < 2;
+    return '<tr>' + idCell + guestCell + typeCell +
+      '<td>' + escapeHtml(c.confirmResult || '—') + '</td>' +
+      '<td>' + escapeHtml(c.closedAt || c.completedAt || '—') + '<span class="cell-sub">' + timeAgo(closedMs) + '</span></td>' +
+      '<td>' + (c.reopenCount || 0) + ' / 2</td>' +
+      '<td><button class="btn btn-outline row-btn" type="button" onclick="openCase(\'' + id + '\', \'reopenNote\')">' +
+      (canReopen ? 'Mở lại Case' : 'Tạo Case liên kết') + '</button></td>' +
+      '</tr>';
+  }
+
+  /* ===== TAB CASE CỦA TÔI ===== */
+  let myCases = [];
+  /* ===== Cửa sổ xử lý Case: phần dùng chung ===== */
+  var PM_STAGE = {
+    todo: ['Chờ tiếp nhận', 'warn', 1],
+    doing: ['Đang xử lý', 'info', 0],
+    wait: ['Chờ Lễ tân xác nhận', '', 2],
+    done: ['Hoàn tất', 'ok', 3],
+    cancel: ['Đã hủy', '', 4],
+    other: ['—', '', 5]
+  };
+
+  function pmEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function pmStage(status) {
+    var s = String(status || '').trim();
+    if (s.normalize) s = s.normalize('NFC');
+    return s === 'Đã phân công' || s === 'Mới tiếp nhận' ? 'todo'
+      : s === 'Đang xử lý' ? 'doing'
+      : s === 'Chờ xác nhận hoàn tất' ? 'wait'
+      : s === 'Hoàn tất' ? 'done'
+      : s === 'Đã hủy' ? 'cancel' : 'other';
+  }
+
+  function pmActive(status) {
+    var st = pmStage(status);
+    return st === 'todo' || st === 'doing';
+  }
+
+  function pmPrio(p) {
+    p = p || 'Bình thường';
+    return '<span class="pm-pill ' + (p === 'Khẩn cấp' ? 'bad' : p === 'Cao' ? 'warn' : '') + '">' + pmEsc(p) + '</span>';
+  }
+
+  function pmSlaKind(t) {
+    t = String(t || '');
+    return /trễ|muộn/i.test(t) ? 'bad' : /Sắp/.test(t) ? 'warn' : /Còn hạn|đúng hạn/.test(t) ? 'ok' : '';
+  }
+
+  function pmStagePill(status) {
+    var m = PM_STAGE[pmStage(status)];
+    return '<span class="pm-pill ' + m[1] + '">' + (m[0] === '—' ? pmEsc(status || '—') : m[0]) + '</span>';
+  }
+
+  /* o: { code, room, priority, status, slaText, title, desc, info:[[nhãn, giá trị]], blocks, form, foot, rework, deadline, deadlineMs } */
+  function pmRender(o) {
+    var st = pmStage(o.status);
+    var idx = { todo: 0, doing: 1, wait: 2, done: 4 }[st];
+    if (idx == null) idx = -1;
+    var steps = idx < 0 ? '' : '<ol class="pm-steps">' +
+      ['Được giao', 'Đang xử lý', 'Chờ Lễ tân xác nhận', 'Hoàn tất'].map(function (t, i) {
+        return '<li class="' + (i < idx ? 'done' : i === idx ? 'cur' : '') + '"><i>' + (i < idx ? '✓' : i + 1) + '</i><span>' + t + '</span></li>';
+      }).join('') + '</ol>';
+    var info = (o.info || []).filter(function (x) { return x[1]; });
+    var strip = st === 'doing' && o.deadline
+      ? '<div class="pm-sla ' + pmSlaKind(o.slaText) + '"><span>Hạn SLA <b>' + pmEsc(o.deadline) + '</b></span>' +
+        (o.deadlineMs ? '<span class="sla-cd" data-dl="' + Number(o.deadlineMs) + '"></span>' : '') + '</div>'
+      : '';
+    return '<div class="pm-head"><div>' +
+      '<div class="pm-meta"><span class="pm-code">' + pmEsc(o.code) + '</span>' +
+      (o.room ? '<span>· Phòng ' + pmEsc(o.room) + '</span>' : '') +
+      pmPrio(o.priority) + pmStagePill(o.status) +
+      (st !== 'doing' && st !== 'todo' && o.slaText ? '<span class="pm-pill ' + pmSlaKind(o.slaText) + '">' + pmEsc(o.slaText) + '</span>' : '') +
+      (o.rework ? '<span class="pm-pill warn">Xử lý lại ×' + o.rework + '</span>' : '') +
+      '</div><h2 id="pmTitle">' + pmEsc(o.title) + '</h2></div>' +
+      '<button type="button" class="pm-x" data-pm="close" aria-label="Đóng">×</button></div>' +
+      steps +
+      '<div class="pm-body">' +
+      '<div id="pmMsg"></div>' +
+      strip +
+      '<div><div class="pm-label">Khách phản ánh</div><div class="pm-desc">' + pmEsc(o.desc || '—') + '</div></div>' +
+      (info.length ? '<dl class="pm-info">' + info.map(function (x) {
+        return '<div><dt>' + pmEsc(x[0]) + '</dt><dd>' + pmEsc(x[1]) + '</dd></div>';
+      }).join('') + '</dl>' : '') +
+      (o.blocks || '') + (o.form || '') +
+      '</div>' +
+      '<div class="pm-foot">' + (o.foot || '<button type="button" class="pm-btn" data-pm="close">Đóng</button>') + '</div>';
+  }
+
+  function pmNoteBlock(label, text) {
+    return text ? '<div><div class="pm-label">' + pmEsc(label) + '</div><div class="pm-note">' + pmEsc(text) + '</div></div>' : '';
+  }
+
+  function pmMessage(text, type) {
+    var el = document.getElementById('pmMsg');
+    if (!el) return;
+    el.innerHTML = text ? '<div class="pm-msg ' + (type || 'error') + '">' + pmEsc(text) + '</div>' : '';
+  }
+
+  let pmCaseId = '';
+  let pmFlash = '';
+  const pmDrafts = {};
+  const pmHist = {};
+
+  /* Lịch sử xử lý trong cửa sổ Case (thu gọn, giống trang Nhân viên) */
+  function pmHistBlock(list) {
+    if (!list || !list.length) return '';
+    return '<details class="pm-hist"><summary>Lịch sử xử lý (' + list.length + ')</summary><div style="margin-top:8px">' +
+      list.map(function(h) {
+        return '<div class="pm-hist-item"><b>' + pmEsc(h.actionType || h.status || 'Cập nhật Case') + '</b>' +
+          '<small>' + pmEsc([h.actionAt, h.actor].filter(Boolean).join(' · ')) + '</small>' +
+          (h.detail ? '<div>' + pmEsc(h.detail) + '</div>' : '') + '</div>';
+      }).join('') + '</div></details>';
+  }
+
+  function loadMyHist(caseId) {
+    if (!caseId) return;
+    google.script.run
+      .withSuccessHandler(function(result) {
+        pmHist[caseId] = (result && result.history) || [];
+        const box = document.getElementById('pmHist');
+        if (box && pmCaseId === caseId) {
+          const wasOpen = box.querySelector('details[open]');
+          box.innerHTML = pmHistBlock(pmHist[caseId]);
+          if (wasOpen && box.querySelector('details')) box.querySelector('details').open = true;
+        }
+      })
+      .withFailureHandler(function() {})
+      .receptionGetCaseDetail(sessionToken, caseId);
+  }
+
+  function resetMineFilters() {
+    ['mySearch', 'myStatus', 'myPriority', 'mySort'].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    renderMine();
+  }
+
+  function renderMine() {
+    const body = document.getElementById('mineBody');
+    if (!body) return;
+    const val = function(id) { const el = document.getElementById(id); return el ? el.value : ''; };
+    const q = val('mySearch').trim().toLowerCase();
+    const fs = val('myStatus');
+    const fp = val('myPriority');
+    const sort = val('mySort');
+
+    const count = { todo: 0, doing: 0, wait: 0, closed: 0 };
+    myCases.forEach(function(c) {
+      const s = pmStage(c.status);
+      if (s === 'done' || s === 'cancel') count.closed++;
+      else if (count[s] != null) count[s]++;
+    });
+    document.getElementById('navCountMine').textContent = (count.todo + count.doing) || '';
+    document.getElementById('mineSummary').innerHTML = [
+      count.todo ? '<b>' + count.todo + '</b> chờ tiếp nhận' : '',
+      count.doing ? '<b>' + count.doing + '</b> đang xử lý' : '',
+      count.wait ? '<b>' + count.wait + '</b> chờ xác nhận hoàn tất' : '',
+      count.closed ? '<b>' + count.closed + '</b> đã đóng' : ''
+    ].filter(Boolean).join(' · ');
+
+    const list = myCases.filter(function(c) {
+      const s = pmStage(c.status);
+      if (q && [c.caseId, c.room, c.guest, c.description, c.caseType, c.category].join(' ').toLowerCase().indexOf(q) === -1) return false;
+      if (fs === 'active' && !pmActive(c.status)) return false;
+      if (fs === 'closed' && s !== 'done' && s !== 'cancel') return false;
+      if (fs && fs !== 'active' && fs !== 'closed' && s !== fs) return false;
+      if (fp && (c.priority || 'Bình thường') !== fp) return false;
+      return true;
+    }).sort(function(a, b) {
+      if (sort === 'deadline') return (a.deadlineMs || Infinity) - (b.deadlineMs || Infinity);
+      if (sort === 'new') return (b.createdMs || 0) - (a.createdMs || 0);
+      return PM_STAGE[pmStage(a.status)][2] - PM_STAGE[pmStage(b.status)][2] ||
+        (a.deadlineMs || Infinity) - (b.deadlineMs || Infinity) ||
+        (b.createdMs || 0) - (a.createdMs || 0);
+    });
+
+    document.getElementById('mineMeta').innerHTML = list.length === myCases.length
+      ? myCases.length + ' Case'
+      : 'Hiển thị <b>' + list.length + '</b> / ' + myCases.length + ' Case';
+
+    if (!list.length) {
+      body.innerHTML = '<tr><td colspan="7" class="empty">' + (myCases.length
+        ? 'Không có Case nào khớp bộ lọc.'
+        : 'Chưa có Case nào được giao cho bạn.') + '</td></tr>';
+    } else {
+      body.innerHTML = list.map(function(c) {
+        const id = escapeHtml(c.caseId);
+        const s = pmStage(c.status);
+        const active = pmActive(c.status);
+        const slaCell = s === 'todo'
+          ? '<span class="muted">Tính khi tiếp nhận</span>'
+          : s === 'doing'
+            ? escapeHtml(c.deadline || '—') + slaCountdown(c)
+            : renderSla(c.slaStatus);
+        const act = active
+          ? '<button class="btn btn-gold row-btn" type="button" data-mine="' + id + '">' + (s === 'todo' ? 'Tiếp nhận' : 'Xử lý') + '</button>'
+          : '<button class="btn btn-outline row-btn" type="button" data-mine="' + id + '">Xem</button>';
+        return '<tr class="' + (active ? '' : 'closed') + '" data-mine="' + id + '">' +
+          '<td class="code-cell"><span class="case-link">' + id + '</span>' + (c.reworkCount ? '<div class="muted" style="color:#8a5a12">Xử lý lại ×' + c.reworkCount + '</div>' : '') + '</td>' +
+          '<td class="nw"><strong>' + escapeHtml(c.room || '—') + '</strong><br><span class="muted">' + escapeHtml(c.guest || '') + '</span></td>' +
+          '<td><strong>' + escapeHtml(c.caseType) + (c.category ? ' – ' + escapeHtml(c.category) : '') + '</strong><div class="my-desc" title="' + escapeHtml(c.description) + '">' + escapeHtml(c.description || '') + '</div></td>' +
+          '<td>' + prioBadge(c.priority) + '</td>' +
+          '<td>' + pmStagePill(c.status) + '</td>' +
+          '<td class="nw">' + slaCell + '</td>' +
+          '<td>' + act + '</td>' +
+          '</tr>';
+      }).join('');
+      tickSlaCountdown();
+    }
+
+    if (pmCaseId) renderMyPm();
+  }
+
+  /* ===== Cửa sổ xử lý Case của tôi ===== */
+  function openMyCase(caseId) {
+    pmCaseId = String(caseId || '');
+    renderMyPm();
+    loadMyHist(pmCaseId);
+    document.getElementById('pmModal').hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMyPm() {
+    const ta = document.getElementById('pmText');
+    if (ta && ta.getAttribute('data-case')) pmDrafts[ta.getAttribute('data-case')] = ta.value;
+    pmCaseId = '';
+    document.getElementById('pmModal').hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function renderMyPm() {
+    const c = myCases.find(function(x) { return x.caseId === pmCaseId; });
+    if (!c) { closeMyPm(); return; }
+    const ta = document.getElementById('pmText');
+    if (ta && ta.getAttribute('data-case')) pmDrafts[ta.getAttribute('data-case')] = ta.value;
+
+    const s = pmStage(c.status);
+    const form = s === 'doing'
+      ? '<div><label class="pm-label" for="pmText">Kết quả xử lý <span style="color:#a33a32">*</span></label>' +
+        '<textarea id="pmText" data-case="' + pmEsc(c.caseId) + '" placeholder="Đã xử lý thế nào, đã liên hệ / xin lỗi khách chưa, có bồi hoàn gì không…">' + pmEsc(pmDrafts[c.caseId] || '') + '</textarea>' +
+        '<div class="pm-hint">Sau khi gửi, Case chuyển sang Chờ xác nhận hoàn tất và khách nhận email báo đã xử lý xong.</div></div>'
+      : '';
+    const foot = s === 'todo'
+      ? '<span class="pm-tip">SLA bắt đầu tính khi bạn tiếp nhận; khách nhận email thông báo.</span>' +
+        '<button type="button" class="pm-btn" data-pm="close">Để sau</button>' +
+        '<button type="button" class="pm-btn primary" data-pm="accept">Tiếp nhận xử lý</button>'
+      : s === 'doing'
+        ? '<button type="button" class="pm-btn" data-pm="close">Đóng</button>' +
+          '<button type="button" class="pm-btn primary" data-pm="send">Gửi kết quả</button>'
+        : '<button type="button" class="pm-btn" data-pm="close">Đóng</button>';
+
+    document.getElementById('pmBox').innerHTML = pmRender({
+      code: c.caseId,
+      room: c.room,
+      priority: c.priority,
+      status: c.status,
+      slaText: c.slaStatus,
+      title: (c.caseType || 'Case') + (c.category ? ' – ' + c.category : ''),
+      desc: c.description,
+      info: [
+        ['Khách', c.guest],
+        ['Email khách', c.email],
+        ['Tạo lúc', c.createdAt],
+        ['Hạn SLA', s !== 'doing' && s !== 'todo' ? c.deadline : ''],
+        ['Hoàn tất lúc', c.completedAt]
+      ],
+      blocks: s !== 'doing' ? pmNoteBlock('Kết quả xử lý', c.resolution) : '',
+      form: form + '<div id="pmHist">' + pmHistBlock(pmHist[c.caseId]) + '</div>',
+      foot: foot,
+      rework: c.reworkCount,
+      deadline: c.deadline,
+      deadlineMs: c.deadlineMs
+    });
+    tickSlaCountdown();
+    if (pmFlash) { pmMessage(pmFlash, 'success'); pmFlash = ''; }
+  }
+
+  function pmAccept(button) {
+    const caseId = pmCaseId;
+    button.disabled = true;
+    button.textContent = 'Đang tiếp nhận...';
+    google.script.run
+      .withSuccessHandler(function(result) {
+        pmFlash = (result && result.message) || 'Đã tiếp nhận Case. Bạn có thể nhập kết quả xử lý.';
+        loadDashboard();
+        loadMyHist(caseId);
+      })
+      .withFailureHandler(function(error) {
+        button.disabled = false;
+        button.textContent = 'Tiếp nhận xử lý';
+        pmMessage(error && error.message ? error.message : 'Không thể tiếp nhận Case.', 'error');
+      })
+      .receptionUpdateOwnCase(sessionToken, { caseId: caseId, status: 'Đang xử lý', detail: 'Lễ tân tiếp nhận Case' });
+  }
+
+  function pmSend(button) {
+    const caseId = pmCaseId;
+    const ta = document.getElementById('pmText');
+    const text = ta ? ta.value.trim() : '';
+    if (!text) {
+      pmMessage('Vui lòng nhập kết quả xử lý trước khi gửi.', 'error');
+      if (ta) ta.focus();
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Đang gửi...';
+    google.script.run
+      .withSuccessHandler(function(result) {
+        delete pmDrafts[caseId];
+        if (ta) ta.value = '';
+        closeMyPm();
+        loadDashboard();
+        showActionNotice('Đã gửi kết quả', (result && result.message) || 'Đã gửi kết quả xử lý.', '✓');
+      })
+      .withFailureHandler(function(error) {
+        button.disabled = false;
+        button.textContent = 'Gửi kết quả';
+        pmMessage(error && error.message ? error.message : 'Không thể gửi kết quả.', 'error');
+      })
+      .receptionUpdateOwnCase(sessionToken, {
+        caseId: caseId,
+        status: 'Chờ xác nhận hoàn tất',
+        detail: 'Lễ tân gửi kết quả xử lý',
+        resolutionSummary: text
+      });
+  }
+
+  document.addEventListener('click', function(e) {
+    const row = e.target.closest('[data-mine]');
+    if (row && row.closest('#mineBody')) { openMyCase(row.getAttribute('data-mine')); return; }
+    const modal = document.getElementById('pmModal');
+    if (!modal || modal.hidden) return;
+    if (e.target === modal) { closeMyPm(); return; }
+    const b = e.target.closest('[data-pm]');
+    if (!b || !modal.contains(b) || b.disabled) return;
+    const act = b.getAttribute('data-pm');
+    if (act === 'close') closeMyPm();
+    else if (act === 'history') { const id = pmCaseId; closeMyPm(); openCase(id); }
+    else if (act === 'accept') pmAccept(b);
+    else if (act === 'send') pmSend(b);
+  });
+
+  document.addEventListener('keydown', function(e) {
+    const modal = document.getElementById('pmModal');
+    if (e.key === 'Escape' && modal && !modal.hidden) closeMyPm();
+  });
+
+  // Đồng hồ đếm ngược SLA (chỉ khi Case đang xử lý và đã có hạn SLA)
+  function slaCountdown(item) {
+    if (!item || !item.deadlineMs || String(item.status || '').trim() !== 'Đang xử lý') return '';
+    return '<span class="sla-cd" data-dl="' + Number(item.deadlineMs) + '"></span>';
+  }
+
+  function tickSlaCountdown() {
+    document.querySelectorAll('.sla-cd[data-dl]').forEach(function(el) {
+      const rem = Number(el.getAttribute('data-dl')) - Date.now();
+      const abs = Math.abs(rem);
+      const h = Math.floor(abs / 3600000);
+      const m = Math.floor((abs % 3600000) / 60000);
+      const s = Math.floor((abs % 60000) / 1000);
+      const t = (h ? h + ':' : '') + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      el.textContent = rem >= 0 ? '⏱ Còn ' + t : '⏱ Trễ ' + t;
+      el.classList.toggle('late', rem < 0);
+    });
+  }
+  setInterval(tickSlaCountdown, 1000);
+
+  // Lễ tân tự xử lý Case được giao
+  function acceptMyCase(caseId, button) {
+    showActionModal({
+      title: 'Tiếp nhận Case?',
+      message: 'Tiếp nhận Case ' + caseId + '. Thời hạn SLA bắt đầu tính từ lúc này và khách sẽ nhận email thông báo.',
+      icon: '✓',
+      cancelText: 'Quay lại',
+      confirmText: 'Tiếp nhận',
+      onConfirm: function() {
+        if (button) { button.disabled = true; button.textContent = 'Đang cập nhật...'; }
+        google.script.run
+          .withSuccessHandler(function(result) {
+            loadDashboard();
+            if (document.getElementById('detailModal').classList.contains('open')) openCase(caseId);
+            showActionNotice('Đã tiếp nhận', (result && result.message) || 'Đã tiếp nhận Case.', '✓');
+          })
+          .withFailureHandler(function(error) {
+            if (button) { button.disabled = false; button.textContent = 'Tiếp nhận'; }
+            showActionError(error, 'Không thể tiếp nhận Case.');
+          })
+          .receptionUpdateOwnCase(sessionToken, { caseId: caseId, status: 'Đang xử lý', detail: 'Lễ tân tiếp nhận Case' });
+      }
+    });
+  }
+
+  function sendMyResult(caseId, boxId) {
+    const box = document.getElementById(boxId || 'myResult');
+    const resolution = box ? box.value.trim() : '';
+    if (!resolution) {
+      showActionNotice('Thiếu kết quả xử lý', 'Vui lòng nhập kết quả xử lý trước khi gửi.', '!');
+      return;
+    }
+    showActionModal({
+      title: 'Gửi kết quả xử lý?',
+      message: 'Case ' + caseId + ' sẽ chuyển sang Chờ xác nhận hoàn tất và khách nhận email báo đã xử lý xong.',
+      icon: '✓',
+      cancelText: 'Quay lại',
+      confirmText: 'Gửi kết quả',
+      onConfirm: function() {
+        google.script.run
+          .withSuccessHandler(function(result) {
+            closeDetail();
+            loadDashboard();
+            showActionNotice('Đã gửi kết quả', (result && result.message) || 'Đã gửi kết quả xử lý.', '✓');
+          })
+          .withFailureHandler(function(error) { showActionError(error, 'Không thể gửi kết quả.'); })
+          .receptionUpdateOwnCase(sessionToken, {
+            caseId: caseId,
+            status: 'Chờ xác nhận hoàn tất',
+            detail: 'Lễ tân gửi kết quả xử lý',
+            resolutionSummary: resolution
+          });
+      }
+    });
+  }
+
+  /* ==========================================
+     4. DASHBOARD VÀ DANH SÁCH CASE
+  ========================================== */
+  function loadDashboard() {
+    const filters = {
+      search: document.getElementById('searchInput').value,
+      status: document.getElementById('statusFilter').value,
+      department: document.getElementById('departmentFilter').value,
+      sla: document.getElementById('slaFilter').value
+    };
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        if (!result || !result.success) return;
+
+        // Cập nhật thông tin hồ sơ lễ tân trên Sidebar
+        const profile = result.profile || {};
+        const name = profile.name || 'Lễ tân';
+        document.getElementById('profileName').textContent = name;
+        document.getElementById('profileAvatar').textContent = name.charAt(0).toUpperCase();
+        const pgEb = document.getElementById('pgEyebrow');
+        if (pgEb) pgEb.textContent = name !== 'Lễ tân' ? 'Xin chào, ' + name : 'FIVITEL · Lễ tân';
+
+        // Cập nhật các thẻ thống kê KPI
+        const stats = result.stats || {};
+        document.getElementById('statTotal').textContent = stats.total || 0;
+        document.getElementById('statNew').textContent = stats.newCases || 0;
+        // Cập nhật bộ lọc bộ phận và bảng dữ liệu cho cả 2 tab
+        renderDepartmentOptions(result.departments || []);
+        currentClassificationDepartments = result.classificationDepartments || [];
+        currentCases = result.cases || [];
+        renderCaseTable(currentCases);
+        myCases = result.receptionCases || [];
+        renderMine();
+        manageCases = result.manageCases || [];
+        updateManageCounts();
+        if (!manageAction) {
+          const firstWithCases = ['classify', 'cancel', 'confirm', 'reopen'].filter(function(k) { return countManage(k) > 0; })[0];
+          setManageAction(firstWithCases || 'classify');
+        } else {
+          fillManageFilterOptions();
+          renderManageTable();
+        }
+        tickSlaCountdown();
+        document.getElementById('statProcessing').textContent = stats.processing || 0;
+        document.getElementById('statWaiting').textContent = stats.waitingConfirmation || 0;
+        document.getElementById('statOverdue').textContent = stats.overdue || 0;
+      })
+      .withFailureHandler(function(error) {
+        console.error('Lỗi tải dữ liệu Lễ tân:', error);
+        if (!handleAuthError(error)) {
+          const errorText = 'Lỗi tải dữ liệu: ' + escapeHtml(error.message || String(error));
+          const errorHtml = '<tr><td colspan="10" class="empty" style="color:var(--red);">' + errorText + '</td></tr>';
+          const mainBody = document.getElementById('caseTableBody');
+          const manageBody = document.getElementById('manageBody');
+          const mineList = document.getElementById('mineBody');
+          if (mainBody) mainBody.innerHTML = errorHtml;
+          if (manageBody) manageBody.innerHTML = errorHtml;
+          if (mineList) mineList.innerHTML = '<tr><td colspan="7" class="empty" style="color:var(--red);">' + errorText + '</td></tr>';
+        }
+      })
+      .receptionGetDashboardData(sessionToken, filters);
+  }
+
+  function renderDepartmentOptions(departments) {
+    const select = document.getElementById('departmentFilter');
+    const current = select.value;
+
+    select.innerHTML =
+      '<option value="">Tất cả bộ phận</option>';
+
+    departments.forEach(function(department) {
+      const option = document.createElement('option');
+      option.value = department;
+      option.textContent = department;
+      select.appendChild(option);
+    });
+
+    select.value = current;
+  }
+
+  function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('departmentFilter').value = '';
+    document.getElementById('slaFilter').value = '';
+
+    loadDashboard();
+  }
+
+  /* ==========================================
+     5. CẤU HÌNH FORM
+  ========================================== */
+
+  function loadFormConfig() {
+    google.script.run
+      .withSuccessHandler(function(config) {
+        publicConfig = config || {
+          caseTypes: [],
+          issueGroups: []
+        };
+
+        const typeSelect = document.getElementById('caseType');
+
+        typeSelect.innerHTML =
+          '<option value="">Chọn loại Case</option>';
+
+        publicConfig.caseTypes.forEach(function(value) {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          typeSelect.appendChild(option);
+        });
+
+        updateCategoryOptions();
+      })
+      .withFailureHandler(function(error) {
+        console.error('Lỗi tải cấu hình:', error);
+      })
+      .getPublicFormConfig();
+  }
+
+  function updateCategoryOptions() {
+  const categorySelect = document.getElementById('category');
+  categorySelect.innerHTML = '<option value="">Chọn nhóm vấn đề</option>';
+
+  const type = document.getElementById('caseType').value;
+  if (!type) return;
+
+  ((publicConfig.issueGroupsByType || {})[type] || []).forEach(function(category) {
+    const option = document.createElement('option');
+    option.value = category;
+    option.textContent = category;
+    categorySelect.appendChild(option);
+  });
+  }
+  /* ==========================================
+     6. TẠO CASE
+  ========================================== */
+
+  function showMessage(elementId, message, type) {
+    const element = document.getElementById(elementId);
+
+    element.className = 'message ' + type;
+    element.textContent = message;
+  }
+
+  function submitNewCase(event) {
+    event.preventDefault();
+
+    const button = document.getElementById('submitBtn');
+
+    const payload = {
+      room: document.getElementById('guestRoom').value.trim(),
+      guest: document.getElementById('guestName').value.trim(),
+      email: document.getElementById('guestEmail').value.trim(),
+      caseType: document.getElementById('caseType').value,
+      category: document.getElementById('category').value,
+      description: document.getElementById('description').value.trim()
+    };
+
+    if (
+      !payload.room ||
+      !payload.guest ||
+      !payload.email ||
+      !payload.caseType ||
+      !payload.category ||
+      !payload.description
+    ) {
+      showMessage(
+        'createMessage',
+        'Vui lòng điền đầy đủ thông tin bắt buộc.',
+        'error'
+      );
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Đang gửi yêu cầu...';
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        button.disabled = false;
+        button.textContent = 'Gửi yêu cầu';
+
+        if (result && result.success) {
+          showMessage(
+            'createMessage',
+            'Tạo Case thành công! Mã Case: ' + result.caseId +
+            (result.emailSent
+              ? '. Email xác nhận đã được gửi.'
+              : '. Email xác nhận chưa gửi được.'),
+            'success'
+          );
+
+          document.getElementById('createForm').reset();
+
+          loadFormConfig();
+          loadDashboard();
+
+        } else {
+          showMessage(
+            'createMessage',
+            result && result.message
+              ? result.message
+              : 'Không thể tạo Case.',
+            'error'
+          );
+        }
+      })
+      .withFailureHandler(function(error) {
+        button.disabled = false;
+        button.textContent = 'Gửi yêu cầu';
+
+        if (!handleAuthError(error)) {
+          showMessage(
+            'createMessage',
+            error.message || String(error),
+            'error'
+          );
+        }
+      })
+      .receptionSubmitCase(sessionToken, payload);
+  }
+
+  /* ==========================================
+     7. CHI TIẾT CASE
+  ========================================== */
+
+  // focusId: ô cần cuộn tới sau khi mở (vd. confirmNote khi bấm Xác nhận hoàn tất)
+  let pendingDetailFocus = '';
+
+  function openCase(caseId, focusId) {
+    pendingDetailFocus = focusId || '';
+    document.getElementById('detailModal').classList.add('open');
+
+    document.getElementById('detailTitle').textContent =
+      'Chi tiết Case ' + caseId;
+
+    document.getElementById('detailSubtitle').textContent =
+      'Đang tải thông tin...';
+
+    document.getElementById('detailContent').innerHTML =
+      '<div class="loading">Đang tải dữ liệu...</div>';
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+        if (!result || !result.success) return;
+
+        renderCaseDetail(result);
+      })
+      .withFailureHandler(function(error) {
+        if (!handleAuthError(error)) {
+          document.getElementById('detailContent').textContent =
+            error.message || String(error);
+        }
+      })
+      .receptionGetCaseDetail(sessionToken, caseId);
+  }
+
+  function renderCaseDetail(result) {
+    const item = result.case;
+
+    document.getElementById('detailTitle').textContent =
+      'Case ' + item.caseId;
+
+    document.getElementById('detailSubtitle').textContent =
+      'Phòng ' + item.room + ' • ' + item.guest;
+
+    const details = [
+      ['Khách hàng', item.guest],
+      ['Email', item.email],
+      ['Phòng', item.room],
+      ['Loại Case', item.caseType],
+      ['Nhóm vấn đề', item.category],
+      ['Bộ phận', item.department],
+      ['Người phụ trách', item.assignedEmployee || 'Chưa giao'],
+      ['Ngày tạo', item.createdAt],
+      ['Hạn SLA', item.deadline],
+      ['Tình trạng SLA', item.slaStatus]
+    ];
+
+    let html = '<div class="detail-grid">';
+
+    details.forEach(function(detail) {
+      html += `
+        <div class="detail-item">
+          <small>${escapeHtml(detail[0])}</small>
+          <strong>${escapeHtml(detail[1] || '—')}</strong>
+        </div>
+      `;
+    });
+
+    html += '</div>';
+
+    html += `
+      <div class="detail-item" style="margin-bottom:12px">
+        <small>Trạng thái</small>
+        ${renderStatus(item.status)}
+      </div>
+
+      <div class="detail-item" style="margin-bottom:12px">
+        <small>Mô tả yêu cầu</small>
+        <strong>${escapeHtml(item.description || '—')}</strong>
+      </div>
+
+      <div class="detail-item" style="margin-bottom:18px">
+        <small>Kết quả xử lý</small>
+        <strong>${escapeHtml(item.resolution || 'Chưa có kết quả')}</strong>
+      </div>
+    `;
+
+    if (item.confirmResult || item.closedAt || item.reworkCount || item.reopenCount || item.relatedCaseId) {
+      html += '<div class="detail-grid" style="margin-bottom:12px">' +
+        [['Kết quả xác nhận', item.confirmResult], ['Đóng lúc', item.closedAt], ['Ghi chú đóng', item.closeNote],
+         ['Không hài lòng', item.dissatisfied], ['Số lần xử lý lại', String(item.reworkCount || 0)],
+         ['Số lần mở lại', String(item.reopenCount || 0)], ['Case liên quan', item.relatedCaseId]]
+          .filter(function (d) { return d[1] && d[1] !== '0'; })
+          .map(function (d) { return '<div class="detail-item"><small>' + escapeHtml(d[0]) + '</small><strong>' + escapeHtml(d[1]) + '</strong></div>'; })
+          .join('') + '</div>';
+    }
+
+    if (result.isMine && (item.status === 'Đã phân công' || item.status === 'Đang xử lý')) {
+      const mine = item.status === 'Đã phân công'
+        ? '<p class="panel-description" style="margin-bottom:12px">Case này được Quản lý giao cho bạn. Bấm Tiếp nhận để bắt đầu xử lý; SLA tính từ lúc này.</p>' +
+          '<button class="btn btn-gold" type="button" onclick="acceptMyCase(\'' + escapeHtml(item.caseId) + '\', this)">Tiếp nhận Case</button>'
+        : '<p class="panel-description" style="margin-bottom:12px">Hạn SLA: <b>' + escapeHtml(item.deadline || '—') + '</b> ' + slaCountdown(item) + '</p>' +
+          '<textarea id="myResult" placeholder="Kết quả xử lý: đã làm gì, đã báo khách chưa… (bắt buộc)"></textarea>' +
+          '<button class="btn btn-gold" type="button" style="margin-top:12px" onclick="sendMyResult(\'' + escapeHtml(item.caseId) + '\')">Gửi kết quả</button>';
+      html += '<div class="panel" style="background:#f4f8f6;border-color:#cfe3d8">' +
+        '<h3 style="color:var(--navy);margin-bottom:8px">Xử lý Case của tôi</h3>' + mine + '</div>';
+    }
+
+    if (result.canConfirm) {
+      const caseTypeLc = String(item.caseType || '').trim().toLowerCase();
+      const isComplaint = caseTypeLc.indexOf('khiếu nại') === 0 || caseTypeLc.indexOf('sự cố') === 0;
+      html += `
+        <div class="panel" style="background:#faf9f6">
+          <h3 style="font-family:'Palatino Linotype',serif;color:var(--navy);font-size:20px;font-weight:500;margin-bottom:10px">
+            Xác nhận kết quả với khách
+          </h3>
+          <p class="panel-description" style="margin-bottom:12px">
+            Liên hệ khách để xác nhận kết quả xử lý, sau đó chọn một kết quả.
+            ${isComplaint ? '<b>Case Khiếu nại/Sự cố bắt buộc liên hệ khách</b>; chỉ được chọn "Không liên hệ được" từ ' + escapeHtml(result.noContactReadyAt || '24 giờ sau khi nhân viên gửi kết quả') + '.' : ''}
+          </p>
+          <textarea id="confirmNote" placeholder="Ghi chú trao đổi với khách (bắt buộc với B, C và Không liên hệ được)"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+            <button class="btn btn-gold" onclick="closeCase('${escapeHtml(item.caseId)}','SATISFIED')">A · Khách hài lòng – Đóng</button>
+            <button class="btn" onclick="closeCase('${escapeHtml(item.caseId)}','REWORK')">B · Còn cần hỗ trợ – Xử lý tiếp</button>
+            <button class="btn" onclick="closeCase('${escapeHtml(item.caseId)}','DISSATISFIED')">C · Chưa hài lòng – Đóng, gắn cờ</button>
+            <button class="btn btn-danger-outline" onclick="closeCase('${escapeHtml(item.caseId)}','NO_CONTACT')">Không liên hệ được – Đóng kèm ghi chú</button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (result.canReopen) {
+      const info = result.reopenInfo || {};
+      html += `
+        <div class="panel" style="background:#f7f9fb">
+          <h3 style="color:var(--navy);margin-bottom:8px">Khách phản hồi lại cùng vấn đề</h3>
+          <p class="panel-description" style="margin-bottom:12px">${escapeHtml(info.text || '')}</p>
+          <textarea id="reopenNote" placeholder="Nội dung khách phản hồi lại (bắt buộc)"></textarea>
+          ${info.mode === 'REOPEN' ? '<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px"><input type="checkbox" id="reopenComplained" style="width:auto"> Khách phàn nàn về nhân viên đã xử lý (không giao lại cho người này)</label>' : ''}
+          <button class="btn btn-gold" style="margin-top:12px" onclick="reopenCase('${escapeHtml(item.caseId)}')">
+            ${info.mode === 'REOPEN' ? 'Mở lại Case' : 'Tạo Case liên kết'}
+          </button>
+        </div>
+      `;
+    }
+    if (result.canClassify) {
+      html += '<div class="panel" style="background:#faf9f6">' +
+        '<h3 style="color:var(--navy);margin-bottom:10px">Chọn bộ phận xử lý cho Case "Khác"</h3>' +
+        '<p class="panel-description" style="margin-bottom:12px">Case có loại "Khác" cần lễ tân đọc mô tả và chọn bộ phận xử lý. Case giữ nguyên loại "Khác" (SLA theo cấu hình của loại Khác) và chuyển sang Chờ phân công.</p>' +
+        '<select id="classifyDept" aria-label="Chọn bộ phận xử lý">' +
+        '<option value="">-- Chọn bộ phận --</option>' +
+        (result.departments || []).map(function(d) {
+          return '<option value="' + escapeHtml(d) + '">' + escapeHtml(d) + '</option>';
+        }).join('') +
+        '</select>' +
+        '<button class="btn btn-gold" style="margin-top:12px" onclick="confirmClassification(\'' +
+        escapeHtml(item.caseId) + '\')">Xác nhận bộ phận</button></div>';
+      }
+
+    if (result.canCancel) {
+      html += `
+        <div class="panel" style="background:#fff8f7;border-color:#efd9d6">
+          <h3 style="color:#a33d3d;margin-bottom:8px">Hủy Case</h3>
+          <p class="panel-description" style="margin-bottom:12px">
+            Chỉ có thể hủy Case ở trạng thái Mới tiếp nhận hoặc Chờ phân công.
+          </p>
+          <button class="btn btn-danger-outline" type="button"
+            onclick="cancelCase('${escapeHtml(item.caseId)}', true)">
+            Hủy Case này
+          </button>
+        </div>
+      `;
+    }
+
+    html += '<h3 class="history-title">Lịch sử xử lý</h3>';
+
+    const history = result.history || [];
+
+    if (!history.length) {
+      html += '<p class="panel-description">Chưa có lịch sử xử lý được ghi nhận.</p>';
+    } else {
+      history.forEach(function(record) {
+        html += `
+          <div class="history-item">
+            <strong>${escapeHtml(record.actionType || record.status)}</strong>
+            <p>${escapeHtml(record.actionAt)} • ${escapeHtml(record.actor)}</p>
+            <p>${escapeHtml(record.detail)}</p>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById('detailContent').innerHTML = html;
+    tickSlaCountdown();
+
+    if (pendingDetailFocus) {
+      const target = document.getElementById(pendingDetailFocus);
+      pendingDetailFocus = '';
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(function() { target.focus(); }, 300);
+      }
+    }
+  }
+
+  function confirmCompleted(caseId) {
+    closeCase(caseId, 'SATISFIED');
+  }
+
+  const CLOSE_LABELS = {
+    SATISFIED: 'A · Khách hài lòng – đóng Case',
+    REWORK: 'B · Khách còn cần hỗ trợ – chuyển nhân viên xử lý tiếp',
+    DISSATISFIED: 'C · Khách chưa hài lòng – đóng Case và gắn cờ',
+    NO_CONTACT: 'Không liên hệ được khách – đóng Case kèm ghi chú'
+  };
+
+  function closeCase(caseId, outcome) {
+    const note = document.getElementById('confirmNote') ? document.getElementById('confirmNote').value.trim() : '';
+    if (outcome !== 'SATISFIED' && !note) {
+      showActionNotice('Thiếu ghi chú', 'Vui lòng ghi chú nội dung trao đổi với khách.', '!');
+      return;
+    }
+    showActionModal({
+      title: 'Xác nhận hoàn tất Case?',
+      message: 'Case ' + caseId + ': ' + CLOSE_LABELS[outcome] + '.',
+      icon: '✓',
+      cancelText: 'Quay lại',
+      confirmText: 'Xác nhận',
+      onConfirm: function() {
+        google.script.run
+          .withSuccessHandler(function(result) {
+            closeDetail();
+            loadDashboard();
+            showActionNotice('Đã cập nhật Case', (result && result.message) || 'Đã cập nhật Case.', '✓');
+          })
+          .withFailureHandler(function(error) { showActionError(error, 'Không thể cập nhật Case.'); })
+          .receptionCloseCase(sessionToken, caseId, outcome, note);
+      }
+    });
+  }
+
+  function reopenCase(caseId) {
+    const note = document.getElementById('reopenNote') ? document.getElementById('reopenNote').value.trim() : '';
+    const complained = !!(document.getElementById('reopenComplained') && document.getElementById('reopenComplained').checked);
+    if (!note) {
+      showActionNotice('Thiếu nội dung', 'Vui lòng nhập nội dung khách phản hồi lại.', '!');
+      return;
+    }
+    showActionModal({
+      title: 'Xử lý phản hồi lại?',
+      message: 'Xác nhận xử lý phản hồi lại của khách cho Case ' + caseId + '?',
+      icon: '↻',
+      cancelText: 'Quay lại',
+      confirmText: 'Xác nhận',
+      onConfirm: function() {
+        google.script.run
+          .withSuccessHandler(function(result) {
+            closeDetail();
+            loadDashboard();
+            showActionNotice('Đã cập nhật', (result && result.message) || 'Đã cập nhật.', '✓');
+          })
+          .withFailureHandler(function(error) { showActionError(error, 'Không thể xử lý phản hồi lại.'); })
+          .receptionReopenCase(sessionToken, caseId, note, complained);
+      }
+    });
+  }
+
+  function confirmClassification(caseId, selectId) {
+    const select = document.getElementById(selectId || 'classifyDept');
+
+    if (!select || !select.value) {
+      showActionNotice(
+        'Chưa chọn bộ phận',
+        'Vui lòng chọn bộ phận xử lý trước khi xác nhận.',
+        '!'
+      );
+      return;
+    }
+
+    const dept = select.value;
+
+    showActionModal({
+      title: 'Xác nhận bộ phận xử lý?',
+      message: 'Chuyển Case ' + caseId + ' cho bộ phận "' + dept + '" xử lý? Case sẽ chuyển sang Chờ phân công.',
+      icon: '⇥',
+      cancelText: 'Quay lại',
+      confirmText: 'Xác nhận',
+      onConfirm: function() {
+        const button = select.parentElement.querySelector('button');
+        if (button) {
+          button.disabled = true;
+          button.textContent = 'Đang cập nhật...';
+        }
+
+        google.script.run
+          .withSuccessHandler(function(result) {
+            if (result && result.success === false) {
+              if (button) {
+                button.disabled = false;
+                button.textContent = 'Xác nhận bộ phận';
+              }
+              showActionNotice(
+                'Chưa chuyển được bộ phận',
+                result.message || 'Không thể chuyển Case cho bộ phận xử lý.',
+                '!'
+              );
+              return;
+            }
+
+            closeDetail();
+            loadDashboard();
+
+            showActionNotice(
+              'Đã chuyển bộ phận',
+              result && result.message
+                ? result.message
+                : 'Case đã được chuyển cho bộ phận xử lý và sang trạng thái Chờ phân công.',
+              '✓'
+            );
+          })
+          .withFailureHandler(function(error) {
+            if (button) {
+              button.disabled = false;
+              button.textContent = 'Xác nhận bộ phận';
+            }
+            showActionError(error, 'Không thể chuyển Case cho bộ phận xử lý.');
+          })
+          .receptionConfirmClassification(sessionToken, caseId, dept, '');
+      }
+    });
+  }
+
+  function cancelCase(caseId, fromDetail) {
+    showActionModal({
+      title: 'Hủy Case?',
+      message: 'Hủy Case ' + caseId + '? Chỉ áp dụng cho Case Mới tiếp nhận hoặc Chờ phân công và không hoàn tác được. Nhập lý do hủy:',
+      icon: '×',
+      cancelText: 'Không hủy',
+      confirmText: 'Hủy Case',
+      input: { placeholder: 'Lý do hủy (bắt buộc), vd. khách tự xử lý được, tạo trùng…', required: true },
+      onConfirm: function(reason) {
+        google.script.run
+          .withSuccessHandler(function(result) {
+            if (result && result.success === false) {
+              showActionNotice(
+                'Không thể hủy Case',
+                result.message || 'Case chưa được hủy.',
+                '!'
+              );
+              return;
+            }
+
+            if (fromDetail || document.getElementById('detailModal').classList.contains('open')) {
+              closeDetail();
+            }
+
+            loadDashboard();
+
+            showActionNotice(
+              'Đã hủy Case',
+              result && result.message ? result.message : 'Case ' + caseId + ' đã được hủy.',
+              '✓'
+            );
+          })
+          .withFailureHandler(function(error) {
+            showActionError(error, 'Không thể hủy Case.');
+          })
+          .receptionCancelCase(sessionToken, caseId, reason);
+      }
+    });
+  }
+
+  function closeDetail() {
+    document.getElementById('detailModal').classList.remove('open');
+  }
+
+  function closeModalOutside(event) {
+    if (event.target.id === 'detailModal') {
+      closeDetail();
+    }
+  }
+
+  /* ==========================================
+     8. ĐĂNG XUẤT
+  ========================================== */
+
+    function logout() {
+    confirmLogout(function() {
+      google.script.run
+        .withSuccessHandler(function() {
+          sessionStorage.removeItem(TOKEN_KEY);
+          redirectLogin();
+        })
+        .withFailureHandler(function(error) {
+          console.error(error);
+          sessionStorage.removeItem(TOKEN_KEY);
+          redirectLogin();
+        })
+        .receptionLogout(sessionToken);
+    });
+  }
+  window.addEventListener('load', init);
+</script>
+
+</body>
+</html>

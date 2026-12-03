@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102734">
+  <title>Tra cứu yêu cầu | FIVITEL</title>
+
+  <style>
+    :root {
+      --navy: #173447; --navy-dark: #102734; --gold: #c6a66b; --gold-dark: #a3834b;
+      --text: #263746; --muted: #6b7880; --border: #e6e2d9; --soft: #f8f6f1;
+      --ok: #2f6b45; --ok-soft: #e7f3ec; --warn: #8a5a12; --warn-soft: #fbf1de;
+      --bad: #a33a32; --bad-soft: #fbe9e7; --info: #2f5aa8; --info-soft: #e6eefb;
+      --glass: rgba(255,255,255,.94);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font: 15px/1.55 Arial, Helvetica, sans-serif; color: var(--text); background: var(--navy-dark); overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    [hidden] { display: none !important; }
+
+    /* ---------- Banner toàn màn hình ---------- */
+    .bg { position: fixed; inset: 0; z-index: 0;
+      background: url("https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=2200&q=80") center / cover no-repeat; transform: scale(1.02); }
+    .bg::after { content: ''; position: absolute; inset: 0;
+      background: linear-gradient(110deg, rgba(10,26,36,.86) 0%, rgba(16,39,52,.62) 45%, rgba(16,39,52,.35) 100%); }
+
+    .app { position: relative; z-index: 1; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+
+    .topbar { flex: none; width: min(1200px, calc(100% - 40px)); margin: 0 auto; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #fff; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark { width: 40px; height: 40px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font-size: 20px; }
+    .brand-name { font-size: 19px; letter-spacing: 2.5px; line-height: 1.1; }
+    .brand-sub { font-size: 9px; letter-spacing: 2.5px; color: rgba(255,255,255,.7); margin-top: 3px; }
+    .top-link { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.45); border-radius: 99px; font-size: 13.5px; font-weight: 700; color: #fff; backdrop-filter: blur(6px); transition: .2s; }
+    .top-link:hover { background: var(--gold); border-color: var(--gold); }
+
+    .stage { flex: 1; min-height: 0; width: min(1200px, calc(100% - 40px)); margin: 0 auto; padding: 8px 0 24px; display: flex; overflow-y: auto; }
+    .foot { flex: none; text-align: center; color: rgba(255,255,255,.55); font-size: 11.5px; padding: 0 0 12px; letter-spacing: .5px; }
+
+    /* ---------- Màn hình tra cứu ---------- */
+    .search-view { flex: 1; display: grid; grid-template-columns: 1.1fr 440px; gap: 56px; align-items: center; }
+    .hero { color: #fff; max-width: 560px; }
+    .eyebrow { color: #f0d7a5; font-size: 11px; font-weight: 700; letter-spacing: 3.5px; }
+    .hero h1 { font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-weight: 500; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.12; margin: 14px 0 14px; text-shadow: 0 2px 16px rgba(0,0,0,.35); }
+    .hero p { font-size: 16px; color: rgba(255,255,255,.88); max-width: 480px; }
+    .feats { list-style: none; display: grid; gap: 10px; margin-top: 26px; }
+    .feats li { display: flex; gap: 10px; align-items: center; font-size: 14.5px; color: rgba(255,255,255,.92); }
+    .feats i { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: rgba(198,166,107,.22); color: #f0d7a5; font-style: normal; font-size: 13px; }
+
+    .glass { background: var(--glass); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.6); border-radius: 18px; box-shadow: 0 24px 60px rgba(0,0,0,.28); }
+    .form-card { padding: 30px; }
+    .form-card h2 { color: var(--navy); font-size: 21px; }
+    .form-card .lead { color: var(--muted); font-size: 13.5px; margin: 2px 0 18px; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .field input { width: 100%; height: 48px; padding: 0 14px; border: 1px solid #d9dcd8; border-radius: 10px; background: #fff; font-size: 15px; transition: border-color .15s, box-shadow .15s; }
+    .field input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(198,166,107,.2); }
+    .field input[aria-invalid="true"] { border-color: var(--bad); }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .btn-main { width: 100%; min-height: 50px; margin-top: 4px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: background .2s; }
+    .btn-main:hover { background: var(--navy-dark); }
+    .btn-main[disabled] { opacity: .7; cursor: wait; }
+    .spin { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .alert { margin-top: 12px; padding: 10px 13px; border-radius: 10px; background: var(--bad-soft); color: var(--bad); font-size: 13.5px; font-weight: 600; }
+    .privacy { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+
+    /* ---------- Màn hình kết quả: danh sách + chi tiết trong cùng một khung ---------- */
+    .result-view { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .rhead { flex: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding: 18px 22px 12px; border-bottom: 1px solid var(--border); }
+    .rhead h2 { color: var(--navy); font-size: 19px; line-height: 1.25; }
+    .rmeta { color: var(--muted); font-size: 12.5px; }
+    .ractions { display: flex; gap: 8px; }
+    .btn-ghost { min-height: 36px; padding: 6px 14px; border: 1px solid #d8dfe2; border-radius: 99px; background: #fff; color: var(--navy); font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-ghost:hover { border-color: var(--gold); background: #f8f4eb; }
+    .btn-ghost[disabled] { opacity: .6; cursor: wait; }
+
+    .split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(300px, 400px) 1fr; }
+    .lpane { min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--border); background: rgba(248,246,241,.65); }
+    .tabs { flex: none; display: flex; gap: 6px; flex-wrap: wrap; padding: 12px 14px 4px; }
+    .tab { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 12px; border: 1px solid var(--border); border-radius: 99px; background: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .tab b { min-width: 18px; padding: 0 5px; border-radius: 99px; background: #f1f0ec; font-size: 11px; text-align: center; }
+    .tab:hover { border-color: var(--gold); }
+    .tab[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .tab[aria-pressed="true"] b { background: rgba(255,255,255,.2); }
+    .tab.attn b { background: var(--gold); color: #fff; }
+
+    .clist { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; }
+    .citem { flex: none; height: 76px; width: 100%; display: grid; grid-template-columns: 1fr auto; align-content: center; gap: 3px 10px; padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; background: #fff; text-align: left; cursor: pointer; transition: border-color .15s, box-shadow .15s; position: relative; }
+    .citem:hover { border-color: #d5c29e; }
+    .citem[aria-current="true"] { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(198,166,107,.35); }
+    .citem .ctitle { color: var(--navy); font-weight: 700; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .citem .csub { grid-column: 1; color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .citem .pill-wrap { grid-row: 1; grid-column: 2; }
+    .citem .flag { grid-column: 2; justify-self: end; font-size: 11.5px; font-weight: 700; color: var(--gold-dark); white-space: nowrap; }
+    .cbar { position: absolute; left: 14px; right: 14px; bottom: 7px; display: flex; gap: 3px; }
+    .cbar i { flex: 1; height: 3px; border-radius: 3px; background: #ece9e1; }
+    .cbar i.on { background: var(--navy); }
+    .cbar i.cur { background: var(--gold); }
+    .empty { margin: 10px 0; padding: 28px 14px; text-align: center; color: var(--muted); border: 1px dashed #d8d3c8; border-radius: 12px; font-size: 13.5px; }
+
+    .pager { flex: none; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 14px 14px; }
+    .pg { min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid var(--border); border-radius: 10px; background: #fff; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; }
+    .pg:hover:not([disabled]) { border-color: var(--gold); }
+    .pg[aria-current="page"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .pg[disabled] { opacity: .4; cursor: default; }
+
+    .dpane { min-height: 0; display: flex; flex-direction: column; background: #fff; border-radius: 0 0 18px 0; }
+    .dempty { flex: 1; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 30px; }
+    .dempty b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 4px; }
+
+    /* Chi tiết (cùng ngôn ngữ thiết kế với pop-up xử lý của Nhân viên / Lễ tân / Quản lý) */
+    .pm-head { flex: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 18px 24px 12px; }
+    .pm-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: #78858d; }
+    .pm-code { font-weight: 700; font-size: 13px; color: #173447; }
+    .pm-head h3 { margin: 6px 0 0; font-size: 20px; line-height: 1.3; color: #173447; }
+    .back { display: none; border: 0; background: none; color: var(--navy); font-weight: 700; font-size: 13.5px; cursor: pointer; padding: 4px 0; margin-bottom: 4px; }
+    .pm-pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: #f1f0ec; color: #5d6970; }
+    .pm-pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pm-pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pm-pill.bad { background: var(--bad-soft); color: var(--bad); }
+    .pm-pill.info { background: var(--info-soft); color: var(--info); }
+    .pm-steps { flex: none; display: flex; gap: 6px; margin: 0; padding: 10px 24px; list-style: none; background: #f8f6f1; border-top: 1px solid #efece5; border-bottom: 1px solid #efece5; }
+    .pm-steps li { flex: 1; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: #78858d; white-space: nowrap; }
+    .pm-steps li:last-child { flex: none; }
+    .pm-steps li i { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; background: #fff; border: 1.5px solid #e1ddd3; }
+    .pm-steps li:not(:last-child)::after { content: ''; flex: 1; min-width: 8px; height: 1.5px; background: #e1ddd3; }
+    .pm-steps li.done, .pm-steps li.cur { color: #173447; }
+    .pm-steps li.done i { background: #173447; border-color: #173447; color: #fff; }
+    .pm-steps li.done::after { background: #173447; }
+    .pm-steps li.cur i { background: #c6a66b; border-color: #c6a66b; color: #fff; }
+    .pm-body { flex: 1; min-height: 0; overflow: auto; display: grid; align-content: start; gap: 14px; padding: 16px 24px; }
+    .pm-label { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #78858d; }
+    .pm-desc { padding: 10px 13px; border-left: 3px solid #c6a66b; border-radius: 0 8px 8px 0; background: #faf7f0; font-size: 14.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .pm-desc.res { border-left-color: var(--ok); background: #f1f8f3; }
+    .pm-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px 16px; }
+    .pm-info dt { font-size: 11.5px; font-weight: 600; color: #78858d; }
+    .pm-info dd { margin: 1px 0 0; font-size: 13.5px; font-weight: 600; overflow-wrap: anywhere; }
+    .pm-note { padding: 10px 13px; border-radius: 10px; background: #f8f6f1; font-size: 13.5px; }
+    .pm-note.ok { background: var(--ok-soft); } .pm-note.info { background: var(--info-soft); } .pm-note.bad { background: var(--bad-soft); }
+    .pm-note b { color: #173447; }
+    .pm-msg { padding: 10px 13px; border-radius: 10px; font-size: 13.5px; font-weight: 600; }
+    .pm-msg.error { background: var(--bad-soft); color: var(--bad); }
+    .pm-msg.success { background: var(--ok-soft); color: var(--ok); }
+    .pm-foot { flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 24px; border-top: 1px solid #efece5; }
+    .pm-foot .ask { margin-right: auto; font-size: 13.5px; font-weight: 700; color: var(--bad); }
+    .pm-btn { min-height: 40px; padding: 8px 18px; border: 1px solid #d8e0e4; border-radius: 10px; background: #fff; color: #173447; font-size: 13.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pm-btn:hover { border-color: #c6a66b; background: #f8f4eb; }
+    .pm-btn.primary { background: #173447; border-color: #173447; color: #fff; }
+    .pm-btn.primary:hover { background: #102734; }
+    .pm-btn.danger { color: var(--bad); border-color: #ecc9c5; }
+    .pm-btn.danger:hover { background: var(--bad-soft); border-color: var(--bad); }
+    .pm-btn.solid { background: var(--bad); border-color: var(--bad); color: #fff; }
+    .pm-btn.solid:hover { background: #8d2f28; color: #fff; }
+    .pm-btn.left { margin-right: auto; }
+    .pm-btn[disabled] { opacity: .55; cursor: not-allowed; }
+
+    .rate-box { padding: 14px; border: 1px solid #ecdfc4; border-radius: 12px; background: #fffaf0; display: grid; gap: 8px; }
+    .rate-box h4 { font-size: 14.5px; color: #173447; }
+    .stars { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+    .star { width: 38px; height: 38px; border: 0; background: none; font-size: 28px; line-height: 1; color: #d9d4c7; cursor: pointer; border-radius: 6px; transition: transform .1s; }
+    .star.on { color: #e0a72e; }
+    .star:hover { transform: scale(1.1); }
+    .star-label { margin-left: 8px; font-size: 13px; font-weight: 700; color: #8a5a12; }
+    .rate-box textarea { width: 100%; min-height: 60px; padding: 8px 11px; border: 1px solid #e3ddcf; border-radius: 10px; background: #fff; font-size: 13.5px; resize: vertical; }
+    .rate-box textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+    .stars-static { color: #e0a72e; letter-spacing: 2px; font-size: 17px; }
+    .stars-static .off { color: #d9d4c7; }
+
+    /* ---------- Màn hình nhỏ ---------- */
+    @media (max-width: 900px) {
+      .search-view { grid-template-columns: 1fr; gap: 22px; align-content: center; }
+      .hero h1 { font-size: 34px; margin: 8px 0; }
+      .feats { display: none; }
+    }
+    @media (max-width: 820px) {
+      .split { grid-template-columns: 1fr; }
+      .lpane { border-right: 0; border-radius: 0 0 18px 18px; }
+      .dpane { border-radius: 0 0 18px 18px; }
+      .result-view.detail .lpane { display: none; }
+      .result-view:not(.detail) .dpane { display: none; }
+      .result-view.detail .rhead { display: none; }
+      .back { display: inline-block; }
+      .pm-steps li span { display: none; }
+      .pm-steps li.cur span { display: inline; }
+    }
+    @media (max-width: 560px) {
+      .topbar, .stage { width: calc(100% - 24px); }
+      .topbar { height: 64px; }
+      .top-link span { display: none; }
+      .stage { padding-bottom: 12px; }
+      .form-card { padding: 22px 18px; }
+      .hero p { font-size: 14px; }
+      .rhead { padding: 14px 16px 10px; }
+      .ractions .btn-ghost { padding: 6px 11px; }
+      .pm-head, .pm-body, .pm-foot, .pm-steps { padding-left: 16px; padding-right: 16px; }
+      .pm-foot .pm-btn { flex: 1; }
+      .pm-foot .ask { flex-basis: 100%; }
+      .pm-btn.left { flex-basis: 100%; order: 3; margin-right: 0; }
+      .foot { display: none; }
+    }
+    @media (max-height: 620px) and (min-width: 901px) { .feats { display: none; } }
+
+    /* ---------- Pop-up thông báo / xác nhận (một pop-up duy nhất, không chồng) ---------- */
+    .am { position: fixed; inset: 0; z-index: 10020; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(12,27,36,.62); backdrop-filter: blur(3px); }
+    .am.show { display: flex; }
+    .am-box { width: min(420px, 100%); padding: 28px 26px 24px; border-top: 5px solid var(--gold); border-radius: 14px; background: #fff; text-align: center; box-shadow: 0 22px 65px rgba(0,0,0,.28); animation: amIn .2s ease; }
+    @keyframes amIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+    .am-ic { width: 56px; height: 56px; margin: 0 auto 14px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #e7d6b6; background: #fbf7ef; color: var(--gold-dark); font-size: 26px; font-weight: 700; }
+    .am-ic.success { color: var(--ok); border-color: #cfe5d4; background: var(--ok-soft); }
+    .am-ic.error, .am-ic.danger { color: var(--bad); border-color: #f0cccc; background: var(--bad-soft); }
+    .am-box h2 { margin: 0 0 8px; color: var(--navy); font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif; font-size: 23px; font-weight: 500; }
+    .am-box p { margin: 0 auto 22px; color: var(--muted); font-size: 14px; line-height: 1.6; white-space: pre-line; }
+    .am-act { display: flex; gap: 10px; }
+    .am-btn { flex: 1; min-height: 44px; padding: 0 14px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--navy); font: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: .15s; }
+    .am-btn:hover { background: #f7f5f0; }
+    .am-btn.primary { border-color: var(--navy); background: var(--navy); color: #fff; }
+    .am-btn.primary:hover { background: var(--navy-dark); }
+    .am-btn.danger { border-color: var(--bad); background: var(--bad); color: #fff; }
+    .am-btn.danger:hover { background: #87302a; }
+    .am-btn:disabled { opacity: .6; cursor: wait; }
+    .am-btn:focus-visible { outline: 3px solid rgba(198,166,107,.55); outline-offset: 2px; }
+    @media (max-width: 480px) { .am-box { padding: 24px 18px 18px; } .am-act { flex-direction: column-reverse; } }
+
+
+/* =========================================
+   FIVITEL – TỐI ƯU FORM TRA CỨU
+   Chỉ tác động màn hình tìm kiếm
+========================================= */
+
+/* Mở rộng vùng nội dung */
+.stage {
+  width: min(1280px, calc(100% - 48px));
+  padding-top: 4px;
+  padding-bottom: 12px;
+}
+
+/* Cân đối phần giới thiệu và form */
+.search-view {
+  grid-template-columns: minmax(0, 1fr) minmax(520px, 560px);
+  gap: 44px;
+}
+
+/* Form tra cứu */
+.form-card {
+  width: 100%;
+  padding: 23px 26px;
+  border-radius: 18px;
+}
+
+/* Tiêu đề và mô tả */
+.form-card h2 {
+  font-size: 21px;
+  margin-bottom: 2px;
+}
+
+.form-card .lead {
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 3px 0 14px;
+}
+
+/* Các trường nhập */
+.form-card .field {
+  margin-bottom: 11px;
+}
+
+.form-card .field label {
+  font-size: 12.5px;
+  margin-bottom: 5px;
+}
+
+.form-card .field input {
+  height: 44px;
+  padding: 0 13px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+
+.form-card .hint {
+  font-size: 11.5px;
+  margin-top: 4px;
+}
+
+/* Nút tra cứu */
+.form-card .btn-main {
+  min-height: 45px;
+  margin-top: 2px;
+  font-size: 14px;
+  border-radius: 9px;
+}
+
+/* Thông báo lỗi */
+.form-card .alert {
+  margin-top: 9px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+}
+
+/* Dòng bảo mật */
+.form-card .privacy {
+  margin-top: 12px;
+  padding-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* Giới thiệu bên trái */
+.hero {
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.12;
+  margin: 12px 0;
+}
+
+.hero p {
+  font-size: 15px;
+}
+
+/* Laptop có chiều cao thấp */
+@media (min-width: 901px) and (max-height: 800px) {
+  .topbar {
+    height: 64px;
+  }
+
+  .search-view {
+    gap: 32px;
+  }
+
+  .form-card {
+    padding: 18px 24px;
+  }
+
+  .form-card .lead {
+    margin-bottom: 10px;
+  }
+
+  .form-card .field {
+    margin-bottom: 8px;
+  }
+
+  .form-card .field input {
+    height: 41px;
+  }
+
+  .form-card .privacy {
+    margin-top: 9px;
+    padding-top: 8px;
+  }
+
+  .feats {
+    gap: 8px;
+    margin-top: 18px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .stage {
+    width: min(680px, calc(100% - 32px));
+  }
+
+  .search-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-content: center;
+  }
+
+  .form-card {
+    padding: 22px 24px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    margin: 6px 0;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .feats {
+    display: none;
+  }
+}
+
+/* Điện thoại */
+@media (max-width: 560px) {
+  .stage {
+    width: calc(100% - 24px);
+    padding-top: 4px;
+    padding-bottom: 12px;
+  }
+
+  .search-view {
+    gap: 14px;
+  }
+
+  .form-card {
+    padding: 19px 17px;
+  }
+
+  .form-card h2 {
+    font-size: 19px;
+  }
+
+  .form-card .lead {
+    font-size: 12.5px;
+    margin-bottom: 12px;
+  }
+
+  .form-card .field input {
+    height: 43px;
+  }
+
+  .hero h1 {
+    font-size: 27px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <a href="<?= webAppUrl ?>" class="brand" target="_top" aria-label="FIVITEL – Trang chủ">
+        <div class="brand-mark">✧</div>
+        <div><div class="brand-name">FIVITEL</div><div class="brand-sub">BOUTIQUE DANANG</div></div>
+      </a>
+      <a href="<?= webAppUrl ?>" class="top-link" target="_top">＋ <span>Gửi yêu cầu mới</span></a>
+    </header>
+
+    <main class="stage">
+      <!-- TRA CỨU -->
+      <section class="search-view" id="searchView">
+        <div class="hero">
+          <div class="eyebrow">WE ARE HERE TO HELP</div>
+          <h1>Theo dõi yêu cầu hỗ trợ của bạn</h1>
+          <p>Xem tiến độ xử lý, hủy yêu cầu chưa xử lý hoặc đánh giá dịch vụ — tất cả trong một nơi.</p>
+          <ul class="feats">
+            <li><i>①</i>Cập nhật tiến độ theo từng bước</li>
+            <li><i>②</i>Hủy nhanh yêu cầu chưa được xử lý</li>
+            <li><i>③</i>Đánh giá ngay khi có kết quả</li>
+          </ul>
+        </div>
+
+        <div class="glass form-card">
+          <h2>Tra cứu yêu cầu</h2>
+          <p class="lead">Nhập mã yêu cầu (hoặc số phòng) và email đã dùng khi gửi.</p>
+          <form id="trackForm" novalidate>
+            <div class="field">
+              <label for="phone">Mã yêu cầu hoặc số phòng</label>
+              <input type="text" id="phone" placeholder="VD: FV-1A2B3C4D hoặc 501" autocomplete="off" required>
+              <div class="hint">Mã yêu cầu có trong email xác nhận.</div>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="ten@gmail.com" autocomplete="email" inputmode="email" required>
+              <div class="hint" id="emailHint">Trùng với email đã dùng khi gửi yêu cầu.</div>
+            </div>
+            <button type="submit" class="btn-main" id="searchButton">Tra cứu</button>
+            <div class="alert" id="formMessage" role="alert" hidden></div>
+          </form>
+          <div class="privacy">Thông tin chỉ dùng để xác minh và tra cứu yêu cầu của bạn.</div>
+        </div>
+      </section>
+
+      <!-- KẾT QUẢ -->
+      <section class="glass result-view" id="resultView" hidden aria-labelledby="resultTitle">
+        <div class="rhead">
+          <div>
+            <h2 id="resultTitle">Yêu cầu của bạn</h2>
+            <div class="rmeta" id="resultMeta"></div>
+          </div>
+          <div class="ractions">
+            <button type="button" class="btn-ghost" id="refreshButton">↻ Làm mới</button>
+            <button type="button" class="btn-ghost" id="newSearchButton">Tra cứu khác</button>
+          </div>
+        </div>
+        <div class="split">
+          <div class="lpane">
+            <div class="tabs" id="tabs" aria-label="Lọc yêu cầu"></div>
+            <div class="clist" id="caseList" aria-live="polite"></div>
+            <nav class="pager" id="pager" aria-label="Trang danh sách"></nav>
+          </div>
+          <div class="dpane" id="detail" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="foot">© <span id="currentYear"></span> FIVITEL BOUTIQUE DANANG · Guest Service</div>
+  </div>
+
+  <div class="am" id="am" aria-hidden="true">
+    <div class="am-box" role="dialog" aria-modal="true" aria-labelledby="amTitle" aria-describedby="amText">
+      <div class="am-ic" id="amIc">!</div>
+      <h2 id="amTitle"></h2>
+      <p id="amText"></p>
+      <div class="am-act" id="amAct"></div>
+    </div>
+  </div>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    $('currentYear').textContent = new Date().getFullYear();
+
+    var STEPS = ['Đã tiếp nhận', 'Phân công', 'Đang xử lý', 'Đã xử lý xong', 'Hoàn tất'];
+    var STAGE = { 'Mới tiếp nhận': 0, 'Chờ phân công': 1, 'Đã phân công': 1, 'Đang xử lý': 2, 'Chờ xác nhận hoàn tất': 3, 'Hoàn tất': 4 };
+    var LABEL = ['Đã tiếp nhận', 'Đang phân công', 'Đang xử lý', 'Đã xử lý xong', 'Hoàn tất'];
+    var PILL = ['info', 'info', 'warn', 'ok', 'ok'];
+    var STAR_TEXT = ['Chọn số sao', 'Rất không hài lòng', 'Chưa hài lòng', 'Bình thường', 'Hài lòng', 'Rất hài lòng'];
+    var ITEM_H = 84; // chiều cao 1 thẻ + khoảng cách
+
+    var state = { cases: [], key: '', email: '', tab: 'all', page: 1, size: 5, sel: '', mobileDetail: false,
+                  stars: 0, comment: '', confirm: false, busy: false, flash: null };
+
+    // Mở từ link chọn sao trong email: ?page=track&caseId=FV-XXXX&rate=5
+    var preset = { id: String('<?= caseId ?>' || '').trim().toUpperCase(), rate: Number('<?= rate ?>') || 0 };
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function fmt(v, short) {
+      if (!v) return '';
+      var d = new Date(v);
+      if (isNaN(d.getTime())) return String(v);
+      var t = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+      var day = ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2);
+      return short ? t + ' · ' + day : t + ', ' + day + '/' + d.getFullYear();
+    }
+    function stage(c) { return c.status === 'Đã hủy' ? -1 : (STAGE[c.status] != null ? STAGE[c.status] : 0); }
+    function canCancel(c) { return c.status === 'Mới tiếp nhận' || c.status === 'Chờ phân công'; }
+    function canRate(c) { return !c.rating && (c.status === 'Hoàn tất' || (c.status === 'Chờ xác nhận hoàn tất' && String(c.resolution || '').trim() !== '')); }
+    function label(c) { var s = stage(c); return s < 0 ? 'Đã hủy' : LABEL[s]; }
+    function pill(c) { var s = stage(c); return '<span class="pm-pill ' + (s < 0 ? 'bad' : PILL[s]) + '">' + esc(label(c)) + '</span>'; }
+    function title(c) { return c.category || c.caseType || 'Yêu cầu hỗ trợ'; }
+    function isNarrow() { return window.matchMedia('(max-width: 820px)').matches; }
+    function note(c) {
+      var s = stage(c);
+      if (s < 0) return ['bad', 'Yêu cầu đã được hủy. Nếu vẫn cần hỗ trợ, bạn có thể gửi yêu cầu mới hoặc gọi Lễ tân.'];
+      if (s === 0) return ['info', 'Khách sạn đã nhận yêu cầu và đang chuyển đến bộ phận phù hợp.'];
+      if (s === 1) return ['info', 'Yêu cầu đã đến bộ phận <b>' + esc(c.department || 'phụ trách') + '</b> và đang được giao cho nhân viên.'];
+      if (s === 2) return ['', 'Nhân viên đang xử lý yêu cầu của bạn' + (c.deadline ? '. Dự kiến hoàn tất trước <b>' + esc(fmt(c.deadline)) + '</b>.' : '.')];
+      if (s === 3) return ['ok', 'Yêu cầu đã được xử lý xong. Lễ tân sẽ liên hệ để xác nhận kết quả với bạn.'];
+      return ['ok', 'Yêu cầu đã hoàn tất. Cảm ơn bạn đã lựa chọn FIVITEL.'];
+    }
+    function byId(id) {
+      id = String(id || '').toUpperCase();
+      return state.cases.filter(function (c) { return String(c.caseId).toUpperCase() === id; })[0];
+    }
+
+    /* ---------------- Tra cứu ---------------- */
+    function setBusy(on) {
+      state.busy = on;
+      $('searchButton').disabled = on;
+      $('searchButton').innerHTML = on ? '<span class="spin"></span>Đang tra cứu…' : 'Tra cứu';
+      $('refreshButton').disabled = on;
+    }
+    function formError(msg, field) {
+      $('formMessage').textContent = msg || '';
+      $('formMessage').hidden = !msg;
+      ['phone', 'email'].forEach(function (id) { $(id).setAttribute('aria-invalid', field === id ? 'true' : 'false'); });
+      if (field) $(field).focus();
+    }
+    function fetchCases(key, email, done) {
+      google.script.run
+        .withSuccessHandler(function (r) { done(r && r.success && Array.isArray(r.cases) ? r.cases : null, r && r.message); })
+        .withFailureHandler(function (e) { done(null, (e && e.message) || 'Không thể kết nối. Vui lòng thử lại sau.'); })
+        .getGuestCasesByContact(key, email);
+    }
+
+    $('trackForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (state.busy) return;
+      var key = $('phone').value.trim(), email = $('email').value.trim();
+      if (!key) return formError('Vui lòng nhập mã yêu cầu hoặc số phòng.', 'phone');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return formError('Vui lòng nhập đúng địa chỉ email.', 'email');
+      formError('');
+      setBusy(true);
+      fetchCases(key, email, function (cases, msg) {
+        setBusy(false);
+        if (!cases || !cases.length) return popup({ type: 'error', title: 'Chưa tìm thấy yêu cầu', text: msg || 'Không có yêu cầu nào khớp với thông tin bạn nhập. Vui lòng kiểm tra lại mã yêu cầu (hoặc số phòng) và email.' });
+        state.cases = cases; state.key = key; state.email = email;
+        state.tab = 'all'; state.page = 1; state.sel = ''; state.mobileDetail = false;
+        $('searchView').hidden = true;
+        $('resultView').hidden = false;
+        render();
+        applyPreset();
+      });
+    });
+
+    function refresh(manual) {
+      if (state.busy) return;
+      setBusy(true);
+      fetchCases(state.key, state.email, function (cases) {
+        setBusy(false);
+        if (cases) state.cases = cases;
+        else if (manual) popup({ type: 'error', title: 'Chưa làm mới được', text: 'Không tải được danh sách mới nhất. Vui lòng thử lại sau.' });
+        render();
+      });
+    }
+    $('refreshButton').addEventListener('click', function () { refresh(true); });
+    $('newSearchButton').addEventListener('click', function () {
+      state.cases = []; state.sel = '';
+      $('resultView').hidden = true;
+      $('searchView').hidden = false;
+      $('phone').value = '';
+      $('phone').focus();
+    });
+
+    /* ---------------- Danh sách + phân trang ---------------- */
+    var TABS = [
+      ['all', 'Tất cả', function () { return true; }],
+      ['active', 'Đang xử lý', function (c) { var s = stage(c); return s >= 0 && s <= 2; }],
+      ['rate', 'Cần đánh giá', canRate],
+      ['done', 'Đã xử lý', function (c) { return stage(c) >= 3; }],
+      ['cancel', 'Đã hủy', function (c) { return stage(c) < 0; }]
+    ];
+    function filtered() {
+      var fn = (TABS.filter(function (t) { return t[0] === state.tab; })[0] || TABS[0])[2];
+      return state.cases.filter(fn);
+    }
+    function fitSize() {
+      var box = $('caseList');
+      var h = box.clientHeight - 20;
+      return Math.max(2, Math.floor((h + 8) / ITEM_H));
+    }
+
+    function render() {
+      var cs = state.cases, first = cs[0] || {};
+      $('resultTitle').textContent = first.guest ? 'Xin chào, ' + first.guest : 'Yêu cầu của bạn';
+      $('resultMeta').textContent = [cs.length + ' yêu cầu', first.room ? 'Phòng ' + first.room : '', state.email].filter(Boolean).join(' · ');
+      $('resultView').classList.toggle('detail', state.mobileDetail);
+
+      $('tabs').innerHTML = TABS.map(function (t) {
+        var n = cs.filter(t[2]).length;
+        if (!n && t[0] !== 'all' && t[0] !== state.tab) return '';
+        return '<button type="button" class="tab' + (t[0] === 'rate' && n ? ' attn' : '') + '" data-tab="' + t[0] + '" aria-pressed="' + (state.tab === t[0]) + '">' + t[1] + ' <b>' + n + '</b></button>';
+      }).join('');
+
+      var list = filtered();
+      state.size = fitSize();
+      var pages = Math.max(1, Math.ceil(list.length / state.size));
+      if (state.page > pages) state.page = pages;
+      var start = (state.page - 1) * state.size;
+      var shown = list.slice(start, start + state.size);
+
+      // Màn hình rộng: luôn có 1 yêu cầu được chọn để khung chi tiết không trống
+      if (!isNarrow() && (!state.sel || !list.some(function (c) { return c.caseId === state.sel; }))) {
+        state.sel = shown[0] ? shown[0].caseId : '';
+        resetDetailState();
+      }
+
+      $('caseList').innerHTML = shown.length ? shown.map(function (c) {
+        var s = stage(c);
+        var bar = s < 0 ? '' : '<span class="cbar" aria-hidden="true">' + STEPS.map(function (_, i) {
+          return '<i class="' + (i < s || s === 4 ? 'on' : i === s ? 'cur' : '') + '"></i>';
+        }).join('') + '</span>';
+        var flag = canRate(c) ? '<span class="flag">★ Đánh giá</span>' : c.rating ? '<span class="flag" style="color:#78858d">' + c.rating + '/5 ★</span>' : '';
+        return '<button type="button" class="citem" data-open="' + esc(c.caseId) + '" aria-current="' + (c.caseId === state.sel) + '" aria-label="' + esc(title(c)) + ', ' + esc(c.caseId) + ', ' + esc(label(c)) + '">' +
+          '<span class="ctitle">' + esc(title(c)) + '</span><span class="pill-wrap">' + pill(c) + '</span>' +
+          '<span class="csub">' + esc(c.caseId) + ' · ' + esc(fmt(c.createdAt, true)) + '</span>' + flag + bar + '</button>';
+      }).join('') : '<div class="empty">Không có yêu cầu nào trong mục này.</div>';
+
+      $('pager').innerHTML = pages > 1
+        ? '<button type="button" class="pg" data-page="' + (state.page - 1) + '" aria-label="Trang trước"' + (state.page === 1 ? ' disabled' : '') + '>‹</button>' +
+          pageNums(pages).map(function (p) {
+            return p === '…' ? '<span class="pg" style="border:0;background:none">…</span>'
+              : '<button type="button" class="pg" data-page="' + p + '"' + (p === state.page ? ' aria-current="page"' : '') + '>' + p + '</button>';
+          }).join('') +
+          '<button type="button" class="pg" data-page="' + (state.page + 1) + '" aria-label="Trang sau"' + (state.page === pages ? ' disabled' : '') + '>›</button>'
+        : '';
+
+      renderDetail();
+    }
+    function pageNums(n) {
+      if (n <= 7) return Array.from({ length: n }, function (_, i) { return i + 1; });
+      var p = state.page, out = [1];
+      if (p > 3) out.push('…');
+      for (var i = Math.max(2, p - 1); i <= Math.min(n - 1, p + 1); i++) out.push(i);
+      if (p < n - 2) out.push('…');
+      out.push(n);
+      return out;
+    }
+
+    function resetDetailState() { state.stars = 0; state.comment = ''; state.confirm = false; state.flash = null; }
+
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-tab]');
+      if (t) { state.tab = t.getAttribute('data-tab'); state.page = 1; render(); return; }
+      var p = e.target.closest('[data-page]');
+      if (p && !p.disabled) { state.page = Number(p.getAttribute('data-page')); render(); return; }
+      var o = e.target.closest('[data-open]');
+      if (o) {
+        var id = o.getAttribute('data-open');
+        if (id !== state.sel) { state.sel = id; resetDetailState(); }
+        state.mobileDetail = isNarrow();
+        render();
+        if (state.mobileDetail) { var b = document.querySelector('#detail .back'); if (b) b.focus(); }
+      }
+    });
+
+    var rt;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { if (!$('resultView').hidden) { if (!isNarrow()) state.mobileDetail = false; render(); } }, 120);
+    });
+
+    /* ---------------- Chi tiết (ngay trong khung, không mở pop-up) ---------------- */
+    function renderDetail() {
+      var c = byId(state.sel);
+      var box = $('detail');
+      if (!c) {
+        box.innerHTML = '<div class="dempty"><div><b>Chọn một yêu cầu</b>để xem tiến độ và chi tiết xử lý.</div></div>';
+        return;
+      }
+      var keep = $('rateComment');
+      if (keep) state.comment = keep.value;
+      var s = stage(c), n = note(c);
+
+      var steps = s < 0 ? '' : '<ol class="pm-steps">' + STEPS.map(function (lb, i) {
+        var cls = i < s || (s === 4 && i === 4) ? 'done' : i === s ? 'cur' : '';
+        return '<li class="' + cls + '"><i>' + (cls === 'done' ? '✓' : i + 1) + '</i><span>' + lb + '</span></li>';
+      }).join('') + '</ol>';
+
+      var info = [
+        ['Loại yêu cầu', c.caseType], ['Bộ phận phụ trách', c.department], ['Gửi lúc', fmt(c.createdAt)],
+        ['Dự kiến hoàn tất', s >= 1 && s <= 2 ? fmt(c.deadline) : ''], ['Xử lý xong lúc', s >= 3 ? fmt(c.completedAt) : '']
+      ].filter(function (r) { return r[1]; });
+
+      var rate = '';
+      if (canRate(c)) {
+        rate = '<div class="rate-box"><h4>Bạn hài lòng với kết quả xử lý?</h4>' +
+          '<div class="stars" role="radiogroup" aria-label="Chọn số sao">' +
+          [1, 2, 3, 4, 5].map(function (k) {
+            return '<button type="button" class="star' + (k <= state.stars ? ' on' : '') + '" data-star="' + k + '" role="radio" aria-checked="' + (k === state.stars) + '" aria-label="' + k + ' sao – ' + STAR_TEXT[k] + '">★</button>';
+          }).join('') + '<span class="star-label" id="starLabel">' + STAR_TEXT[state.stars] + '</span></div>' +
+          '<textarea id="rateComment" maxlength="1000" placeholder="Góp ý thêm (không bắt buộc)">' + esc(state.comment) + '</textarea></div>';
+      } else if (c.rating) {
+        var r = Number(c.rating) || 0;
+        rate = '<div class="pm-note">Bạn đã đánh giá <span class="stars-static">' + '★★★★★'.slice(0, r) + '<span class="off">' + '★★★★★'.slice(0, 5 - r) + '</span></span> (' + r + '/5). Cảm ơn bạn!</div>';
+      }
+
+      var foot;
+      if (canRate(c)) {
+        foot = '<button type="button" class="pm-btn primary" data-act="rate">Gửi đánh giá</button>';
+      } else if (canCancel(c)) {
+        foot = '<button type="button" class="pm-btn danger" data-act="cancel">Hủy yêu cầu</button>';
+      } else foot = '';
+
+      box.innerHTML =
+        '<div class="pm-head"><div style="min-width:0">' +
+          '<button type="button" class="back" data-act="back">← Danh sách yêu cầu</button>' +
+          '<div class="pm-meta"><span class="pm-code">' + esc(c.caseId) + '</span>' + (c.room ? '<span>· Phòng ' + esc(c.room) + '</span>' : '') + pill(c) + '</div>' +
+          '<h3>' + esc(title(c)) + '</h3></div></div>' +
+        steps +
+        '<div class="pm-body">' +
+          (state.flash ? '<div class="pm-msg ' + state.flash[0] + '" role="status">' + esc(state.flash[1]) + '</div>' : '') +
+          '<div class="pm-note ' + n[0] + '">' + n[1] + '</div>' +
+          '<div><span class="pm-label">Nội dung yêu cầu</span><div class="pm-desc">' + esc(c.description || 'Không có mô tả.') + '</div></div>' +
+          (c.resolution ? '<div><span class="pm-label">Kết quả xử lý</span><div class="pm-desc res">' + esc(c.resolution) + '</div></div>' : '') +
+          (info.length ? '<dl class="pm-info">' + info.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+          rate +
+          '<div id="pmMsg" role="alert" hidden></div>' +
+        '</div>' +
+        (foot ? '<div class="pm-foot">' + foot + '</div>' : '');
+    }
+
+    function pmMsg(text, type) {
+      var m = $('pmMsg');
+      if (!m) return;
+      m.className = text ? 'pm-msg ' + type : '';
+      m.textContent = text || '';
+      m.hidden = !text;
+      if (text) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+    function paintStars(k) {
+      document.querySelectorAll('#detail .star').forEach(function (el) {
+        var v = Number(el.getAttribute('data-star'));
+        el.classList.toggle('on', v <= k);
+      });
+      var l = $('starLabel'); if (l) l.textContent = STAR_TEXT[k];
+    }
+    function setStars(k) {
+      state.stars = k;
+      paintStars(k);
+      document.querySelectorAll('#detail .star').forEach(function (el) { el.setAttribute('aria-checked', String(Number(el.getAttribute('data-star')) === k)); });
+    }
+
+    $('detail').addEventListener('mouseover', function (e) { var s = e.target.closest('.star'); if (s) paintStars(Number(s.getAttribute('data-star'))); });
+    $('detail').addEventListener('mouseout', function (e) { if (e.target.closest('.star')) paintStars(state.stars); });
+    $('detail').addEventListener('click', function (e) {
+      var s = e.target.closest('.star');
+      if (s) { setStars(Number(s.getAttribute('data-star'))); pmMsg(''); return; }
+      var a = e.target.closest('[data-act]');
+      if (!a) return;
+      var act = a.getAttribute('data-act');
+      if (act === 'back') { state.mobileDetail = false; render(); var it = document.querySelector('[data-open="' + state.sel + '"]'); if (it) it.focus(); }
+      else if (act === 'cancel') askCancel();
+      else if (act === 'rate') sendRating(a);
+    });
+
+    function lockFoot(btn, text) {
+      document.querySelectorAll('#detail .pm-foot button').forEach(function (b) { b.disabled = true; });
+      btn.textContent = text;
+    }
+
+    function sendRating(btn) {
+      var c = byId(state.sel);
+      if (!c) return;
+      if (!state.stars) { popup({ type: 'info', title: 'Chưa chọn số sao', text: 'Vui lòng chọn từ 1 đến 5 sao trước khi gửi đánh giá.' }); return; }
+      var comment = ($('rateComment') || {}).value || '';
+      lockFoot(btn, 'Đang gửi…');
+      google.script.run
+        .withSuccessHandler(function (r) {
+          if (r && r.success) {
+            c.rating = state.stars;
+            render(); refresh();
+            popup({ type: 'success', title: 'Cảm ơn bạn!', text: r.message || 'Đánh giá của bạn đã được ghi nhận. FIVITEL rất trân trọng góp ý của bạn.' });
+          } else { renderDetail(); popup({ type: 'error', title: 'Chưa gửi được đánh giá', text: (r && r.message) || 'Vui lòng thử lại sau ít phút.' }); }
+        })
+        .withFailureHandler(function (err) { renderDetail(); popup({ type: 'error', title: 'Không thể kết nối', text: (err && err.message) || 'Không thể kết nối với hệ thống. Vui lòng thử lại.' }); })
+        .submitGuestFeedback(c.caseId, state.email, String(state.stars), comment);
+    }
+
+    function askCancel() {
+      var c = byId(state.sel);
+      if (!c) return;
+      popup({
+        type: 'danger', title: 'Xác nhận hủy yêu cầu?',
+        text: 'Yêu cầu ' + c.caseId + ' sẽ bị hủy và không thể hoàn tác.\nBạn có chắc chắn muốn hủy không?',
+        cancel: 'Không, giữ lại', ok: 'Xác nhận hủy', danger: true,
+        onOk: function (busy) { busy('Đang hủy…'); submitCancel(c); }
+      });
+    }
+
+    function submitCancel(c) {
+      google.script.run
+        .withSuccessHandler(function (r) {
+          if (r && r.success) {
+            c.status = 'Đã hủy';
+            render(); refresh();
+            popup({ type: 'success', title: 'Đã hủy yêu cầu', text: r.message || ('Yêu cầu ' + c.caseId + ' đã được hủy.') });
+          } else popup({ type: 'error', title: 'Chưa hủy được yêu cầu', text: (r && r.message) || 'Yêu cầu chưa được hủy. Vui lòng thử lại.' });
+        })
+        .withFailureHandler(function (err) { popup({ type: 'error', title: 'Không thể kết nối', text: (err && err.message) || 'Không thể kết nối với hệ thống. Vui lòng thử lại.' }); })
+        .guestCancelCase(c.caseId, state.email);
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || popupOpen() || $('resultView').hidden) return;
+      if (state.mobileDetail) { state.mobileDetail = false; render(); }
+    });
+
+    /* ---------- Pop-up: popup({type, title, text, ok, cancel, danger, onOk(busy)}) ---------- */
+    var AM = { last: null, busy: false };
+    function popup(o) {
+      var am = $('am'), t = o.type || 'info';
+      if (!am.classList.contains('show')) AM.last = document.activeElement;
+      AM.busy = false;
+      $('amIc').className = 'am-ic ' + t;
+      $('amIc').textContent = t === 'success' ? '✓' : t === 'error' ? '✕' : t === 'info' ? 'i' : '!';
+      $('amTitle').textContent = o.title || '';
+      $('amText').textContent = o.text || '';
+      var act = $('amAct');
+      act.innerHTML = '';
+      function mk(label, cls) { var b = document.createElement('button'); b.type = 'button'; b.className = 'am-btn ' + (cls || ''); b.textContent = label; act.appendChild(b); return b; }
+      var no = o.cancel ? mk(o.cancel) : null;
+      var ok = mk(o.ok || 'Đã hiểu', o.danger ? 'danger' : 'primary');
+      if (no) no.addEventListener('click', closePopup);
+      ok.addEventListener('click', function () {
+        if (!o.onOk) return closePopup();
+        o.onOk(function (text) {
+          AM.busy = true;
+          act.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+          ok.innerHTML = '<span class="spin"></span>' + text;
+        });
+      });
+      am.classList.add('show');
+      am.setAttribute('aria-hidden', 'false');
+      (no || ok).focus();
+    }
+    function closePopup() {
+      if (AM.busy) return;
+      var am = $('am');
+      if (!am.classList.contains('show')) return;
+      am.classList.remove('show');
+      am.setAttribute('aria-hidden', 'true');
+      if (AM.last && document.contains(AM.last)) AM.last.focus();
+    }
+    function popupOpen() { return $('am').classList.contains('show'); }
+    $('am').addEventListener('click', function (e) { if (e.target === this) closePopup(); });
+    $('am').addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.stopPropagation(); closePopup(); return; }
+      if (e.key !== 'Tab') return;
+      var bs = [].slice.call(this.querySelectorAll('button:not(:disabled)'));
+      if (!bs.length) return e.preventDefault();
+      var i = bs.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); bs[bs.length - 1].focus(); }
+      else if (!e.shiftKey && i === bs.length - 1) { e.preventDefault(); bs[0].focus(); }
+    });
+
+    /* ---------------- Link từ email ---------------- */
+    function applyPreset() {
+      if (!preset.id) return;
+      var c = byId(preset.id), rate = preset.rate;
+      preset.id = ''; preset.rate = 0;
+      if (!c) return;
+      var idx = filtered().indexOf(c);
+      state.page = Math.floor(idx / state.size) + 1;
+      state.sel = c.caseId; resetDetailState();
+      state.mobileDetail = isNarrow();
+      if (rate && canRate(c)) state.stars = Math.min(5, Math.max(1, rate));
+      render();
+      var box = document.querySelector('#detail .rate-box');
+      if (box) box.scrollIntoView({ block: 'center' });
+    }
+    (function initPreset() {
+      if (!preset.id) return;
+      $('phone').value = preset.id;
+      $('emailHint').textContent = 'Nhập email bạn đã dùng khi gửi yêu cầu để mở trang đánh giá' + (preset.rate ? ' (đã chọn sẵn ' + preset.rate + ' sao).' : '.');
+      $('email').focus();
+    })();
+  </script>
+</body>
+</html>
