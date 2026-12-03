@@ -111,9 +111,10 @@ function healthCheck() {
     'Kết quả: ' + passed + '/' + required.length + ' mục bắt buộc đạt',
     ''
   ].concat(checks.map(function (c) {
-    return (c.ok ? '[OK]   ' : '[FAIL] ') + c.name + ' – ' + c.detail;
+    const tag = c.ok ? '[OK]   ' : (c.infoOnly ? '[INFO] ' : '[FAIL] ');
+    return tag + c.name + ' – ' + c.detail;
   }));
 
   console.log(report.join('\n'));
-  return { passed: passed, total: checks.length, checks: checks };
+  return { passed: passed, total: required.length, checks: checks };
 }
