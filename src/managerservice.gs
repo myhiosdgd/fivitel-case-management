@@ -511,8 +511,10 @@ function confirmAssignment(token, caseCode, staffCode, reason) {
     const staff = readStaff_();
     const s = staff.find(function (x) { return x.code === String(staffCode); });
     if (!s) throw new Error('Không tìm thấy nhân viên ' + staffCode + '.');
-    if (c.dept && s.dept && c.dept.toLowerCase() !== s.dept.toLowerCase()) {
-      throw new Error(s.name + ' không thuộc bộ phận ' + c.dept + '.');
+    // Khác bộ phận: cho phép khi Quản lý ghi lý do (UC-06, TC-12); lý do lưu vào lịch sử
+    const crossDept = !!(c.dept && s.dept && c.dept.toLowerCase() !== s.dept.toLowerCase());
+    if (crossDept && !reason) {
+      throw new Error(s.name + ' thuộc bộ phận ' + s.dept + ', khác bộ phận ' + c.dept + ' của Case. Nếu vẫn giao, vui lòng nhập lý do ở ô ghi chú.');
     }
     if (!s.available) throw new Error(s.name + ' đang nghỉ / không sẵn sàng.');
 
@@ -551,7 +553,7 @@ function confirmAssignment(token, caseCode, staffCode, reason) {
       'Người phụ trách': s.name,
       'Phân công lúc': new Date(),
       'Điểm phân công': chosen ? chosen.score : '',
-      'Lý do chọn khác': changed || !sg.code ? reason : ''
+      'Lý do chọn khác': changed || !sg.code || crossDept ? reason : ''
     };
     if (!c.dept && s.dept) fields['Bộ phận phụ trách'] = s.dept;
     if (APP_CONFIG.CASE_STATUS.ASSIGNED) fields['Trạng thái'] = APP_CONFIG.CASE_STATUS.ASSIGNED;
@@ -563,6 +565,7 @@ function confirmAssignment(token, caseCode, staffCode, reason) {
         'Quản lý giao cho ' + s.name +
         (changed ? ' (khác đề xuất: ' + sg.name + ')' : '') +
         (ex ? ' | Vượt ràng buộc: ' + ex.why : '') +
+        (crossDept ? ' | Khác bộ phận: ' + s.dept + ' (Case thuộc ' + c.dept + ')' : '') +
         (reason ? ' | Ghi chú: ' + reason : ''));
     } catch (err) { console.error('Ghi lịch sử phân công lỗi:', err); }
 
@@ -686,7 +689,7 @@ function kiemTraSapHetHan_(now) {
 
 /**
  * - Case "Chờ phân công" quá 15 phút: email nhắc Quản lý.
- * - Case "Đã phân công" mà nhân viên chưa bấm Tiếp nhận quá 15 phút: email nhắc nhân viên.
+ * - Case "Đã phân công" mà nhân viên chưa bấm Tiếp nhận quá 15 phút: email nhắc nhân viên, đồng gửi Quản lý (BRULE-03, TC-22).
  * Mỗi lượt chờ chỉ nhắc một lần.
  */
 function kiemTraNhac15Phut_(now) {
@@ -720,12 +723,16 @@ function kiemTraNhac15Phut_(now) {
       const key = 'A|' + c.code + '|' + c.assignedAt;
       if (sent[key]) return;
       const s = staff.find(function (x) { return sameStaff_(c.assignee, x); });
-      if (!s || !s.gmail) { sent[key] = now; return; }
+      const staffMail = s && s.gmail ? s.gmail : '';
+      const ccList = managers.filter(function (g) { return g !== staffMail; });
+      if (!staffMail && !ccList.length) { sent[key] = now; return; }
       try {
         MailApp.sendEmail({
-          to: s.gmail,
+          to: staffMail || ccList.join(','),
+          cc: staffMail ? ccList.join(',') : '',
           subject: '[FIVITEL] Nhắc tiếp nhận: Case ' + c.code + ' đã giao cho bạn quá ' + APP_CONFIG.RULES.REMIND_MINUTES + ' phút',
-          body: 'Chào ' + s.name + ',\n\nCase ' + c.code + ' (phòng ' + c.room + ') đã được giao cho bạn nhưng chưa được Tiếp nhận.\n' +
+          body: 'Chào ' + (s ? s.name : c.assignee) + ',\n\nCase ' + c.code + ' (phòng ' + c.room + ') đã được giao cho ' + (s ? s.name : c.assignee) + ' nhưng chưa được Tiếp nhận.\n' +
+            (staffMail ? '' : '(Nhân viên chưa có Gmail trong sheet, email này gửi Quản lý.)\n') +
             'Vui lòng đăng nhập và bấm Tiếp nhận để bắt đầu xử lý: ' + url + '?page=login\n\nFIVITEL Service Desk',
           name: APP_CONFIG.APP_NAME
         });
